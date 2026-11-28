@@ -4,7 +4,7 @@
  * gentle sub pulse, all through a long synthetic reverb.
  * On by default (from the first interaction the browser allows); the
  * header's sound button stops and restarts it, and "off" is remembered.
- * While it's on, every click also makes a soft tap.
+ * While it's on, every click also makes a soft droplet note.
  */
 (() => {
   const button = document.querySelector('[data-sound-toggle]');
@@ -133,38 +133,34 @@
     o.stop(t + BEAT * 2);
   }
 
-  // A soft, woody tap: a quick falling blip plus a breath of filtered noise
+  // A soft droplet: a rounded sine note from the score's key, a faint
+  // overtone, a gentle attack and a long tail into the reverb
+  const TAP_NOTES = [76, 79, 81, 84];   // E5 G5 A5 C6, A minor pentatonic
   function tap() {
     if (!ctx || !playing || ctx.state !== 'running') return;
     const t = ctx.currentTime;
-    const o = ctx.createOscillator();
+    const note = TAP_NOTES[Math.floor(Math.random() * TAP_NOTES.length)];
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 1800;
+    lp.Q.value = 0.5;
     const g = ctx.createGain();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(1300 + Math.random() * 200, t);
-    o.frequency.exponentialRampToValueAtTime(520, t + 0.05);
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(0.32, t + 0.003);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-    o.connect(g);
+    g.gain.linearRampToValueAtTime(0.14, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+    lp.connect(g);
     g.connect(taps);
     g.connect(wet);
-    o.start(t);
-    o.stop(t + 0.1);
-
-    const len = Math.round(ctx.sampleRate * 0.02);
-    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-    const d = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-    const n = ctx.createBufferSource();
-    const bp = ctx.createBiquadFilter();
-    const ng = ctx.createGain();
-    n.buffer = buf;
-    bp.type = 'bandpass';
-    bp.frequency.value = 3200;
-    bp.Q.value = 1.2;
-    ng.gain.value = 0.12;
-    n.connect(bp).connect(ng).connect(taps);
-    n.start(t);
+    for (const [mult, level] of [[1, 1], [2, 0.12]]) {
+      const o = ctx.createOscillator();
+      const og = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.value = midi(note) * mult;
+      og.gain.value = level;
+      o.connect(og).connect(lp);
+      o.start(t);
+      o.stop(t + 0.75);
+    }
   }
 
   // Lay down one bar of music starting at time t
