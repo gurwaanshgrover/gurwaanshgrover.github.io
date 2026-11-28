@@ -7,39 +7,144 @@ main { position: relative; z-index: 10; }
 /* ---------- 1 · Hero ---------- */
 
 .ab-hero {
+  /* --w: width of the photo; --eye: height of the visor on screen */
+  --w: min(100vw, 140svh, 1500px);
+  --eye: 45svh;
+  --mx: 0;
+  --my: 0;
   position: relative;
   height: 100vh;
   height: 100svh;
   min-height: 560px;
   overflow: hidden;
-  background: radial-gradient(70% 60% at 50% 30%, #12141c, #000 70%);
+  background: #000;
 }
 
-.ab-hero__cloud { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the astronaut, faded into black at the edges and graded silver */
+.ab-astro {
+  position: absolute;
+  left: calc(50% - var(--w) * .51);
+  top: calc(var(--eye) - var(--w) / 1.5 * .41);
+  width: var(--w);
+  aspect-ratio: 735 / 490;
+  transform:
+    translate3d(calc(var(--mx) * -22px), calc(var(--my) * -14px), 0)
+    rotate(calc(var(--mx) * 1.6deg))
+    scale(1.02);
+  transition: transform 1.4s var(--ease-out);
+}
 
+.ab-astro img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: grayscale(.6) brightness(.86) contrast(1.08);
+  -webkit-mask-image: radial-gradient(ellipse 46% 62% at 51% 44%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 46% 62% at 51% 44%, #000 55%, transparent 100%);
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 2s ease .1s, transform 2.4s var(--ease-out) .1s, filter .8s ease;
+}
+
+.is-ready .ab-astro img { opacity: 1; transform: none; }
+.ab-hero.is-hover .ab-astro img { filter: grayscale(.45) brightness(.98) contrast(1.08); }
+
+/* a streak of starlight glancing off the visor; it follows the pointer */
+.ab-astro__flare {
+  position: absolute;
+  left: 51%;
+  top: 41%;
+  width: 60%;
+  height: 2px;
+  margin-left: -30%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(190, 225, 255, .25) 30%, #eaf6ff 50%, rgba(190, 225, 255, .25) 70%, transparent);
+  box-shadow: 0 0 14px 1px rgba(150, 205, 255, .55);
+  mix-blend-mode: screen;
+  opacity: .35;
+  transform: translate(calc(var(--mx) * 60px), calc(var(--my) * 40px)) rotate(-34deg);
+  transition: opacity .8s ease, transform 1.2s var(--ease-out);
+}
+
+.ab-astro__flare::after {
+  /* the bright point where the streak meets the glass */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, rgba(170, 215, 255, .5) 35%, transparent 70%);
+}
+
+.ab-hero.is-hover .ab-astro__flare { opacity: 1; }
+
+.ab-hero .crosshairs { top: var(--eye); }
+.ab-hero .crosshairs i:nth-child(n+2):nth-child(-n+4) { visibility: hidden; }
+
+/* the role, written in spaced capitals either side of the helmet */
 .ab-hero__title {
   position: absolute;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: clamp(48px, 8vh, 80px);
+  inset: var(--eye) 0 auto;
+  height: 0;
   margin: 0;
-  font-weight: 500;
-  line-height: .8;
-  letter-spacing: -.045em;
+  font-size: clamp(15px, 1.9vw, 32px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .55em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-/* sized by about-page.js to span the full width */
-.ab-hero__title span {
-  display: block;
-  font-size: var(--fit, 9vw);
-  transform: translateY(40%);
+.ab-hero__word {
+  position: absolute;
+  top: 0;
+  transform: translateY(-50%);
   opacity: 0;
-  transition: transform 1.4s var(--ease-out) .2s, opacity 1s ease .2s;
+  transition: opacity 1.4s ease .5s, letter-spacing 1.8s var(--ease-out) .5s;
 }
 
-.is-ready .ab-hero__title span { transform: none; opacity: 1; }
+.ab-hero__word--left { right: calc(50% + var(--w) * .2); }
+.ab-hero__word--right { left: calc(50% + var(--w) * .2); margin-right: -.55em; }
+
+/* each letter fades and drifts on its own, one after another (js/about-page.js) */
+.ab-hero__word .ch { display: inline-block; white-space: pre; animation: ch-in .9s var(--ease-out) both; animation-delay: calc(var(--i) * 45ms); }
+.ab-hero__word.is-out .ch { animation: ch-out .6s ease both; animation-delay: calc(var(--i) * 35ms); }
+
+@keyframes ch-in {
+  from { opacity: 0; filter: blur(6px); transform: translateY(.35em); }
+  to   { opacity: 1; filter: none; transform: none; }
+}
+
+@keyframes ch-out {
+  from { opacity: 1; filter: none; transform: none; }
+  to   { opacity: 0; filter: blur(6px); transform: translateY(-.35em); }
+}
+.is-ready .ab-hero__word { opacity: 1; }
+
+/* a column of small print beside the helmet */
+.ab-hero__note {
+  position: absolute;
+  left: calc(50% + var(--w) * .26);
+  top: calc(var(--eye) + clamp(48px, 9vh, 90px));
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: .08em;
+  text-align: center;
+  text-transform: lowercase;
+  color: var(--fg-dim);
+  opacity: 0;
+  transition: opacity 1.4s ease 1s;
+}
+
+.is-ready .ab-hero__note { opacity: 1; }
+.ab-hero__note span:last-child { margin-top: 6px; color: var(--fg); }
 
 .ab-hero__cue {
   position: absolute;
@@ -204,12 +309,20 @@ main { position: relative; z-index: 10; }
   .ab-expertise__head { flex-direction: column; align-items: start; }
   .xcards { grid-template-columns: 1fr; }
   .xcard { min-height: 0; }
+  .ab-hero { --w: 170vw; --eye: 36svh; }
+  .ab-hero__title { inset: auto 0 clamp(70px, 12svh, 110px); height: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; font-size: 17px; }
+  .ab-hero__word { position: static; transform: none; }
+  .ab-hero__word--right { margin-right: -.55em; }
+  .ab-hero__word--left { margin-right: -.55em; }
+  .ab-hero__note { display: none; }
   .ab-scene__left, .ab-scene__right { font-size: clamp(24px, 7vw, 34px); }
   .ab-scene__right { top: 110px; bottom: auto; }
   .crosshairs i:nth-child(2), .crosshairs i:nth-child(4) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ab-hero__title span, .xcard { transition: none; transform: none; opacity: 1; }
+  .ab-hero__word, .ab-hero__note, .ab-astro img, .xcard { transition: none; transform: none; opacity: 1; }
+  .ab-astro, .ab-astro__flare { transition: none; }
+  .ab-hero__word .ch, .ab-hero__word.is-out .ch { animation: none; }
   .ab-scene__left > *, .ab-scene__right > * { opacity: 1; transform: none; }
 }
