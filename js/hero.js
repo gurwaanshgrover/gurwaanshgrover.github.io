@@ -1,0 +1,361 @@
+/* Hero: the portrait rebuilt as a 3D cloud of stars, centred on screen.
+ * - When the loader ends, its GG mark is swapped for stars in the same shape,
+ *   which then burst apart and fly into the figure.
+ * - The figure turns with the mouse.
+ * - Scrolling dissolves the statement, then the figure drifts toward the viewer
+ *   and fades before the project orbit appears.
+ */
+(() => {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+
+  const stage = hero.querySelector('.hero__stage');
+  const canvas = hero.querySelector('.hero__figure');
+  const statement = hero.querySelector('.hero__statement');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+
+  // Portrait source. A transparent PNG works best; for an opaque photo the light
+  // studio background is keyed out (and `oval` clips to the photo's frame).
+  const PORTRAIT = {
+    src: window.PORTRAIT_SRC || 'assets/portrait-source.png', // js/portrait.js embeds it for file://
+    oval: { cx: 120, cy: 110, rx: 126, ry: 150 },
+  };
+
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const smooth = (a, b, v) => { const t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+  if (!gl) {
+    hero.classList.add('no-webgl');
+    return;
+  }
+
+  // ---------- GL helpers ----------
+  function program(vs, fs) {
+    const p = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p, s);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {};
+    const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) {
+      const name = gl.getActiveUniform(p, i).name;
+      u[name] = gl.getUniformLocation(p, name);
+    }
+    return { p, u };
+  }
+
+  const CLIP = 'vec4 clip(vec2 px){ return vec4(px.x / uRes.x * 2.0 - 1.0, 1.0 - px.y / uRes.y * 2.0, 0.0, 1.0); }';
+
+  // Figure stars
+  const figureProg = program(`
+    attribute vec3 aPos;
+    attribute vec3 aStart; // a point on the GG logo, in logo units (y up)
+    attribute vec4 aData;  // brightness, size, delay, tint
+    uniform vec2 uRes, uOrigin, uRot;
+    uniform vec3 uLogo;    // logo → figure units: offset xy, scale z
+    uniform float uScale, uTime, uAssemble, uDpr, uFade;
+    varying vec3 vColor;
+    varying float vAlpha;
+    ${CLIP}
+    void main() {
+      // Each star starts as part of the loader's GG mark and flies into the figure
+      float k = clamp((uAssemble - aData.z) / 0.55, 0.0, 1.0);
+      k = k * k * (3.0 - 2.0 * k);
+      vec3 s = vec3(aStart.xy * uLogo.z + uLogo.xy, aStart.z);
+      // a gentle outward arc on the way, so the logo "bursts" rather than slides
+      vec2 mid = (s.xy + aPos.xy) * 0.5;
+      vec3 p = mix(s, aPos, k);
+      p.xy += normalize(mid + 1e-4) * sin(k * 3.14159) * 0.12;
+      p.x += 0.002 * sin(uTime * 1.4 + aData.z * 50.0) * k;
+      p.y += 0.002 * cos(uTime * 1.1 + aData.w * 40.0) * k;
+      // the mouse only turns the finished figure, never the logo
+      vec2 rot = uRot * k;
+      float cy = cos(rot.x), sy = sin(rot.x);
+      p.xz = vec2(cy * p.x + sy * p.z, -sy * p.x + cy * p.z);
+      float cp = cos(rot.y), sp = sin(rot.y);
+      p.yz = vec2(cp * p.y - sp * p.z, sp * p.y + cp * p.z);
+      float f = 3.0 / (3.0 - p.z);
+      gl_Position = clip(uOrigin + vec2(p.x, -p.y) * f * uScale);
+      gl_PointSize = mix(2.2, aData.y, k) * uDpr * f;
+      float twinkle = 0.75 + 0.25 * sin(uTime * 2.0 + aData.z * 90.0 + aData.w * 20.0);
+      vAlpha = mix(0.75, aData.x * twinkle, k) * uFade;
+      vColor = mix(vec3(1.0), mix(vec3(0.42, 0.56, 1.0), vec3(1.0), aData.w), k);
+    }`, `
+    precision mediump float;
+    varying vec3 vColor;
+    varying float vAlpha;
+    void main() {
+      float a = smoothstep(0.5, 0.0, length(gl_PointCoord - 0.5));
+      float m = a * a * vAlpha;
+      gl_FragColor = vec4(vColor * m, m); // premultiplied: the canvas is composited over the page
+    }`);
+
+  // ---------- Portrait → star cloud ----------
+  let figureBuf = null;
+  let figureCount = 0;
+  let pointsReady = false;
+
+  // A random point inside the GG mark, in the loader's SVG units (y down, centred).
+  // Same geometry as the loader: two rings (r 105–175, centres ±115) cut by the
+  // diagonal, the right ring being the left one rotated 180°, plus the bar.
+  function inGG(x, y) {
+    const inLeft = (px, py) => {
+      const r = Math.hypot(px + 115, py);
+      if (r < 105 || r > 175) return false;
+      return py >= -36 || px < 83.8 + (py + 300) * (-201.6 / 264);
+    };
+    return inLeft(x, y) || inLeft(-x, -y) || (Math.abs(x) <= 116 && Math.abs(y) <= 35);
+  }
+
+  function logoPoint() {
+    for (;;) {
+      const x = (Math.random() * 2 - 1) * 290;
+      const y = (Math.random() * 2 - 1) * 175;
+      if (inGG(x, y)) return [x, y];
+    }
+  }
+
+  function buildFigure(m) {
+    const { w, h, lum, keep } = m;
+    const rowMin = new Float32Array(h).fill(Infinity);
+    const rowMax = new Float32Array(h).fill(-Infinity);
+    let sumX = 0;
+    let count = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (!keep[y * w + x]) continue;
+      rowMin[y] = Math.min(rowMin[y], x);
+      rowMax[y] = Math.max(rowMax[y], x);
+      sumX += x;
+      count++;
+    }
+    const pivotX = sumX / count;
+    const at = (x, y) => x >= 0 && y >= 0 && x < w && y < h && keep[y * w + x];
+    // stars assemble outward from the chest
+    const hx = pivotX;
+    const hy = h * 0.4;
+
+    const PER_PIXEL = 2;
+    const data = new Float32Array(count * PER_PIXEL * 10);
+    let o = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let rep = 0; rep < PER_PIXEL; rep++) {
+      if (!keep[y * w + x]) continue;
+      const L = lum[y * w + x];
+      const edge = !at(x + 2, y) || !at(x - 2, y) || !at(x, y + 2) || !at(x, y - 2);
+      // rounded body: depth from how far the pixel is from the row's centre line
+      const half = Math.max((rowMax[y] - rowMin[y]) / 2, 1);
+      const u = (x - (rowMax[y] + rowMin[y]) / 2) / half;
+      const depth = Math.sqrt(Math.max(0, 1 - u * u)) * (half / h) * 0.8;
+      // lower body dissolves into dust
+      const fade = 1 - smooth(0.66, 1, y / h);
+      const scatter = 1 - fade;
+      const sparkle = Math.random() < 0.012;
+
+      data[o++] = (x - pivotX + Math.random() - 0.5) / h + (Math.random() - 0.5) * scatter * 0.14;
+      data[o++] = 0.5 - (y + Math.random() - 0.5) / h + (Math.random() - 0.6) * scatter * 0.12;
+      data[o++] = depth + (Math.random() - 0.5) * (0.01 + scatter * 0.12);
+
+      const [lx, ly] = logoPoint();
+      data[o++] = lx;
+      data[o++] = -ly;
+      data[o++] = (Math.random() - 0.5) * 0.02;
+
+      const bright = sparkle ? 1 : edge ? 1 : 0.3 + 0.7 * Math.pow(L, 1.2);
+      data[o++] = bright * (0.15 + 0.85 * fade);
+      data[o++] = sparkle ? 3.6 : edge ? 2.6 : 1.7 + 1.4 * L;
+      const dist = Math.hypot(x - hx, y - hy) / h;
+      data[o++] = Math.min(0.45, dist * 0.55 + Math.random() * 0.1);
+      data[o++] = sparkle ? 1 : edge ? 0.5 : L;
+    }
+
+    figureBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, figureBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    figureCount = count * PER_PIXEL;
+    pointsReady = true;
+  }
+
+  const img = new Image();
+  img.onload = () => buildFigure(GGPortrait.mask(img, PORTRAIT.oval));
+  img.src = PORTRAIT.src;
+
+  // ---------- Layout & input ----------
+  let W, H, dpr, figH;
+  const origin = { x: 0, y: 0 };
+  const logo = { x: 0, y: 0, s: 1 };
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = stage.clientWidth;
+    H = stage.clientHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    const mobile = W < 720;
+    figH = mobile ? Math.min(H * 0.62, W * 1.2) : Math.min(H * 0.8, W * 0.7);
+    origin.x = W / 2;
+    origin.y = H * (mobile ? 0.56 : 0.53);
+    hero.style.setProperty('--fig-h', figH + 'px');
+
+    // Where the loader's logo sits (same sizing rule as .loader__mark, centred on screen)
+    const markW = Math.min(W * 0.94, Math.max(W * 0.47, 340), H * 1.21);
+    const unit = markW / 900;
+    logo.x = (W / 2 - origin.x) / figH;
+    logo.y = (origin.y - H / 2) / figH;
+    logo.s = unit / figH;
+    measureWords();
+  }
+
+  // ---------- Statement: split into words for the scroll animation ----------
+  const words = [];
+  {
+    const text = statement.textContent.trim();
+    statement.setAttribute('aria-label', text);
+    statement.textContent = '';
+    text.split(/\s+/).forEach((w, i) => {
+      const outer = document.createElement('span');
+      outer.className = 'word';
+      outer.setAttribute('aria-hidden', 'true');
+      const inner = document.createElement('span');
+      inner.className = 'word__inner';
+      inner.style.setProperty('--i', i);
+      inner.textContent = w;
+      outer.appendChild(inner);
+      statement.append(outer, ' ');
+      words.push({ el: outer, dx: 0, dy: 0, fadeAt: 0.15 + Math.random() * 0.35 });
+    });
+  }
+
+  // Each word's offset from the statement's centre (untransformed layout)
+  function measureWords() {
+    for (const w of words) w.el.style.transform = '';
+    lastScroll = -1;
+    const box = statement.getBoundingClientRect();
+    const scale = box.width / statement.offsetWidth || 1;
+    const cx = box.left + box.width / 2;
+    const cy = box.top + box.height / 2;
+    for (const w of words) {
+      const r = w.el.getBoundingClientRect();
+      w.dx = (r.left + r.width / 2 - cx) / scale;
+      w.dy = (r.top + r.height / 2 - cy) / scale;
+    }
+  }
+
+  // Scroll progress through the tall hero: words drift apart (more horizontally,
+  // like spacing opening up), the block zooms toward the viewer, and words fade one by one
+  let lastScroll = -1;
+  function scrollStatement(p) {
+    if (p === lastScroll) return;
+    lastScroll = p;
+    const e = p * p * (3 - 2 * p);
+    statement.style.transform = `translate(-50%, -50%) scale(${1 + e * 1.6})`;
+    statement.style.filter = e > 0.01 ? `blur(${e * 6}px)` : '';
+    for (const w of words) {
+      const o = 1 - smooth(w.fadeAt, w.fadeAt + 0.35, p);
+      w.el.style.transform = e > 0 ? `translate(${w.dx * e * 0.9}px, ${w.dy * e * 0.25}px)` : '';
+      w.el.style.opacity = o;
+    }
+  }
+
+  const rot = { yaw: 0, pitch: 0 };
+  const rotTarget = { yaw: 0, pitch: 0 };
+  addEventListener('pointermove', (e) => {
+    rotTarget.yaw = (e.clientX / W - 0.5) * 0.7;
+    rotTarget.pitch = (e.clientY / H - 0.5) * 0.18;
+  }, { passive: true });
+
+  // ---------- Timeline ----------
+  let time = 0;
+  let loadedAt = null;
+  let assembleFrom = null;
+
+  document.addEventListener('gg:loaded', () => {
+    loadedAt = time;
+    document.body.classList.add('is-loaded');
+    // Slow, zoomed-in tunnel centred behind the statement so it never pulls focus
+    Space.set({ bright: 0.45, speed: 0.3, zoom: 1.45 });
+    measureWords();
+  });
+
+  function bind(prog, buf, attrs, stride) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    let offset = 0;
+    for (const [name, size] of attrs) {
+      const loc = gl.getAttribLocation(prog.p, name);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride * 4, offset * 4);
+      offset += size;
+    }
+  }
+
+  function unbindAll() {
+    for (let i = 0; i < 4; i++) gl.disableVertexAttribArray(i);
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    time += dt;
+
+    const k = 1 - Math.exp(-dt * 3);
+    const sway = reduceMotion ? 0 : Math.sin(time * 0.4) * 0.12;
+    rot.yaw += (rotTarget.yaw + sway - rot.yaw) * k;
+    rot.pitch += (rotTarget.pitch - rot.pitch) * k;
+
+    // Scroll through the tall hero: the statement dissolves first, then the figure
+    // drifts toward the viewer and fades, handing over to the project orbit
+    const range = hero.offsetHeight - H;
+    const p = range > 0 ? clamp01(-hero.getBoundingClientRect().top / range) : 0;
+    const away = smooth(0.35, 0.95, p);
+    const fade = 1 - away;
+
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+    if (loadedAt !== null) {
+      // Figure assembles once both the loader and the portrait are ready
+      if (pointsReady && assembleFrom === null) assembleFrom = time;
+      if (assembleFrom !== null) {
+        // hold the logo shape for a beat, then burst into the figure
+        const assemble = reduceMotion ? 1 : clamp01((time - assembleFrom - 0.25) / 2.6);
+        gl.useProgram(figureProg.p);
+        unbindAll();
+        bind(figureProg, figureBuf, [['aPos', 3], ['aStart', 3], ['aData', 4]], 10);
+        const u = figureProg.u;
+        gl.uniform2f(u.uRes, canvas.width, canvas.height);
+        gl.uniform2f(u.uOrigin, origin.x * dpr, origin.y * dpr);
+        gl.uniform2f(u.uRot, rot.yaw, rot.pitch);
+        gl.uniform3f(u.uLogo, logo.x, logo.y, logo.s);
+        gl.uniform1f(u.uScale, figH * dpr * (1 + away * 0.35));
+        gl.uniform1f(u.uTime, time);
+        gl.uniform1f(u.uAssemble, assemble);
+        gl.uniform1f(u.uDpr, dpr);
+        gl.uniform1f(u.uFade, fade);
+        gl.drawArrays(gl.POINTS, 0, figureCount);
+      }
+
+      // Vortex stays centred on the stage, with a dark core behind the statement
+      const top = stage.getBoundingClientRect().top;
+      Space.set({ cx: W / 2, cy: top + H * 0.46, hole: Math.min(W, H) * 0.2 });
+
+      // The statement and the moving background fade early so the figure has the stage
+      scrollStatement(clamp01(p / 0.5));
+      Space.set({ bright: 0.45 * (1 - smooth(0, 0.4, p)) });
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(frame);
+})();

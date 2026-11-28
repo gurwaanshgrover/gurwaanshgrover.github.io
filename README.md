@@ -1,0 +1,18 @@
+# Gurwaansh Grover — Portfolio
+
+Interaction designer portfolio: a space-themed site with a star-particle portrait,
+horizontal-scroll case studies and an About page above a ray-traced Earth.
+
+Plain HTML, CSS and JavaScript — no build step.
+
+- `index.html` — loader, hero, featured work, about, experience
+- `project.html?id=…` — case studies, rendered from `js/projects.js`
+- `about.html` — about page and expertise
+
+Run locally by serving this folder with any static server, e.g.
+
+```
+python3 -m http.server 8000
+```
+
+and opening http://localhost:8000.

@@ -1,0 +1,118 @@
+/* The vortex itself is the shared #space canvas (see base.css / space.js) */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: opacity .4s ease .35s;
+}
+
+.loader__mark {
+  position: relative;
+  width: min(94vw, max(47vw, 340px), 121vh);
+  height: auto;
+  overflow: visible;
+  transition: transform .8s var(--ease-draw), opacity .5s ease .2s;
+}
+
+/* ---------- Logo ---------- */
+
+.logo__ring {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 70;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1.001;
+}
+
+.logo__bar {
+  fill: var(--fg);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleX(0);
+}
+
+.is-revealing .logo__ring {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.4s var(--ease-draw);
+}
+
+.is-revealing .logo__bar {
+  transform: scaleX(1);
+  transition: transform .6s var(--ease-out) .9s;
+}
+
+.is-ready .logo {
+  animation: logo-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes logo-breathe {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); }
+  50%      { filter: drop-shadow(0 0 14px rgba(255, 255, 255, .35)); }
+}
+
+/* ---------- Infinity loop ---------- */
+
+.loop {
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+
+.is-revealing .loop { opacity: 1; }
+
+.loop__track,
+.loop__tail {
+  fill: none;
+  stroke: var(--fg);
+  stroke-linecap: round;
+}
+
+.loop__track {
+  stroke-width: 2.5;
+  stroke-opacity: .28;
+}
+
+.loop__head { fill: var(--fg); }
+
+/* ---------- Caption ---------- */
+
+.loader__caption {
+  position: absolute;
+  bottom: 9vh;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font: 500 11px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: .5em;
+  text-indent: .5em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+
+.is-revealing .loader__caption {
+  opacity: .55;
+  animation: caption-pulse 2.6s ease-in-out 1s infinite;
+}
+
+@keyframes caption-pulse {
+  0%, 100% { opacity: .55; }
+  50%      { opacity: .2; }
+}
+
+/* ---------- Exit ---------- */
+
+/* The solid mark dissolves into the star version drawn by hero.js underneath */
+.is-leaving .loader__caption,
+.is-leaving .loop { opacity: 0; transition: opacity .3s ease; }
+.is-leaving .logo { opacity: 0; transition: opacity .45s ease .1s; animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-revealing .logo__ring,
+  .is-revealing .logo__bar { transition-duration: .01s; transition-delay: 0s; }
+  .is-ready .logo,
+  .is-revealing .loader__caption { animation: none; }
+}

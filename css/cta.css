@@ -1,0 +1,100 @@
+/* ---------- "Let's work together!" footer (index.html, about.html) ---------- */
+
+.cta-footer {
+  --blue: #2a37ff;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(90px, 13vh, 130px) var(--gutter) clamp(28px, 5vh, 48px);
+  overflow: hidden;
+  text-align: center;
+  background: var(--blue);
+}
+
+/* the field of little shapes rising from below (js/cta.js) */
+.cta-footer__field { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.cta-footer > :not(canvas) { position: relative; }
+
+.crosshairs--cta { position: absolute; top: clamp(90px, 13vh, 130px); left: 18%; right: 18%; }
+
+.cta-footer__kicker {
+  margin: 0 0 clamp(36px, 7vh, 70px);
+  font-size: 15px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.cta-footer__title { margin: 0; font-size: clamp(64px, 11vw, 200px); font-weight: 400; line-height: .98; letter-spacing: -.035em; }
+
+.cta-footer__title a { display: inline-flex; flex-direction: column; align-items: center; }
+
+/* each line underlined with a bar that draws in on hover */
+.cta-footer__title span {
+  padding-bottom: .06em;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% .06em no-repeat;
+  transition: background-size .6s var(--ease-out);
+}
+
+.cta-footer__title a:hover span { background-size: 0 .06em; background-position: 100% 100%; }
+.cta-footer__title a:hover span + span { transition-delay: .08s; }
+
+.cta-footer__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  height: 72px;
+  margin-top: auto;
+  padding: 0 30px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #0b0c12;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(0, 0, 40, .3);
+  transition: transform .5s var(--ease-out), background .3s ease;
+}
+
+.cta-footer__button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cta-footer__button:hover { transform: translateY(-4px); background: #e6e8fb; }
+.cta-footer__button:hover svg { animation: cta-bob .9s var(--ease-out) infinite; }
+.cta-footer__button:hover svg:last-child { animation-delay: .15s; }
+
+@keyframes cta-bob {
+  0%   { transform: translateY(-3px); opacity: 0; }
+  40%  { opacity: 1; }
+  100% { transform: translateY(3px); opacity: 1; }
+}
+
+.cta-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 28px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.cta-footer__links a { border-bottom: 1px solid rgba(255, 255, 255, .4); transition: border-color .3s ease; }
+.cta-footer__links a:hover { border-color: #fff; }
+
+@media (max-width: 760px) {
+  .crosshairs--cta { left: var(--gutter); right: var(--gutter); }
+  .cta-footer__button { height: 60px; gap: 16px; font-size: 13px; }
+}

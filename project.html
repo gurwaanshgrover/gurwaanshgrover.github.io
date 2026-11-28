@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study — Gurwaansh Grover</title>
+  <meta name="description" content="Case study from the portfolio of Gurwaansh Grover, interaction designer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/project.css">
+  <link rel="stylesheet" href="css/project-hz.css">
+</head>
+<body class="is-loaded">
+  <canvas id="space" class="space" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav__home" href="index.html" aria-label="Gurwaansh Grover, home">
+      <svg viewBox="-300 -185 600 370" aria-hidden="true">
+        <defs>
+          <clipPath id="nav-cut"><polygon points="-450,-300 83.8,-300 -117.8,-36 450,-36 450,300 -450,300"/></clipPath>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="70">
+          <g clip-path="url(#nav-cut)"><circle cx="-115" r="140"/></g>
+          <g transform="rotate(180)"><g clip-path="url(#nav-cut)"><circle cx="-115" r="140"/></g></g>
+        </g>
+        <rect x="-116" y="-35" width="232" height="70" fill="currentColor"/>
+      </svg>
+    </a>
+    <a class="nav__pill nav__pill--light nav__back" href="index.html#projects">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4"/></svg>
+      <span>Back</span>
+    </a>
+    <div class="nav__actions">
+      <!-- Pauses / resumes the moving background -->
+      <button class="nav__round" type="button" data-motion-toggle aria-pressed="false" aria-label="Pause background motion">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c2.2 0 2.6-7 5-7s2.6 10 5 10 2.6-7 5-7 2 4 3 4"/></svg>
+      </button>
+      <a class="nav__pill nav__pill--dark" href="assets/Gurwaansh_Grover_CV.pdf" download>
+        <svg class="nav__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m-4-4 4 4 4-4"/></svg>
+        <span>Resume</span><i class="nav__dot" aria-hidden="true"></i>
+      </a>
+      <button class="nav__pill nav__pill--light" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">
+        <span data-menu-label>Menu</span><i class="nav__dots" aria-hidden="true"></i>
+      </button>
+      <nav class="menu" id="site-menu" aria-label="Site" hidden>
+        <ul>
+        <li><a class="menu__link" href="index.html" data-section="home">Home</a></li>
+        <li><a class="menu__link" href="about.html" data-section="about">About</a></li>
+        <li><a class="menu__link" href="index.html#projects" data-section="projects" aria-current="page">Projects</a></li>
+        <li><a class="menu__link" href="#contact" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Filled from js/projects.js by js/project.js -->
+  <main class="cs" id="case-study"></main>
+
+  <script src="js/projects.js"></script>
+  <script src="js/space.js"></script>
+  <script src="js/project.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/aura.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>

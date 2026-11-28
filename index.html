@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gurwaansh Grover — Interaction Designer</title>
+  <meta name="description" content="Portfolio of Gurwaansh Grover, interaction designer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/work.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/cta.css">
+</head>
+<body>
+
+  <canvas id="space" class="space" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===================== Navigation ===================== -->
+  <header class="nav">
+    <a class="nav__home" href="#home" aria-label="Gurwaansh Grover, home">
+      <svg viewBox="-300 -185 600 370" aria-hidden="true">
+        <defs>
+          <clipPath id="nav-cut"><polygon points="-450,-300 83.8,-300 -117.8,-36 450,-36 450,300 -450,300"/></clipPath>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="70">
+          <g clip-path="url(#nav-cut)"><circle cx="-115" r="140"/></g>
+          <g transform="rotate(180)"><g clip-path="url(#nav-cut)"><circle cx="-115" r="140"/></g></g>
+        </g>
+        <rect x="-116" y="-35" width="232" height="70" fill="currentColor"/>
+      </svg>
+    </a>
+    <div class="nav__actions">
+      <!-- Pauses / resumes the moving background -->
+      <button class="nav__round" type="button" data-motion-toggle aria-pressed="false" aria-label="Pause background motion">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c2.2 0 2.6-7 5-7s2.6 10 5 10 2.6-7 5-7 2 4 3 4"/></svg>
+      </button>
+      <a class="nav__pill nav__pill--dark" href="assets/Gurwaansh_Grover_CV.pdf" download>
+        <svg class="nav__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m-4-4 4 4 4-4"/></svg>
+        <span>Resume</span><i class="nav__dot" aria-hidden="true"></i>
+      </a>
+      <button class="nav__pill nav__pill--light" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">
+        <span data-menu-label>Menu</span><i class="nav__dots" aria-hidden="true"></i>
+      </button>
+      <nav class="menu" id="site-menu" aria-label="Site" hidden>
+        <ul>
+        <li><a class="menu__link" href="#home" data-section="home">Home</a></li>
+        <li><a class="menu__link" href="about.html" data-section="about">About</a></li>
+        <li><a class="menu__link" href="#projects" data-section="projects">Projects</a></li>
+        <li><a class="menu__link" href="#contact" data-section="contact" data-open="contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== Hero ===================== -->
+  <main>
+    <!-- Tall section with a sticky stage: scrolling dissolves the statement, then the figure -->
+    <section class="hero" id="home" aria-label="Introduction">
+      <div class="hero__stage">
+        <canvas class="hero__figure" aria-hidden="true"></canvas>
+
+        <h1 class="hero__statement">Step into the world of a designer who turns knowledge into meaningful experiences and creates designs that make sense.</h1>
+
+        <a class="scroll-cue reveal" style="--d:1.4s" href="#projects" aria-label="Scroll to featured work">
+          <span class="scroll-cue__track"><span class="scroll-cue__dot"></span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== Featured work ===================== -->
+    <section class="work" id="projects" aria-labelledby="work-title">
+      <header class="work__head">
+        <h2 class="work__title" id="work-title">Featured Work</h2>
+        <p class="work__intro">A selection of enterprise AI platforms, product and service design stories, built to make complex things make sense.</p>
+      </header>
+      <!-- Cards are rendered from js/projects.js by js/work.js -->
+      <ul class="work__grid"></ul>
+    </section>
+
+    <!-- ===================== About: manifesto ===================== -->
+    <section class="manifesto" id="about" aria-labelledby="manifesto-title">
+
+      <h2 class="manifesto__title" id="manifesto-title">Where Knowledge Becomes Meaningful Experiences</h2>
+
+      <div class="manifesto__body">
+        <figure class="device" aria-label="Screens from recent work">
+          <div class="device__frame">
+            <div class="device__screen">
+              <img class="is-on" src="assets/projects/axiom-screen.jpg" alt="Axiom 360 welcome screen">
+              <img src="assets/projects/gy-screen.jpg" alt="Goodyear 360° Navigator dashboard">
+              <img src="assets/projects/ups-screen.jpg" alt="UPS 360 Navigator home with key insights">
+            </div>
+          </div>
+        </figure>
+
+        <div class="manifesto__copy">
+          <p class="manifesto__lead">I don't design to decorate. I design to make complex systems feel simple: enterprise data, AI and everyday workflows shaped into experiences people actually understand.</p>
+          <p class="manifesto__text">Two and a half years at Accenture Song taught me that clarity is the most powerful thing a screen can offer. I work closely with PMs and engineers, grounded in visual hierarchy, typography, layout and proportion.</p>
+          <dl class="stats">
+            <div><dt>Years designing at Accenture Song</dt><dd data-count="2.5">2.5</dd></div>
+            <div><dt>Executive stakeholders served</dt><dd data-count="500" data-suffix="+">500+</dd></div>
+            <div><dt>iF Design Award</dt><dd>2026</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Experience ===================== -->
+    <section class="xp" id="experience" aria-labelledby="xp-title">
+      <header class="xp__head">
+        <h2 class="xp__title" id="xp-title">Experience</h2>
+        <p class="xp__intro">Orbits so far: the teams, products and problems that shaped how I design.</p>
+      </header>
+
+      <ol class="xp__list">
+        <li class="xp-item is-current">
+          <details open>
+            <summary>
+              <span class="xp-item__dates">Aug 2024 — Present</span>
+              <span class="xp-item__company">Accenture Song</span>
+              <span class="xp-item__role">Interaction Designer<small>Full time</small></span>
+              <span class="xp-item__toggle" aria-hidden="true"></span>
+            </summary>
+            <ul class="xp-item__points">
+              <li>Worked on UX for the 360° Value Navigator, a strategic KPI reporting platform serving 500+ executive stakeholders.</li>
+              <li>Contributed to the report generation effort, based on stakeholder workflow improvements.</li>
+              <li>Helped improve delivery through reusable design systems and UI components.</li>
+              <li>Contributed to internal design innovation initiatives, improving design system consistency and delivery across multiple projects.</li>
+              <li>Worked on digital products for a California based workplace safety and health government agency.</li>
+            </ul>
+          </details>
+        </li>
+        <li class="xp-item">
+          <details>
+            <summary>
+              <span class="xp-item__dates">May — Jul 2024</span>
+              <span class="xp-item__company">Iprop 91</span>
+              <span class="xp-item__role">User Experience Designer<small>Internship</small></span>
+              <span class="xp-item__toggle" aria-hidden="true"></span>
+            </summary>
+            <ul class="xp-item__points">
+              <li>Designed responsive web platforms and dashboards, improving usability and optimising user flows across core business features.</li>
+              <li>Built high-fidelity UI prototypes using modern visual design principles and responsive interaction patterns.</li>
+            </ul>
+          </details>
+        </li>
+        <li class="xp-item">
+          <details>
+            <summary>
+              <span class="xp-item__dates">Jan — Apr 2024</span>
+              <span class="xp-item__company">Epack-Prefab</span>
+              <span class="xp-item__role">User Interface Designer<small>Internship</small></span>
+              <span class="xp-item__toggle" aria-hidden="true"></span>
+            </summary>
+            <ul class="xp-item__points">
+              <li>Redesigned the corporate website to improve information architecture, visual hierarchy and mobile responsiveness.</li>
+            </ul>
+          </details>
+        </li>
+        <li class="xp-item">
+          <details>
+            <summary>
+              <span class="xp-item__dates">2020 — 2024</span>
+              <span class="xp-item__company">Chitkara University</span>
+              <span class="xp-item__role">Bachelor of Design<small>Education</small></span>
+              <span class="xp-item__toggle" aria-hidden="true"></span>
+            </summary>
+            <ul class="xp-item__points">
+              <li>Studied user experience design, interaction design, usability, design systems and responsive digital product design.</li>
+              <li>Developed skills in user research, prototyping, visual communication and human-centred problem solving.</li>
+            </ul>
+          </details>
+        </li>
+      </ol>
+
+      <div class="xp__extra">
+        <div class="xp__award">
+          <span class="xp__label">Achievement</span>
+          <p><strong>iF Design Award 2026</strong> for the 360° Value Navigator, a strategic reporting platform supporting enterprise programs.</p>
+        </div>
+        <div>
+          <span class="xp__label">Capabilities</span>
+          <ul class="chips">
+            <li>UX &amp; interaction design</li><li>Enterprise dashboards</li><li>Data visualisation</li>
+            <li>Design systems</li><li>High-fidelity prototyping</li><li>User research</li>
+            <li>Usability testing</li><li>Accessibility</li><li>Responsive &amp; omnichannel</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Footer: let's work together ===================== -->
+  <footer class="cta-footer" id="contact" aria-labelledby="cta-title">
+    <canvas class="cta-footer__field" aria-hidden="true"></canvas>
+    <div class="crosshairs crosshairs--cta" aria-hidden="true"><i></i><i></i></div>
+    <p class="cta-footer__kicker">Is your big idea ready to take off?</p>
+    <h2 class="cta-footer__title" id="cta-title">
+      <a href="assets/Gurwaansh_Grover_CV.pdf" download><span>Let's work</span> <span>together!</span></a>
+    </h2>
+    <a class="cta-footer__button" href="assets/Gurwaansh_Grover_CV.pdf" download>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m-4-4 4 4 4-4"/></svg>
+      <span>Download my resume</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m-4-4 4 4 4-4"/></svg>
+    </a>
+    <ul class="cta-footer__links">
+      <li><a href="mailto:groverkhush.2002@gmail.com">groverkhush.2002@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/gurwaanshgrover" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="tel:+918307647284">+91 830764 7284</a></li>
+    </ul>
+  </footer>
+
+  <!-- ===================== Constellation: contact ===================== -->
+  <div class="constellation" id="panel-contact" role="dialog" aria-modal="true" aria-labelledby="contact-title" hidden>
+    <h2 class="constellation__title" id="contact-title">Contact · constellation</h2>
+    <button class="constellation__close" type="button" data-close>Close</button>
+    <div class="constellation__stage">
+      <svg class="constellation__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M24 28L50 50L78 24M50 50L70 78"/>
+      </svg>
+      <ul class="constellation__nodes">
+        <li style="display:contents">
+          <a class="node node--left" style="--x:24;--y:28;--i:1" href="mailto:groverkhush.2002@gmail.com">
+            <span class="node__star"></span>
+            <span class="node__text"><strong>Email</strong><small>groverkhush.2002@gmail.com</small></span>
+          </a>
+        </li>
+        <li style="display:contents">
+          <a class="node" style="--x:78;--y:24;--i:2" href="https://www.linkedin.com/in/gurwaanshgrover" target="_blank" rel="noopener">
+            <span class="node__star"></span>
+            <span class="node__text"><strong>LinkedIn</strong><small>@gurwaanshgrover</small></span>
+          </a>
+        </li>
+        <li style="display:contents">
+          <a class="node" style="--x:70;--y:78;--i:3" href="tel:+918307647284">
+            <span class="node__star"></span>
+            <span class="node__text"><strong>Call</strong><small>+91 83076 47284</small></span>
+          </a>
+        </li>
+        <li style="display:contents">
+          <a class="node node--core" style="--x:50;--y:50;--i:0" href="mailto:groverkhush.2002@gmail.com">
+            <span class="node__star"></span>
+            <span class="node__text"><strong>Say hello</strong><small>Open to new orbits</small></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== Loading screen ===================== -->
+  <div id="loader" class="loader" role="status" aria-label="Loading portfolio">
+    <svg class="loader__mark" viewBox="-450 -260 900 520" aria-hidden="true">
+      <defs>
+        <!-- Keeps everything left of the G's diagonal cut (and everything below the bar) -->
+        <clipPath id="gg-cut">
+          <polygon points="-450,-300 83.8,-300 -117.8,-36 450,-36 450,300 -450,300"/>
+        </clipPath>
+        <filter id="gg-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Infinity loop (sits behind the logo) -->
+      <g class="loop">
+        <path class="loop__track"/>
+        <g filter="url(#gg-glow)">
+          <path class="loop__tail" data-len="0.34" data-opacity="0.14" stroke-width="3"/>
+          <path class="loop__tail" data-len="0.20" data-opacity="0.30" stroke-width="5"/>
+          <path class="loop__tail" data-len="0.09" data-opacity="0.60" stroke-width="7"/>
+          <path class="loop__tail" data-len="0.035" data-opacity="1" stroke-width="9"/>
+          <circle class="loop__head" r="9"/>
+        </g>
+      </g>
+
+      <!-- GG mark: two rings, the right one is the left one rotated 180° -->
+      <g class="logo">
+        <g clip-path="url(#gg-cut)">
+          <circle class="logo__ring" r="140" pathLength="1" transform="translate(-115 0) rotate(-60) scale(1 -1)"/>
+        </g>
+        <g transform="rotate(180)">
+          <g clip-path="url(#gg-cut)">
+            <circle class="logo__ring" r="140" pathLength="1" transform="translate(-115 0) rotate(-60) scale(1 -1)"/>
+          </g>
+        </g>
+        <rect class="logo__bar" x="-116" y="-35" width="232" height="70"/>
+      </g>
+    </svg>
+
+    <p class="loader__caption">Loading</p>
+  </div>
+
+  <script src="js/projects.js"></script>
+  <script src="js/space.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/portrait.js"></script>
+  <script src="js/portrait-mask.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/work.js"></script>
+  <script src="js/about.js"></script>
+  <script src="js/constellation.js"></script>
+  <script src="js/cta.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/aura.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>

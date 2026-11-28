@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Gurwaansh Grover</title>
+  <meta name="description" content="Gurwaansh Grover, interaction designer: design that makes sense, crafting unique digital experiences.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/about-page.css">
+  <link rel="stylesheet" href="css/cta.css">
+</head>
+<body class="is-loaded">
+  <canvas id="space" class="space" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav__home" href="index.html" aria-label="Gurwaansh Grover, home">
+      <svg viewBox="-300 -185 600 370" aria-hidden="true">
+        <defs>
+          <clipPath id="nav-cut"><polygon points="-450,-300 83.8,-300 -117.8,-36 450,-36 450,300 -450,300"/></clipPath>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="70">
+          <g clip-path="url(#nav-cut)"><circle cx="-115" r="140"/></g>
+          <g transform="rotate(180)"><g clip-path="url(#nav-cut)"><circle cx="-115" r="140"/></g></g>
+        </g>
+        <rect x="-116" y="-35" width="232" height="70" fill="currentColor"/>
+      </svg>
+    </a>
+    <div class="nav__actions">
+      <!-- Pauses / resumes the moving background -->
+      <button class="nav__round" type="button" data-motion-toggle aria-pressed="false" aria-label="Pause background motion">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c2.2 0 2.6-7 5-7s2.6 10 5 10 2.6-7 5-7 2 4 3 4"/></svg>
+      </button>
+      <a class="nav__pill nav__pill--dark" href="assets/Gurwaansh_Grover_CV.pdf" download>
+        <svg class="nav__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m-4-4 4 4 4-4"/></svg>
+        <span>Resume</span><i class="nav__dot" aria-hidden="true"></i>
+      </a>
+      <button class="nav__pill nav__pill--light" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">
+        <span data-menu-label>Menu</span><i class="nav__dots" aria-hidden="true"></i>
+      </button>
+      <nav class="menu" id="site-menu" aria-label="Site" hidden>
+        <ul>
+        <li><a class="menu__link" href="index.html" data-section="home">Home</a></li>
+        <li><a class="menu__link" href="about.html" data-section="about" aria-current="page">About</a></li>
+        <li><a class="menu__link" href="index.html#projects" data-section="projects">Projects</a></li>
+        <li><a class="menu__link" href="#contact" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1 · Title under a turning cloud of stardust -->
+    <section class="ab-hero" aria-labelledby="ab-title">
+      <canvas class="ab-hero__cloud" aria-hidden="true"></canvas>
+      <div class="crosshairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <h1 class="ab-hero__title" id="ab-title"><span>Interaction Designer</span></h1>
+      <p class="ab-hero__cue">Scroll to explore</p>
+    </section>
+
+    <!-- 2 · The star figure above a realistic Earth (js/about-earth.js) -->
+    <section class="ab-scene" aria-label="Design that makes sense">
+      <div class="ab-scene__stage">
+        <canvas class="ab-scene__canvas" aria-hidden="true"></canvas>
+        <div class="crosshairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="ab-scene__left">
+          <span>Design that</span>
+          <span>makes sense</span>
+          <span>with</span>
+          <em>experiences</em>
+        </p>
+        <p class="ab-scene__right">
+          <em>Crafting unique</em>
+          <em>digital experiences</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- 3 · Expertise: the toolkit, grouped -->
+    <section class="ab-expertise" aria-labelledby="expertise-title">
+      <header class="ab-expertise__head">
+        <h2 class="ab-expertise__title" id="expertise-title">Expertise</h2>
+        <p class="ab-expertise__intro">The tools I reach for, from the first sketch to the final handoff.</p>
+      </header>
+      <ul class="xcards">
+        <li class="xcard" style="--tilt:-1.5deg">
+          <div class="xcard__top"><h3>Design</h3><span class="xcard__glyph" aria-hidden="true">D</span></div>
+          <ul><li>Figma</li><li>Framer</li><li>Adobe XD</li><li>FigJam</li></ul>
+          <div class="xcard__bottom" aria-hidden="true"><span class="xcard__glyph">D</span><span>Design</span></div>
+        </li>
+        <li class="xcard" style="--tilt:1deg">
+          <div class="xcard__top"><h3>Prototyping</h3><span class="xcard__glyph" aria-hidden="true">P</span></div>
+          <ul><li>ProtoPie</li><li>Lovable</li><li>Claude</li></ul>
+          <div class="xcard__bottom" aria-hidden="true"><span class="xcard__glyph">P</span><span>Prototyping</span></div>
+        </li>
+        <li class="xcard" style="--tilt:-.5deg">
+          <div class="xcard__top"><h3>Research</h3><span class="xcard__glyph" aria-hidden="true">R</span></div>
+          <ul><li>Maze</li><li>Hotjar</li><li>A/B Testing</li><li>Miro</li></ul>
+          <div class="xcard__bottom" aria-hidden="true"><span class="xcard__glyph">R</span><span>Research</span></div>
+        </li>
+        <li class="xcard" style="--tilt:2deg">
+          <div class="xcard__top"><h3>Handoff</h3><span class="xcard__glyph" aria-hidden="true">H</span></div>
+          <ul><li>Zeplin</li><li>Jira</li><li>Premiere Rush</li></ul>
+          <div class="xcard__bottom" aria-hidden="true"><span class="xcard__glyph">H</span><span>Handoff</span></div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ===================== Footer: let's work together ===================== -->
+  <footer class="cta-footer" id="contact" aria-labelledby="cta-title">
+    <canvas class="cta-footer__field" aria-hidden="true"></canvas>
+    <div class="crosshairs crosshairs--cta" aria-hidden="true"><i></i><i></i></div>
+    <p class="cta-footer__kicker">Is your big idea ready to take off?</p>
+    <h2 class="cta-footer__title" id="cta-title">
+      <a href="assets/Gurwaansh_Grover_CV.pdf" download><span>Let's work</span> <span>together!</span></a>
+    </h2>
+    <a class="cta-footer__button" href="assets/Gurwaansh_Grover_CV.pdf" download>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m-4-4 4 4 4-4"/></svg>
+      <span>Download my resume</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m-4-4 4 4 4-4"/></svg>
+    </a>
+    <ul class="cta-footer__links">
+      <li><a href="mailto:groverkhush.2002@gmail.com">groverkhush.2002@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/gurwaanshgrover" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="tel:+918307647284">+91 830764 7284</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/space.js"></script>
+  <script src="js/portrait.js"></script>
+  <script src="js/portrait-mask.js"></script>
+  <script src="js/about-page.js"></script>
+  <script src="js/about-earth.js"></script>
+  <script src="js/cta.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/aura.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+/* ---------- Hero ---------- */
+
+/* The section is taller than the screen; the stage sticks while the statement
+   spreads, zooms and fades (driven by hero.js), then the showcase scrolls in. */
+.hero {
+  --fig-h: 80vh;
+  position: relative;
+  z-index: 10;
+  height: 240vh;
+}
+
+.hero__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+}
+
+.hero__figure {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Darkens the vortex behind the figure so the star body reads */
+.hero__stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  width: calc(var(--fig-h) * 1.2);
+  height: calc(var(--fig-h) * 1.2);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .8), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+/* Fallback when WebGL is unavailable */
+.no-webgl .hero__figure { display: none; }
+
+/* Hero UI fades up after the loader */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .9s ease, transform .9s var(--ease-out);
+  transition-delay: calc(1.6s + var(--d, 0s));
+}
+
+.is-loaded .reveal { opacity: 1; transform: none; }
+.is-warping .reveal,
+.is-warping .hero__statement,
+.is-warping .nav { opacity: 0; transition: opacity .4s ease; }
+
+/* ---------- Statement ---------- */
+
+.hero__statement {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: min(1180px, calc(100% - 2 * var(--gutter)));
+  margin: 0;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  font-size: clamp(26px, 3.7vw, 64px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-shadow: 0 0 40px rgba(0, 0, 0, .8);
+  pointer-events: none;
+  will-change: transform, filter;
+}
+
+/* Words are split by hero.js: the outer span is moved by scroll, the inner one reveals on load */
+.word { display: inline-block; will-change: transform, opacity; }
+
+.word__inner {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(.4em);
+  filter: blur(8px);
+  transition: opacity .9s ease, transform 1s var(--ease-out), filter .9s ease;
+  transition-delay: calc(1.5s + var(--i) * 45ms);
+}
+
+.is-loaded .word__inner { opacity: 1; transform: none; filter: none; }
+
+/* ---------- Resume CTA (in the nav) ---------- */
+
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 999px;
+  font-size: 14px;
+  letter-spacing: .01em;
+  background: rgba(255, 255, 255, .04);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: color .35s ease, border-color .35s ease, box-shadow .5s ease;
+}
+
+/* White fill sweeps in from the left on hover */
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--fg);
+  transform: translateX(-101%);
+  transition: transform .5s var(--ease-out);
+}
+
+.cta__label,
+.cta__icon { position: relative; }
+
+.cta__icon {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  color: var(--bg);
+  border-color: var(--fg);
+  box-shadow: 0 0 28px 2px rgba(170, 195, 255, .3);
+}
+
+.cta:hover::before,
+.cta:focus-visible::before { transform: none; }
+.cta:hover .cta__icon { animation: cta-drop .9s var(--ease-out) infinite; }
+
+@keyframes cta-drop {
+  0%   { transform: translateY(-3px); opacity: 0; }
+  40%  { opacity: 1; }
+  100% { transform: translateY(2px); opacity: 1; }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .55; }
+}
+
+/* ---------- Scroll cue ---------- */
+
+.scroll-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  margin-left: -11px;
+}
+
+.scroll-cue__track {
+  display: block;
+  width: 22px;
+  height: 36px;
+  border: 1px solid var(--fg-faint);
+  border-radius: 11px;
+}
+
+.scroll-cue__dot {
+  display: block;
+  width: 3px;
+  height: 6px;
+  margin: 7px auto 0;
+  border-radius: 2px;
+  background: var(--fg);
+  animation: scroll-dot 2s var(--ease-out) infinite;
+}
+
+@keyframes scroll-dot {
+  0%   { transform: translateY(0); opacity: 0; }
+  30%  { opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+
+@media (max-width: 720px) {
+  .hero__statement { top: 34%; font-size: clamp(22px, 6.4vw, 30px); }
+  .cta { padding: 9px; }
+  .cta__label { display: none; }
+}
+
+/* ---------- Constellation panels ---------- */
+
+.constellation {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: 80px var(--gutter);
+  background: rgba(0, 0, 0, .72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+
+.constellation.is-open { opacity: 1; }
+
+.constellation__close {
+  position: absolute;
+  top: 28px;
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.constellation__close::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(45deg, transparent 47%, currentColor 47% 53%, transparent 53%),
+    linear-gradient(-45deg, transparent 47%, currentColor 47% 53%, transparent 53%);
+}
+
+.constellation__close:hover { color: var(--fg); }
+
+.constellation__title {
+  position: absolute;
+  top: 30px;
+  left: var(--gutter);
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.constellation__stage {
+  position: relative;
+  width: min(920px, 100%);
+  height: min(560px, 70vh);
+}
+
+.constellation__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.constellation__lines path {
+  fill: none;
+  stroke: rgba(255, 255, 255, .28);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s var(--ease-draw) .25s;
+}
+
+.is-open .constellation__lines path { stroke-dashoffset: 0; }
+
+.constellation__nodes { margin: 0; padding: 0; list-style: none; }
+
+.node {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transform: translate(-7px, -50%) scale(.6);
+  opacity: 0;
+  transition: opacity .5s ease, transform .6s var(--ease-out);
+  transition-delay: calc(.15s + var(--i, 0) * .12s);
+}
+
+.is-open .node { opacity: 1; transform: translate(-7px, -50%); }
+
+.node--left { flex-direction: row-reverse; transform: translate(calc(-100% + 7px), -50%) scale(.6); text-align: right; }
+.is-open .node--left { transform: translate(calc(-100% + 7px), -50%); }
+
+.node__star {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--fg);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 4px #fff);
+  animation: star-twinkle 3s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -.7s);
+}
+
+.node__text { display: grid; gap: 4px; }
+.node__text strong { font-size: 14px; font-weight: 500; }
+.node__text small {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+a.node:hover .node__text strong { text-decoration: underline; text-underline-offset: 4px; }
+
+/* The bright core star of a constellation */
+.node--core {
+  flex-direction: column;
+  gap: 16px;
+  transform: translate(-50%, -50%) scale(.6);
+  text-align: center;
+}
+
+.is-open .node--core { transform: translate(-50%, -50%); }
+
+.node--core .node__star {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 24px rgba(170, 195, 255, .8));
+  transition: transform .6s var(--ease-out);
+}
+
+.node--core:hover .node__star { transform: rotate(45deg) scale(1.2); }
+
+.node--core .node__text strong {
+  font-size: 13px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .constellation__stage { height: auto; }
+  .constellation__lines { display: none; }
+  .constellation__nodes {
+    display: grid;
+    gap: 22px;
+    padding-left: 18px;
+    border-left: 1px solid var(--fg-faint);
+  }
+  .node,
+  .node--left,
+  .node--core {
+    position: relative;
+    left: auto;
+    top: auto;
+    flex-direction: row;
+    text-align: left;
+    transform: translateX(-26px) scale(.9);
+  }
+  .is-open .node,
+  .is-open .node--left,
+  .is-open .node--core { transform: translateX(-26px); }
+  .node--core { order: -1; }
+  .node--core .node__star { width: 24px; height: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .word__inner, .node, .constellation__lines path { transition-duration: .01s; transition-delay: 0s; }
+  .scroll-cue__dot, .node__star, .grain { animation: none; }
+}

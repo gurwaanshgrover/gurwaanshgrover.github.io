@@ -1,0 +1,454 @@
+:root {
+  --bg: #000;
+  --fg: #fff;
+  --fg-dim: rgba(255, 255, 255, .55);
+  --fg-faint: rgba(255, 255, 255, .18);
+  --nebula: #8fb0ff;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ease-draw: cubic-bezier(.65, 0, .35, 1);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --gutter: clamp(16px, 4vw, 56px);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-loading { overflow: hidden; }
+
+/* `hidden` must win over component display rules (e.g. the fixed contact overlay) */
+[hidden] { display: none !important; }
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Shared space background ---------- */
+
+.space {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* Film grain keeps the blacks from feeling flat */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 50;
+  pointer-events: none;
+  opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-3%, 2%); }
+  40%  { transform: translate(2%, -3%); }
+  60%  { transform: translate(-2%, -1%); }
+  80%  { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* A row of thin "+" markers across the screen, as on the reference */
+.crosshairs {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 42%;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.crosshairs i {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  opacity: .45;
+}
+
+.crosshairs i::before,
+.crosshairs i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: var(--fg);
+}
+
+.crosshairs i::before { width: 14px; height: 1px; margin: -.5px 0 0 -7px; }
+.crosshairs i::after { width: 1px; height: 14px; margin: -7px 0 0 -.5px; }
+
+/* ---------- Star-ring cursor (js/cursor.js) ---------- */
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  pointer-events: none;
+  display: none;
+  mix-blend-mode: difference; /* stays visible over white surfaces like the menu */
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * { cursor: none !important; }
+  html.has-cursor .cursor { display: block; }
+}
+
+/* ---------- Aura (js/aura.js): soft nebula glow + drifting stardust ---------- */
+
+.aura-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1400;                   /* over everything; screen blend only ever adds a faint light */
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side,
+    rgba(143, 176, 255, .085), rgba(143, 120, 255, .035) 55%, transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  animation: aura-breathe 7s ease-in-out infinite;
+}
+
+.aura-glow.is-on { opacity: 1; }
+
+@keyframes aura-breathe {
+  0%, 100% { scale: 1; }
+  50%      { scale: 1.08; }
+}
+
+.aura-dust {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Navigation (logo left; round motion toggle, Resume and Menu pills right) ---------- */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px var(--gutter);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity .8s ease .6s, transform .8s var(--ease-out) .6s;
+}
+
+.is-loaded .nav { opacity: 1; transform: none; }
+.is-loaded .nav > * { pointer-events: auto; } /* not clickable while the loader runs */
+
+/* Soft fade so scrolled content doesn't collide with the header */
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -30px;
+  z-index: -1;
+  background: linear-gradient(rgba(0, 0, 0, .8), rgba(0, 0, 0, .45) 60%, transparent);
+  pointer-events: none;
+}
+
+.nav__home { display: block; width: 52px; }
+.nav__home svg { display: block; width: 100%; height: auto; fill: var(--fg); }
+
+.nav__actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav__round,
+.nav__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  transition: background .35s ease, color .35s ease, transform .4s var(--ease-out);
+}
+
+.nav__round {
+  width: 56px;
+  color: var(--bg);
+  background: #e9ebf2;
+}
+
+.nav__round svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  animation: wave 2.4s ease-in-out infinite;
+}
+
+.nav__round[aria-pressed="true"] svg { animation: none; }
+.nav__round[aria-pressed="true"] svg path { d: path("M3 12h18"); }
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(1); }
+  50%      { transform: scaleY(.55); }
+}
+
+.nav__pill { gap: 14px; padding: 0 30px; }
+
+.nav__pill--dark { color: var(--fg); background: #2a2c38; }
+.nav__pill--light { color: var(--bg); background: var(--fg); }
+
+.nav__round:hover,
+.nav__pill:hover { transform: translateY(-2px); }
+
+/* Resume: the dot turns into a download arrow on hover */
+.nav__dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; transition: transform .3s ease; }
+.nav__arrow {
+  width: 0;
+  height: 16px;
+  margin-right: -14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: width .35s var(--ease-out), margin .35s var(--ease-out), opacity .3s ease;
+}
+
+.nav__pill--dark:hover,
+.nav__pill--dark:focus-visible { background: #3d5afe; }
+.nav__pill--dark:hover .nav__arrow,
+.nav__pill--dark:focus-visible .nav__arrow { width: 16px; margin-right: 0; opacity: 1; }
+.nav__pill--dark:hover .nav__dot { transform: scale(0); }
+
+/* Menu: two stacked dots that turn sideways on hover / while open */
+.nav__dots {
+  position: relative;
+  width: 5px;
+  height: 5px;
+  margin: -6px 0 0;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 7px 0 currentColor;
+  transform-origin: 50% 6px;
+  transition: transform .45s var(--ease-out);
+}
+
+.nav__pill--light:hover,
+.nav__pill--light[aria-expanded="true"] { background: #e6e8fb; }
+.nav__pill--light:hover .nav__dots,
+.nav__pill--light[aria-expanded="true"] .nav__dots { transform: rotate(90deg); }
+
+/* Round button: lavender wash and a livelier wave */
+.nav__round:hover { background: #e6e8fb; }
+.nav__round:hover svg { animation-duration: .9s; }
+
+/* ---------- Dropdown ---------- */
+
+.menu {
+  --hover: #e6e8fb;
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  width: max(100%, 360px);
+  padding: 16px 14px;
+  border-radius: 14px;
+  color: var(--bg);
+  background: var(--fg);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+  opacity: 0;
+  transform: translateY(-10px) scale(.98);
+  transform-origin: 100% 0;
+  transition: opacity .3s ease, transform .4s var(--ease-out);
+}
+
+.menu.is-open { opacity: 1; transform: none; }
+.menu ul { margin: 0; padding: 0; list-style: none; }
+
+.menu__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 26px;
+  overflow: hidden;
+  border-radius: 999px;
+  font-size: clamp(28px, 2.6vw, 40px);
+  line-height: 1;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  isolation: isolate;
+}
+
+/* Lavender pill that grows in from the left on hover */
+.menu__link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--hover);
+  transform: scaleX(.2);
+  transform-origin: 0 50%;
+  opacity: 0;
+  transition: transform .5s var(--ease-out), opacity .3s ease;
+}
+
+.menu__label {
+  display: inline-block;
+  transition: transform .5s var(--ease-out);
+}
+
+/* Current-section dot, swapped for an arrow on hover */
+.menu__link::after {
+  content: "";
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: scale(0);
+  transition: transform .35s var(--ease-out);
+}
+
+.menu__arrow {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: translateX(-18px);
+  transition: opacity .3s ease, transform .5s var(--ease-out);
+}
+
+.menu__link[aria-current="page"]::after,
+.menu__link[aria-current="location"]::after { transform: none; }
+
+.menu__link:hover::before,
+.menu__link:focus-visible::before { transform: none; opacity: 1; }
+.menu__link:hover .menu__label,
+.menu__link:focus-visible .menu__label { transform: translateX(6px); }
+.menu__link:hover .menu__arrow,
+.menu__link:focus-visible .menu__arrow { opacity: 1; transform: none; }
+.menu__link:hover::after,
+.menu__link:focus-visible::after { transform: scale(0); }
+.menu__link:focus-visible { outline-offset: -4px; }
+
+/* Items cascade in when the menu opens */
+.menu li {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .35s ease, transform .5s var(--ease-out);
+}
+
+.menu.is-open li { opacity: 1; transform: none; }
+.menu.is-open li:nth-child(2) { transition-delay: .05s; }
+.menu.is-open li:nth-child(3) { transition-delay: .1s; }
+.menu.is-open li:nth-child(4) { transition-delay: .15s; }
+
+@media (max-width: 640px) {
+  .nav { padding-top: 18px; }
+  .nav__home { width: 40px; }
+  .nav__actions { gap: 8px; }
+  .nav__round, .nav__pill { height: 44px; font-size: 13px; }
+  .nav__round { width: 44px; }
+  .nav__pill { padding: 0 18px; gap: 10px; }
+  .menu { width: calc(100vw - 2 * var(--gutter)); padding: 10px; }
+  .menu__link { padding: 18px 20px; }
+}
+
+@media (max-width: 380px) {
+  .nav__round { display: none; }
+}
+
+/* Case-study "Back" pill, centred in the header */
+.nav__back {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 10px;
+  padding: 0 26px 0 22px;
+}
+
+.nav__back svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .4s var(--ease-out);
+}
+
+.nav__back:hover { transform: translateX(-50%) translateY(-2px); background: #e6e8fb; }
+.nav__back:hover svg { transform: translateX(-4px); }
+
+@media (max-width: 640px) {
+  .nav__back { position: static; transform: none; margin-left: auto; margin-right: 8px; padding: 0 14px; }
+  .nav__back:hover { transform: none; }
+  .nav__back span { display: none; }
+}
