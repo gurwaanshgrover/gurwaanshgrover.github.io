@@ -15,7 +15,6 @@
   const hero = document.querySelector('.ab-hero');
   const left = hero?.querySelector('[data-role-left]');
   const right = hero?.querySelector('[data-role-right]');
-  const index = hero?.querySelector('[data-role-index]');
   const ROLES = [['Interaction', 'Designer'], ['UX/UI', 'Designer'], ['Product', 'Designer']];
   const HOLD = 2600;                 // ms each role stays on screen
 
@@ -46,7 +45,6 @@
         const [a, b] = ROLES[role];
         letters(left, a);
         letters(right, b, a.length);
-        if (index) index.textContent = `0${role + 1} / 0${ROLES.length}`;
       }, outTime);
     };
     if (!reduceMotion) setInterval(next, HOLD + 1600);
