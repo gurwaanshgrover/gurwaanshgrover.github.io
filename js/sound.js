@@ -4,7 +4,8 @@
  * gentle sub pulse, all through a long synthetic reverb.
  * On by default (from the first interaction the browser allows); the
  * header's sound button stops and restarts it, and "off" is remembered.
- * While it's on, every click also makes a soft droplet note.
+ * While it's on, every click also makes a soft droplet note, and tiles
+ * and buttons answer the mouse with a quieter one.
  */
 (() => {
   const button = document.querySelector('[data-sound-toggle]');
@@ -163,6 +164,38 @@
     }
   }
 
+  // Hover: a whisper of the same droplet, higher and much quieter, as the
+  // pointer enters a tile or button
+  const HOVER_NOTES = [88, 91, 93];     // E6 G6 A6
+  const HOVERABLE = 'a, button, [role="button"], summary, .work-card, .xcard, .ct-row, .hz-cards__list > li';
+  let hovered = null;
+  let lastHover = 0;
+  function hover(e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    const el = e.target.closest?.(HOVERABLE);
+    if (el === hovered) return;
+    hovered = el;
+    if (!el || !ctx || !playing || ctx.state !== 'running') return;
+    const t = ctx.currentTime;
+    if (t - lastHover < 0.07) return;   // skimming across many items stays quiet
+    lastHover = t;
+    const o = ctx.createOscillator();
+    const lp = ctx.createBiquadFilter();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.value = midi(HOVER_NOTES[Math.floor(Math.random() * HOVER_NOTES.length)]);
+    lp.type = 'lowpass';
+    lp.frequency.value = 2200;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.045, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+    o.connect(lp).connect(g);
+    g.connect(taps);
+    g.connect(wet);
+    o.start(t);
+    o.stop(t + 0.45);
+  }
+
   // Lay down one bar of music starting at time t
   function scheduleBar(t) {
     const chord = CHORDS[Math.floor(bar / 2) % CHORDS.length];
@@ -237,6 +270,7 @@
 
   // Every click (or keyboard activation) taps while sound is on
   addEventListener('click', tap, true);
+  addEventListener('pointerover', hover, { passive: true });
 
   // Go quiet while the tab is in the background
   document.addEventListener('visibilitychange', () => {
