@@ -4,6 +4,7 @@
  * gentle sub pulse, all through a long synthetic reverb.
  * On by default (from the first interaction the browser allows); the
  * header's sound button stops and restarts it, and "off" is remembered.
+ * While it's on, every click also makes a soft tap.
  */
 (() => {
   const button = document.querySelector('[data-sound-toggle]');
@@ -26,7 +27,7 @@
     { root: 43, pad: [55, 59, 62, 64], arp: [67, 71, 74, 76, 79] },
   ];
 
-  let ctx, master, wet, delay, playing = false, timer = 0, nextBar = 0, bar = 0;
+  let ctx, master, wet, delay, taps, playing = false, timer = 0, nextBar = 0, bar = 0;
 
   const store = (v) => { try { localStorage.setItem(KEY, v); } catch {} };
   const stored = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
@@ -50,6 +51,11 @@
     master = ctx.createGain();
     master.gain.value = 0;
     master.connect(comp).connect(ctx.destination);
+
+    // click taps skip the music's fade so they're heard straight away
+    taps = ctx.createGain();
+    taps.gain.value = 0.5;
+    taps.connect(comp);
 
     const reverb = ctx.createConvolver();
     reverb.buffer = impulse(5, 2.6);
@@ -127,6 +133,40 @@
     o.stop(t + BEAT * 2);
   }
 
+  // A soft, woody tap: a quick falling blip plus a breath of filtered noise
+  function tap() {
+    if (!ctx || !playing || ctx.state !== 'running') return;
+    const t = ctx.currentTime;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(1300 + Math.random() * 200, t);
+    o.frequency.exponentialRampToValueAtTime(520, t + 0.05);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.32, t + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    o.connect(g);
+    g.connect(taps);
+    g.connect(wet);
+    o.start(t);
+    o.stop(t + 0.1);
+
+    const len = Math.round(ctx.sampleRate * 0.02);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const n = ctx.createBufferSource();
+    const bp = ctx.createBiquadFilter();
+    const ng = ctx.createGain();
+    n.buffer = buf;
+    bp.type = 'bandpass';
+    bp.frequency.value = 3200;
+    bp.Q.value = 1.2;
+    ng.gain.value = 0.12;
+    n.connect(bp).connect(ng).connect(taps);
+    n.start(t);
+  }
+
   // Lay down one bar of music starting at time t
   function scheduleBar(t) {
     const chord = CHORDS[Math.floor(bar / 2) % CHORDS.length];
@@ -198,6 +238,9 @@
     build();
     ctx.resume().then(() => { if (ctx.state === 'running' && !playing) resume(); }).catch(() => {});
   }
+
+  // Every click (or keyboard activation) taps while sound is on
+  addEventListener('click', tap, true);
 
   // Go quiet while the tab is in the background
   document.addEventListener('visibilitychange', () => {
