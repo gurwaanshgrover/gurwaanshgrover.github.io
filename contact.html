@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Gurwaansh Grover</title>
+  <meta name="description" content="Get in touch with Gurwaansh Grover, interaction designer: email, phone and LinkedIn.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="css/base.css?v=202611281228">
+  <link rel="stylesheet" href="css/contact.css?v=202611281228">
+</head>
+<body class="is-loaded">
+  <canvas id="space" class="space" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav__home" href="index.html" aria-label="Gurwaansh Grover, home">
+      <svg viewBox="-300 -185 600 370" aria-hidden="true">
+        <defs>
+          <clipPath id="nav-cut"><polygon points="-450,-300 83.8,-300 -117.8,-36 450,-36 450,300 -450,300"/></clipPath>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="70">
+          <g clip-path="url(#nav-cut)"><circle cx="-115" r="140"/></g>
+          <g transform="rotate(180)"><g clip-path="url(#nav-cut)"><circle cx="-115" r="140"/></g></g>
+        </g>
+        <rect x="-116" y="-35" width="232" height="70" fill="currentColor"/>
+      </svg>
+    </a>
+    <div class="nav__actions">
+      <!-- Turns the ambient score on / off -->
+      <button class="nav__round nav__round--sound" type="button" data-sound-toggle aria-pressed="false" aria-label="Turn background music on">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="snd-body" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="snd-wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="snd-off" d="m16 9.5 5 5m0-5-5 5"/></svg>
+      </button>
+      <!-- Pauses / resumes the moving background -->
+      <button class="nav__round" type="button" data-motion-toggle aria-pressed="false" aria-label="Pause background motion">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c2.2 0 2.6-7 5-7s2.6 10 5 10 2.6-7 5-7 2 4 3 4"/></svg>
+      </button>
+      <a class="nav__pill nav__pill--dark" href="assets/Gurwaansh_Grover_CV.pdf" download>
+        <svg class="nav__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m-4-4 4 4 4-4"/></svg>
+        <span>Resume</span><i class="nav__dot" aria-hidden="true"></i>
+      </a>
+      <button class="nav__pill nav__pill--light" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">
+        <span data-menu-label>Menu</span><i class="nav__dots" aria-hidden="true"></i>
+      </button>
+      <nav class="menu" id="site-menu" aria-label="Site" hidden>
+        <ul>
+        <li><a class="menu__link" href="index.html" data-section="home">Home</a></li>
+        <li><a class="menu__link" href="about.html" data-section="about">About</a></li>
+        <li><a class="menu__link" href="index.html#projects" data-section="projects">Projects</a></li>
+        <li><a class="menu__link" href="contact.html" data-section="contact" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- The view from a ship: Earth through a porthole (js/contact.js) -->
+  <main class="ct">
+    <div class="ct__room" aria-hidden="true"></div>
+
+    <header class="ct__head">
+      <p class="ct__kicker">Contact · Transmission open</p>
+      <h1 class="ct__title">Say hello from <em>orbit</em></h1>
+    </header>
+
+    <div class="ct__window" aria-hidden="true">
+      <canvas class="ct__view"></canvas>
+      <i class="ct__glass"></i>
+      <svg class="ct__crew" viewBox="0 0 60 160">
+        <circle cx="30" cy="14" r="10.5"/>
+        <path d="M21 27q9-5 18 0l6 7q3 26 1 52l-4 2-1 70h-8l-3-58-3 58h-8l-1-70-4-2q-2-26 1-52z"/>
+      </svg>
+    </div>
+
+    <ul class="ct__links">
+      <li>
+        <span class="ct__label">Email</span>
+        <a class="ct__link" href="mailto:groverkhush.2002@gmail.com">groverkhush.2002@gmail.com<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+      </li>
+      <li>
+        <span class="ct__label">Phone</span>
+        <a class="ct__link" href="tel:+918307647284">+91 830764 7284<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+      </li>
+      <li>
+        <span class="ct__label">LinkedIn</span>
+        <a class="ct__link" href="https://www.linkedin.com/in/gurwaanshgrover" target="_blank" rel="noopener">in/gurwaanshgrover<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+      </li>
+      <li>
+        <span class="ct__label">Resume</span>
+        <a class="ct__link" href="assets/Gurwaansh_Grover_CV.pdf" download>Download CV<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m-4-4 4 4 4-4"/></svg></a>
+      </li>
+    </ul>
+
+    <footer class="ct__meta">
+      <p><strong>Beyond Earth</strong><span>© 2026 Gurwaansh Grover</span></p>
+      <p><strong>Gurwaansh</strong><span>Interaction designer · open to new missions</span></p>
+      <p><span>gurwaanshgrover.github.io</span><span>All rights reserved.</span></p>
+    </footer>
+  </main>
+
+  <script src="js/space.js?v=202611281228"></script>
+  <script src="js/contact.js?v=202611281228"></script>
+  <script src="js/nav.js?v=202611281228"></script>
+  <script src="js/sound.js?v=202611281228"></script>
+  <script src="js/aura.js?v=202611281228"></script>
+  <script src="js/cursor.js?v=202611281228"></script>
+</body>
+</html>

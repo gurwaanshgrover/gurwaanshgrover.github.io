@@ -8,6 +8,7 @@ Plain HTML, CSS and JavaScript — no build step.
 - `index.html` — loader, hero, featured work, about, experience
 - `project.html?id=…` — case studies, rendered from `js/projects.js`
 - `about.html` — about page and expertise
+- `contact.html` — contact page: Earth through a ship's porthole
 
 Run locally by serving this folder with any static server, e.g.
 
