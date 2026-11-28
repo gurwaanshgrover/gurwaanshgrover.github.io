@@ -73,12 +73,8 @@
       // screen space with y up, origin at the centre of the bottom edge, in units of screen width
       vec2 p = vec2((px.x - res.x * 0.5) / res.x, px.y / res.x);
 
-      // ---- stars ----
-      vec2 cell = floor(px / 3.0);
-      float st = hash(vec3(cell, 1.0));
-      float star = step(0.9965, st) * (0.4 + 0.6 * hash(vec3(cell, 2.0)));
-      star *= 0.7 + 0.3 * sin(uTime * (1.0 + st * 3.0) + st * 40.0);
-      vec3 col = vec3(0.012, 0.014, 0.025) + vec3(0.85, 0.9, 1.0) * star;
+      // ---- plain deep space (no star field) ----
+      vec3 col = vec3(0.012, 0.014, 0.025);
 
       // ---- the Earth, ray-traced from a camera in low orbit looking out to the horizon ----
       vec2 uv = (px - res * 0.5) / res.y;               // y up, screen height = 1

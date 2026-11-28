@@ -8,7 +8,7 @@
 (() => {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (window.Space) Space.set({ bright: 0.12, speed: 0.2, zoom: 1.5, hole: 260 }, true);
+  if (window.Space) Space.set({ bright: 0, speed: 0 }, true);
   requestAnimationFrame(() => document.body.classList.add('is-ready'));
 
   // ---------- 1 · Hero ----------
