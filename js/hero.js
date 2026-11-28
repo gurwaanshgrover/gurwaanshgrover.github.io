@@ -199,7 +199,7 @@
     const mobile = W < 720;
     figH = mobile ? Math.min(H * 0.62, W * 1.2) : Math.min(H * 0.8, W * 0.7);
     origin.x = W / 2;
-    origin.y = H * (mobile ? 0.56 : 0.53);
+    origin.y = H * (mobile ? 0.47 : 0.53);
     hero.style.setProperty('--fig-h', figH + 'px');
 
     // Where the loader's logo sits (same sizing rule as .loader__mark, centred on screen)

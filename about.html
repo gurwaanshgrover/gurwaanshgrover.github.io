@@ -7,10 +7,11 @@
   <meta name="description" content="Gurwaansh Grover, interaction designer: design that makes sense, crafting unique digital experiences.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261128130115">
-  <link rel="stylesheet" href="css/about-page.css?v=20261128130115">
-  <link rel="stylesheet" href="css/cta.css?v=20261128130115">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap">
+  <link rel="stylesheet" href="css/base.css?v=20261128220019">
+  <link rel="stylesheet" href="css/about-page.css?v=20261128220019">
+  <link rel="stylesheet" href="css/cta.css?v=20261128220019">
+  <link rel="stylesheet" href="css/type.css?v=20261128220019">
 </head>
 <body class="is-loaded">
   <canvas id="space" class="space" aria-hidden="true"></canvas>
@@ -59,6 +60,24 @@
   <main>
     <!-- 1 · An astronaut looking back at us; the roles fade through either side of the helmet -->
     <section class="ab-hero" aria-labelledby="ab-title">
+      <!-- the toolkit, hidden in the dark until the pointer's light finds it -->
+      <ul class="ab-tools" aria-label="Tools I use">
+          <li class="ab-tools__item ab-tools__item--xl" style="--x:14%;--y:22%">Figma</li>
+          <li class="ab-tools__item ab-tools__item--m" style="--x:34%;--y:17%">Framer</li>
+          <li class="ab-tools__item ab-tools__item--xl" style="--x:67%;--y:19%">Claude Code</li>
+          <li class="ab-tools__item ab-tools__item--m" style="--x:87%;--y:26%">Adobe XD</li>
+          <li class="ab-tools__item ab-tools__item--s" style="--x:7%;--y:35%">FigJam</li>
+          <li class="ab-tools__item ab-tools__item--l is-script" style="--x:24%;--y:33%">Claude</li>
+          <li class="ab-tools__item ab-tools__item--l is-script" style="--x:79%;--y:35%">Lovable</li>
+          <li class="ab-tools__item ab-tools__item--s" style="--x:93%;--y:40%">ProtoPie</li>
+          <li class="ab-tools__item ab-tools__item--m" style="--x:9%;--y:60%">Maze</li>
+          <li class="ab-tools__item ab-tools__item--l is-script" style="--x:25%;--y:69%">Hotjar</li>
+          <li class="ab-tools__item ab-tools__item--s" style="--x:13%;--y:82%">A/B Testing</li>
+          <li class="ab-tools__item ab-tools__item--l" style="--x:90%;--y:58%">Miro</li>
+          <li class="ab-tools__item ab-tools__item--m" style="--x:76%;--y:70%">Zeplin</li>
+          <li class="ab-tools__item ab-tools__item--s" style="--x:86%;--y:85%">Premiere Rush</li>
+          <li class="ab-tools__item ab-tools__item--m is-script" style="--x:62%;--y:91%">Jira</li>
+      </ul>
       <div class="ab-astro" aria-hidden="true">
         <img src="assets/astronaut-helmet.jpg" alt="" width="735" height="490">
         <i class="ab-astro__flare"></i>
@@ -69,7 +88,7 @@
         <span class="ab-hero__word ab-hero__word--left" data-role-left aria-hidden="true">Interaction</span>
         <span class="ab-hero__word ab-hero__word--right" data-role-right aria-hidden="true">Designer</span>
       </h1>
-      <p class="ab-hero__cue">Hover to explore</p>
+      <p class="ab-hero__cue">Move your light to find my tools</p>
     </section>
 
     <!-- 2 · The star figure above a realistic Earth (js/about-earth.js) -->
@@ -82,10 +101,6 @@
           <span>makes sense</span>
           <span>with</span>
           <em>experiences</em>
-        </p>
-        <p class="ab-scene__right">
-          <em>Crafting unique</em>
-          <em>digital experiences</em>
         </p>
       </div>
     </section>
@@ -129,27 +144,22 @@
     <h2 class="cta-footer__title" id="cta-title">
       <a href="assets/Gurwaansh_Grover_CV.pdf" download><span>Let's work</span> <span>together!</span></a>
     </h2>
-    <a class="cta-footer__button" href="assets/Gurwaansh_Grover_CV.pdf" download>
+    <a class="cta-footer__button" href="assets/Gurwaansh_Grover_CV.pdf" download data-launch>
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m-4-4 4 4 4-4"/></svg>
       <span>Download my resume</span>
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m-4-4 4 4 4-4"/></svg>
     </a>
-    <ul class="cta-footer__links">
-      <li><a href="mailto:groverkhush.2002@gmail.com">groverkhush.2002@gmail.com</a></li>
-      <li><a href="https://www.linkedin.com/in/gurwaanshgrover" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="tel:+918307647284">+91 830764 7284</a></li>
-    </ul>
   </footer>
 
-  <script src="js/space.js?v=20261128130115"></script>
-  <script src="js/portrait.js?v=20261128130115"></script>
-  <script src="js/portrait-mask.js?v=20261128130115"></script>
-  <script src="js/about-page.js?v=20261128130115"></script>
-  <script src="js/about-earth.js?v=20261128130115"></script>
-  <script src="js/cta.js?v=20261128130115"></script>
-  <script src="js/nav.js?v=20261128130115"></script>
-  <script src="js/sound.js?v=20261128130115"></script>
-  <script src="js/aura.js?v=20261128130115"></script>
-  <script src="js/cursor.js?v=20261128130115"></script>
+  <script src="js/space.js?v=20261128220019"></script>
+  <script src="js/portrait.js?v=20261128220019"></script>
+  <script src="js/portrait-mask.js?v=20261128220019"></script>
+  <script src="js/about-page.js?v=20261128220019"></script>
+  <script src="js/about-earth.js?v=20261128220019"></script>
+  <script src="js/cta.js?v=20261128220019"></script>
+  <script src="js/nav.js?v=20261128220019"></script>
+  <script src="js/sound.js?v=20261128220019"></script>
+  <script src="js/aura.js?v=20261128220019"></script>
+  <script src="js/cursor.js?v=20261128220019"></script>
 </body>
 </html>

@@ -296,50 +296,146 @@
   to   { opacity: 1; transform: none; }
 }
 
-/* ---------- Achievement / skills / tools ---------- */
+/* ---------- Achievement and capabilities ---------- */
 
 .xp__extra {
   display: grid;
-  grid-template-columns: 1fr 1.2fr 1.2fr;
-  gap: clamp(28px, 4vw, 64px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: stretch;
   margin-top: clamp(64px, 10vh, 110px);
 }
 
 .xp__label {
-  display: block;
-  margin-bottom: 18px;
-  font-family: var(--mono);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(18px, 3vh, 28px);
   font-size: 11px;
-  letter-spacing: .2em;
+  letter-spacing: .24em;
   text-transform: uppercase;
   color: var(--fg-dim);
 }
 
-.xp__award p { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, .78); }
-.xp__award strong {
+/* a four-point star, like the poster's */
+.spark {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: #fff;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, .8));
+}
+
+/* the award card: a framed poster with a cold glow that wakes on hover */
+.award {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 3.4vw, 48px);
+  overflow: hidden;
+  border: 1px solid var(--fg-faint);
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgba(143, 176, 255, .08), rgba(255, 255, 255, .01) 55%);
+  isolation: isolate;
+}
+
+.award__glow {
+  position: absolute;
+  right: -20%;
+  top: -40%;
+  z-index: -1;
+  width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(143, 176, 255, .35), rgba(42, 55, 255, .12) 40%, transparent 70%);
+  filter: blur(10px);
+  opacity: .55;
+  transition: opacity .8s ease, transform 1.2s var(--ease-out);
+}
+
+.award:hover .award__glow { opacity: 1; transform: translate(-8%, 10%) scale(1.1); }
+
+.award__marks { top: 18px; left: 18px; right: 18px; }
+.award__marks i:first-child { visibility: hidden; }
+.award__brand { text-transform: none; }
+
+.award__name {
+  margin: 0;
+  font-size: clamp(30px, 3.2vw, 54px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.award__name em {
   display: block;
-  margin-bottom: 8px;
-  font-size: clamp(22px, 2vw, 30px);
-  font-weight: 400;
-  letter-spacing: -.01em;
-  color: var(--fg);
+  margin-top: .05em;
+  font-family: var(--script);
+  font-size: 1.45em;
+  font-style: normal;
+  line-height: .9;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--nebula);
 }
 
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.chips li {
-  padding: 8px 14px;
-  border: 1px solid rgba(255, 255, 255, .22);
-  border-radius: 999px;
-  font-size: 13px;
-  transition: background .3s ease, color .3s ease;
+.award__year {
+  margin: clamp(18px, 3vh, 30px) 0 0;
+  font-size: clamp(64px, 8vw, 132px);
+  font-weight: 200;
+  line-height: .85;
+  letter-spacing: -.04em;
+  background: linear-gradient(180deg, #fff, rgba(255, 255, 255, .15));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.chips li:hover { background: var(--fg); color: var(--bg); }
-.chips--quiet li { border-color: var(--fg-faint); color: var(--fg-dim); }
+.award__text {
+  max-width: 34ch;
+  margin: auto 0 0;
+  padding-top: clamp(22px, 4vh, 40px);
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .72);
+}
+
+.award__text strong { font-weight: 500; color: var(--fg); }
+
+/* capabilities: a numbered index in two columns */
+.caps__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(24px, 3vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.caps__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: clamp(14px, 2.2vh, 20px) 0;
+  border-top: 1px solid var(--fg-faint);
+  font-size: clamp(14px, 1.15vw, 17px);
+  font-weight: 300;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: color .4s ease, padding-left .5s var(--ease-out);
+}
+
+.caps__list li span { min-width: 2.4em; font-size: 10px; letter-spacing: .2em; color: var(--fg-dim); transition: color .4s ease; }
+.caps__list li:hover { padding-left: 10px; color: var(--nebula); }
+.caps__list li:hover span { color: var(--nebula); }
 
 @media (max-width: 900px) {
   .manifesto__body { grid-template-columns: 1fr; }
   .xp__extra { grid-template-columns: 1fr; }
+  .caps__list { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {

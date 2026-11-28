@@ -22,7 +22,7 @@
   function fit() {
     if (!span) return;
     span.style.setProperty('--fit', '100px');
-    span.style.setProperty('--fit', `${(title.clientWidth / span.scrollWidth) * 100 * 0.995}px`);
+    span.style.setProperty('--fit', `${(title.clientWidth / span.scrollWidth) * 100 * 0.97}px`);
   }
   fit();
   addEventListener('resize', fit);

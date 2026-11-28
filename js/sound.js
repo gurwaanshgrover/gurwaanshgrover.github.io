@@ -243,24 +243,29 @@
     setTimeout(() => { if (!playing) ctx.suspend(); }, 1300);
   }
 
+  // The button shows what the visitor wants (on unless they turned it off),
+  // even in the moment before the browser lets the music start
+  let wanted = stored() !== 'off';
+
   function render() {
-    button.setAttribute('aria-pressed', String(playing));
-    button.setAttribute('aria-label', playing ? 'Turn background music off' : 'Turn background music on');
+    button.setAttribute('aria-pressed', String(wanted));
+    button.setAttribute('aria-label', wanted ? 'Turn background music off' : 'Turn background music on');
   }
 
   button.addEventListener('click', () => {
-    if (playing) { stop(); store('off'); } else { play(); store('on'); }
+    wanted = !wanted;
+    if (wanted) { play(); store('on'); } else { stop(); store('off'); }
   });
 
   // On by default unless the visitor turned it off. Browsers only allow
   // sound after a gesture, so try straight away and otherwise start on the
   // first click, tap or key press anywhere on the page.
-  if (stored() !== 'off') {
+  if (wanted) {
     const events = ['pointerdown', 'keydown', 'touchend'];
     const resume = (e) => {
       if (e?.target?.closest?.('[data-sound-toggle]')) return;
       events.forEach((ev) => removeEventListener(ev, resume, true));
-      if (!playing) play();
+      if (wanted && !playing) play();
     };
     events.forEach((ev) => addEventListener(ev, resume, true));
 

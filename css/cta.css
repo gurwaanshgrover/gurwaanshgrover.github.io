@@ -15,7 +15,7 @@
   background: var(--blue);
 }
 
-/* the field of little shapes rising from below (js/cta.js) */
+/* the crowd of little astronauts floating up from below (js/cta.js) */
 .cta-footer__field { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 .cta-footer > :not(canvas) { position: relative; }
@@ -70,29 +70,85 @@
   stroke-linejoin: round;
 }
 
-.cta-footer__button:hover { transform: translateY(-4px); background: #e6e8fb; }
-.cta-footer__button:hover svg { animation: cta-bob .9s var(--ease-out) infinite; }
+/* hover: the label turns bold and the button lifts and glows */
+.cta-footer__button span { transition: font-weight .3s ease, letter-spacing .4s var(--ease-out); }
+.cta-footer__button:hover { transform: translateY(-4px) scale(1.04); background: #fff; box-shadow: 0 0 0 6px rgba(255, 255, 255, .18), 0 24px 60px rgba(0, 0, 40, .4); }
+.cta-footer__button:hover span { font-weight: 600; letter-spacing: .06em; }
+.cta-footer__button:hover svg { stroke-width: 2.4; animation: cta-bob .9s var(--ease-out) infinite; }
 .cta-footer__button:hover svg:last-child { animation-delay: .15s; }
+
+/* click: the button shudders as the rocket lifts off */
+.cta-footer__button.is-launching { animation: cta-shake .45s linear; }
+
+@keyframes cta-shake {
+  0%, 100% { transform: translateY(-4px) scale(1.04); }
+  20% { transform: translate(-2px, -3px) scale(1.04); }
+  40% { transform: translate(2px, -5px) scale(1.04); }
+  60% { transform: translate(-2px, -4px) scale(1.04); }
+  80% { transform: translate(1px, -3px) scale(1.04); }
+}
+
+/* the rocket (added by js/cta.js at the button, then flies off the top) */
+.launch {
+  position: fixed;
+  z-index: 1500;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.launch__rocket {
+  position: absolute;
+  left: -20px;
+  top: -64px;
+  width: 40px;
+  height: 72px;
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, .5));
+  animation: launch-fly 2s cubic-bezier(.55, 0, .75, .2) forwards;
+}
+
+.launch__flame { fill: #ffd27a; transform-origin: 20px 54px; animation: launch-flame .12s ease-in-out infinite alternate; }
+
+@keyframes launch-fly {
+  0%   { transform: translateY(30px) scale(.4); opacity: 0; }
+  12%  { transform: translateY(0) scale(1); opacity: 1; }
+  25%  { transform: translate(-1px, -6px); }
+  32%  { transform: translate(1px, -10px); }
+  100% { transform: translateY(-120vh); opacity: 1; }
+}
+
+@keyframes launch-flame {
+  from { transform: scaleY(.8); fill: #ffd27a; }
+  to   { transform: scaleY(1.3); fill: #ff8a4c; }
+}
+
+/* puffs of smoke left on the pad */
+.launch__smoke {
+  position: absolute;
+  left: -14px;
+  top: -10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+  filter: blur(2px);
+  animation: launch-smoke 1.4s ease-out .25s forwards;
+  opacity: 0;
+}
+
+.launch__smoke:nth-child(2) { animation-delay: .35s; --dx: -38px; }
+.launch__smoke:nth-child(3) { animation-delay: .45s; --dx: 38px; }
+
+@keyframes launch-smoke {
+  0%   { transform: translate(0, 0) scale(.4); opacity: .9; }
+  100% { transform: translate(var(--dx, 0), 12px) scale(2.6); opacity: 0; }
+}
 
 @keyframes cta-bob {
   0%   { transform: translateY(-3px); opacity: 0; }
   40%  { opacity: 1; }
   100% { transform: translateY(3px); opacity: 1; }
 }
-
-.cta-footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px 28px;
-  margin: 26px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
-}
-
-.cta-footer__links a { border-bottom: 1px solid rgba(255, 255, 255, .4); transition: border-color .3s ease; }
-.cta-footer__links a:hover { border-color: #fff; }
 
 @media (max-width: 760px) {
   .crosshairs--cta { left: var(--gutter); right: var(--gutter); }

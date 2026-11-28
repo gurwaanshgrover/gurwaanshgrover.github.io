@@ -20,6 +20,57 @@ main { position: relative; z-index: 10; }
   background: #000;
 }
 
+/* the toolkit, scattered in the dark behind the astronaut; only the area
+   around the pointer is lit (--cx/--cy set by about-page.js), with a faint
+   hint everywhere else */
+.ab-tools {
+  --r: 0px;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  -webkit-mask-image:
+    radial-gradient(circle var(--r) at var(--cx, 50%) var(--cy, 50%), #000 25%, transparent 100%),
+    linear-gradient(rgba(0, 0, 0, .07), rgba(0, 0, 0, .07));
+  mask-image:
+    radial-gradient(circle var(--r) at var(--cx, 50%) var(--cy, 50%), #000 25%, transparent 100%),
+    linear-gradient(rgba(0, 0, 0, .07), rgba(0, 0, 0, .07));
+  transition: --r .6s ease;
+}
+
+@property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+.ab-hero.is-hover .ab-tools { --r: clamp(180px, 22vw, 320px); }
+
+.ab-tools__item {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%) translate(calc(var(--mx) * 18px), calc(var(--my) * 12px));
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(225, 232, 255, .9);
+  transition: color .4s ease, text-shadow .4s ease, transform 1.4s var(--ease-out);
+}
+
+.ab-tools__item--s { font-size: clamp(11px, .9vw, 14px); }
+.ab-tools__item--m { font-size: clamp(14px, 1.3vw, 20px); }
+.ab-tools__item--l { font-size: clamp(18px, 1.9vw, 30px); }
+.ab-tools__item--xl { font-size: clamp(22px, 2.6vw, 42px); letter-spacing: .22em; }
+
+.ab-tools__item.is-script {
+  font-family: var(--script);
+  font-size: calc(clamp(18px, 1.9vw, 30px) * 1.6);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ab-tools__item:hover { color: #fff; text-shadow: 0 0 18px rgba(143, 176, 255, .9); }
+
 /* the astronaut, faded into black at the edges and graded silver */
 .ab-astro {
   position: absolute;
@@ -31,6 +82,7 @@ main { position: relative; z-index: 10; }
     translate3d(calc(var(--mx) * -22px), calc(var(--my) * -14px), 0)
     rotate(calc(var(--mx) * 1.6deg))
     scale(1.02);
+  pointer-events: none;
   transition: transform 1.4s var(--ease-out);
 }
 
@@ -86,6 +138,7 @@ main { position: relative; z-index: 10; }
 
 /* the role, written in spaced capitals either side of the helmet */
 .ab-hero__title {
+  pointer-events: none;
   position: absolute;
   inset: var(--eye) 0 auto;
   height: 0;
@@ -161,14 +214,14 @@ main { position: relative; z-index: 10; }
   pointer-events: none;
 }
 
-.ab-scene__left, .ab-scene__right { z-index: 1; }
+.ab-scene__left { z-index: 1; }
 
-.ab-scene__left,
-.ab-scene__right {
+.ab-scene__left {
   position: absolute;
   bottom: clamp(40px, 8vh, 90px);
   display: flex;
   flex-direction: column;
+  align-items: center;
   margin: 0;
   font-size: clamp(30px, 4.3vw, 76px);
   line-height: 1.02;
@@ -177,14 +230,11 @@ main { position: relative; z-index: 10; }
   text-shadow: 0 2px 30px rgba(0, 0, 0, .45);
 }
 
-.ab-scene__left { left: var(--gutter); }
-.ab-scene__right { right: var(--gutter); text-align: right; }
-.ab-scene__right em:first-child { padding-right: 1.6em; }
+.ab-scene__left { left: 50%; transform: translateX(-50%); text-align: center; white-space: nowrap; }
 .ab-scene em { font-weight: 400; }
 
 /* lines rise in, driven by the scroll progress (--p) set by about-page.js */
-.ab-scene__left > *,
-.ab-scene__right > * {
+.ab-scene__left > * {
   opacity: calc(var(--p, 0) * 6 - var(--i, 0) * .6);
   transform: translateY(calc((1 - min(1, var(--p, 0) * 5)) * 30px));
 }
@@ -292,8 +342,11 @@ main { position: relative; z-index: 10; }
   .ab-hero__word { position: static; transform: none; }
   .ab-hero__word--right { margin-right: -.55em; }
   .ab-hero__word--left { margin-right: -.55em; }
-  .ab-scene__left, .ab-scene__right { font-size: clamp(24px, 7vw, 34px); }
-  .ab-scene__right { top: 110px; bottom: auto; }
+  .ab-scene__left { font-size: clamp(24px, 7vw, 34px); }
+  .ab-tools { -webkit-mask-image: none; mask-image: none; opacity: .32; }
+  .ab-tools__item--xl { font-size: 18px; }
+  .ab-tools__item--l, .ab-tools__item--m { font-size: 13px; }
+  .ab-tools__item.is-script { font-size: 26px; }
   .crosshairs i:nth-child(2), .crosshairs i:nth-child(4) { display: none; }
 }
 
@@ -301,5 +354,5 @@ main { position: relative; z-index: 10; }
   .ab-hero__word, .ab-astro img, .xcard { transition: none; transform: none; opacity: 1; }
   .ab-astro, .ab-astro__flare { transition: none; }
   .ab-hero__word .ch, .ab-hero__word.is-out .ch { animation: none; }
-  .ab-scene__left > *, .ab-scene__right > * { opacity: 1; transform: none; }
+  .ab-scene__left > * { opacity: 1; transform: none; }
 }

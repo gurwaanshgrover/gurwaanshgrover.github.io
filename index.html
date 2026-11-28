@@ -7,13 +7,14 @@
   <meta name="description" content="Portfolio of Gurwaansh Grover, interaction designer.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261128130115">
-  <link rel="stylesheet" href="css/loader.css?v=20261128130115">
-  <link rel="stylesheet" href="css/hero.css?v=20261128130115">
-  <link rel="stylesheet" href="css/work.css?v=20261128130115">
-  <link rel="stylesheet" href="css/about.css?v=20261128130115">
-  <link rel="stylesheet" href="css/cta.css?v=20261128130115">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap">
+  <link rel="stylesheet" href="css/base.css?v=20261128220019">
+  <link rel="stylesheet" href="css/loader.css?v=20261128220019">
+  <link rel="stylesheet" href="css/hero.css?v=20261128220019">
+  <link rel="stylesheet" href="css/work.css?v=20261128220019">
+  <link rel="stylesheet" href="css/about.css?v=20261128220019">
+  <link rel="stylesheet" href="css/cta.css?v=20261128220019">
+  <link rel="stylesheet" href="css/type.css?v=20261128220019">
 </head>
 <body>
 
@@ -183,17 +184,28 @@
       </ol>
 
       <div class="xp__extra">
-        <div class="xp__award">
-          <span class="xp__label">Achievement</span>
-          <p><strong>iF Design Award 2026</strong> for the 360° Value Navigator, a strategic reporting platform supporting enterprise programs.</p>
-        </div>
-        <div>
-          <span class="xp__label">Capabilities</span>
-          <ul class="chips">
-            <li>UX &amp; interaction design</li><li>Enterprise dashboards</li><li>Data visualisation</li>
-            <li>Design systems</li><li>High-fidelity prototyping</li><li>User research</li>
-            <li>Usability testing</li><li>Accessibility</li><li>Responsive &amp; omnichannel</li>
-          </ul>
+        <!-- the award, framed like a poster -->
+        <article class="award">
+          <i class="award__glow" aria-hidden="true"></i>
+          <div class="crosshairs award__marks" aria-hidden="true"><i></i><i></i></div>
+          <span class="xp__label"><i class="spark" aria-hidden="true"></i>Achievement</span>
+          <p class="award__name"><span class="award__brand">iF</span> Design <em>Award</em></p>
+          <p class="award__year" aria-label="2026">2026</p>
+          <p class="award__text">For the <strong>360° Value Navigator</strong>, a strategic reporting platform supporting enterprise programs.</p>
+        </article>
+        <div class="caps">
+          <span class="xp__label"><i class="spark" aria-hidden="true"></i>Capabilities</span>
+          <ol class="caps__list">
+            <li><span>01</span>UX &amp; interaction design</li>
+            <li><span>02</span>Enterprise dashboards</li>
+            <li><span>03</span>Data visualisation</li>
+            <li><span>04</span>Design systems</li>
+            <li><span>05</span>High-fidelity prototyping</li>
+            <li><span>06</span>User research</li>
+            <li><span>07</span>Usability testing</li>
+            <li><span>08</span>Accessibility</li>
+            <li><span>09</span>Responsive &amp; omnichannel</li>
+          </ol>
         </div>
       </div>
     </section>
@@ -207,16 +219,11 @@
     <h2 class="cta-footer__title" id="cta-title">
       <a href="assets/Gurwaansh_Grover_CV.pdf" download><span>Let's work</span> <span>together!</span></a>
     </h2>
-    <a class="cta-footer__button" href="assets/Gurwaansh_Grover_CV.pdf" download>
+    <a class="cta-footer__button" href="assets/Gurwaansh_Grover_CV.pdf" download data-launch>
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m-4-4 4 4 4-4"/></svg>
       <span>Download my resume</span>
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m-4-4 4 4 4-4"/></svg>
     </a>
-    <ul class="cta-footer__links">
-      <li><a href="mailto:groverkhush.2002@gmail.com">groverkhush.2002@gmail.com</a></li>
-      <li><a href="https://www.linkedin.com/in/gurwaanshgrover" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="tel:+918307647284">+91 830764 7284</a></li>
-    </ul>
   </footer>
 
   <!-- ===================== Constellation: contact ===================== -->
@@ -299,19 +306,19 @@
     <p class="loader__caption">Loading</p>
   </div>
 
-  <script src="js/projects.js?v=20261128130115"></script>
-  <script src="js/space.js?v=20261128130115"></script>
-  <script src="js/loader.js?v=20261128130115"></script>
-  <script src="js/portrait.js?v=20261128130115"></script>
-  <script src="js/portrait-mask.js?v=20261128130115"></script>
-  <script src="js/hero.js?v=20261128130115"></script>
-  <script src="js/work.js?v=20261128130115"></script>
-  <script src="js/about.js?v=20261128130115"></script>
-  <script src="js/constellation.js?v=20261128130115"></script>
-  <script src="js/cta.js?v=20261128130115"></script>
-  <script src="js/nav.js?v=20261128130115"></script>
-  <script src="js/sound.js?v=20261128130115"></script>
-  <script src="js/aura.js?v=20261128130115"></script>
-  <script src="js/cursor.js?v=20261128130115"></script>
+  <script src="js/projects.js?v=20261128220019"></script>
+  <script src="js/space.js?v=20261128220019"></script>
+  <script src="js/loader.js?v=20261128220019"></script>
+  <script src="js/portrait.js?v=20261128220019"></script>
+  <script src="js/portrait-mask.js?v=20261128220019"></script>
+  <script src="js/hero.js?v=20261128220019"></script>
+  <script src="js/work.js?v=20261128220019"></script>
+  <script src="js/about.js?v=20261128220019"></script>
+  <script src="js/constellation.js?v=20261128220019"></script>
+  <script src="js/cta.js?v=20261128220019"></script>
+  <script src="js/nav.js?v=20261128220019"></script>
+  <script src="js/sound.js?v=20261128220019"></script>
+  <script src="js/aura.js?v=20261128220019"></script>
+  <script src="js/cursor.js?v=20261128220019"></script>
 </body>
 </html>

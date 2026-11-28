@@ -1,7 +1,8 @@
 /* About page
  * 1. Hero: an astronaut that turns with the pointer while a streak of light
  *    slides over the visor; either side of the helmet the roles take turns,
- *    each fading away letter by letter before the next fades in.
+ *    each fading away letter by letter before the next fades in. The tools
+ *    behind are lit only around the pointer.
  * 2. Scene: see about-earth.js (the star figure above a realistic Earth).
  * 3. Expertise cards deal in when they reach the screen.
  */
@@ -71,6 +72,12 @@
         hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
       }, { passive: true });
     }
+    // the light that reveals the tools follows the pointer exactly
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--cx', `${e.clientX - r.left}px`);
+      hero.style.setProperty('--cy', `${e.clientY - r.top}px`);
+    }, { passive: true });
   }
 
   // ---------- 3 · Expertise ----------
