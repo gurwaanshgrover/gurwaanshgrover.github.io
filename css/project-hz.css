@@ -463,9 +463,9 @@
 /* rows variant: full-width rows, label left and text right (for longer copy) */
 .hz-cards.is-rows .hz-cards__list { grid-template-columns: 1fr; gap: 0; flex: 1; align-content: center; }
 .hz-cards.is-rows .hz-cards__list > li {
-  grid-template-columns: 40px minmax(140px, .7fr) 2.6fr;
+  grid-template-columns: 32px clamp(130px, 13vw, 190px) minmax(0, 1fr);
   align-items: start;
-  gap: 16px;
+  gap: clamp(12px, 1.4vw, 24px);
   padding: clamp(14px, 2.6vh, 26px) 0;
   border-radius: 0;
   background: none;
@@ -476,7 +476,11 @@
 .hz-cards.is-rows .hz-num { padding-top: .5em; }
 .hz-cards.is-rows h3 { font-size: clamp(19px, 1.7vw, 28px); }
 .hz-cards.is-rows p,
-.hz-cards.is-rows .hz-cards__bullets li { font-size: clamp(14px, 1.1vw, 17px); }
+.hz-cards.is-rows .hz-cards__bullets li { font-size: clamp(14px, 1.05vw, 16px); }
+.hz-cards.is-rows h3,
+.hz-cards.is-rows p,
+.hz-cards.is-rows .hz-cards__bullets { margin: 0; align-self: start; }
+.hz-cards.is-rows .hz-cards__bullets { width: 100%; }
 
 .hz-cards__bullets { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .hz-cards__bullets li { position: relative; padding-left: 16px; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .78); }
