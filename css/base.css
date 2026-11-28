@@ -242,7 +242,19 @@ button {
 }
 
 .nav__round[aria-pressed="true"] svg { animation: none; }
-.nav__round[aria-pressed="true"] svg path { d: path("M3 12h18"); }
+[data-motion-toggle][aria-pressed="true"] svg path { d: path("M3 12h18"); }
+
+/* sound toggle: muted speaker when off, pulsing waves while the score plays */
+.nav__round--sound svg { animation: none; stroke-linejoin: round; }
+.nav__round--sound .snd-body { fill: currentColor; stroke-width: 1.5; }
+.nav__round--sound .snd-wave { display: none; transform-origin: 12px 12px; animation: sound-pulse 1.8s ease-in-out infinite; }
+.nav__round--sound[aria-pressed="true"] .snd-wave { display: inline; }
+.nav__round--sound[aria-pressed="true"] .snd-off { display: none; }
+
+@keyframes sound-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .45; }
+}
 
 @keyframes wave {
   0%, 100% { transform: scaleY(1); }

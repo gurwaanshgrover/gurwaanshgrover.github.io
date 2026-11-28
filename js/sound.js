@@ -1,0 +1,206 @@
+/* Ambient score
+ * An original, slowly evolving soundtrack generated live with Web Audio:
+ * warm detuned pads over a minor progression, a soft echoing pluck and a
+ * gentle sub pulse, all through a long synthetic reverb.
+ * Off by default; the header's sound button starts and stops it. A visitor
+ * who left it on gets it back on their next click or key press.
+ */
+(() => {
+  const button = document.querySelector('[data-sound-toggle]');
+  if (!button || !(window.AudioContext || window.webkitAudioContext)) {
+    button?.remove();
+    return;
+  }
+
+  const KEY = 'gg-sound';
+  const VOLUME = 0.42;
+  const BEAT = 60 / 112;            // seconds per beat
+  const BAR = BEAT * 4;
+  const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
+
+  // A minor: Am9 · Fmaj7 · C(add9) · G6 — two bars each
+  const CHORDS = [
+    { root: 45, pad: [57, 60, 64, 71], arp: [69, 72, 76, 79, 83] },
+    { root: 41, pad: [53, 57, 60, 64], arp: [65, 69, 72, 76, 81] },
+    { root: 48, pad: [55, 60, 62, 64], arp: [67, 72, 74, 76, 79] },
+    { root: 43, pad: [55, 59, 62, 64], arp: [67, 71, 74, 76, 79] },
+  ];
+
+  let ctx, master, wet, delay, playing = false, timer = 0, nextBar = 0, bar = 0;
+
+  const store = (v) => { try { localStorage.setItem(KEY, v); } catch {} };
+  const stored = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+
+  function impulse(seconds, decay) {
+    const rate = ctx.sampleRate, len = rate * seconds;
+    const buf = ctx.createBuffer(2, len, rate);
+    for (let c = 0; c < 2; c++) {
+      const d = buf.getChannelData(c);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+    }
+    return buf;
+  }
+
+  function build() {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -18;
+    comp.ratio.value = 3;
+    master = ctx.createGain();
+    master.gain.value = 0;
+    master.connect(comp).connect(ctx.destination);
+
+    const reverb = ctx.createConvolver();
+    reverb.buffer = impulse(5, 2.6);
+    wet = ctx.createGain();
+    wet.gain.value = 0.55;
+    wet.connect(reverb).connect(master);
+
+    // dotted-eighth echo feeding the reverb
+    delay = ctx.createDelay(2);
+    delay.delayTime.value = BEAT * 0.75;
+    const fb = ctx.createGain();
+    fb.gain.value = 0.38;
+    const tone = ctx.createBiquadFilter();
+    tone.type = 'lowpass';
+    tone.frequency.value = 2400;
+    delay.connect(tone).connect(fb).connect(delay);
+    tone.connect(master);
+    tone.connect(wet);
+  }
+
+  function pad(notes, t, len) {
+    const out = ctx.createGain();
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.Q.value = 0.7;
+    lp.frequency.setValueAtTime(500, t);
+    lp.frequency.linearRampToValueAtTime(1400, t + len * 0.5);
+    lp.frequency.linearRampToValueAtTime(600, t + len);
+    out.gain.setValueAtTime(0, t);
+    out.gain.linearRampToValueAtTime(0.06, t + len * 0.3);
+    out.gain.setValueAtTime(0.06, t + len * 0.7);
+    out.gain.linearRampToValueAtTime(0, t + len + 1.5);
+    lp.connect(out);
+    out.connect(master);
+    out.connect(wet);
+    for (const n of notes) {
+      for (const detune of [-7, 7]) {
+        const o = ctx.createOscillator();
+        o.type = 'sawtooth';
+        o.frequency.value = midi(n);
+        o.detune.value = detune;
+        o.connect(lp);
+        o.start(t);
+        o.stop(t + len + 1.6);
+      }
+    }
+  }
+
+  function pluck(n, t, level) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'triangle';
+    o.frequency.value = midi(n);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(level, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+    o.connect(g);
+    g.connect(master);
+    g.connect(delay);
+    g.connect(wet);
+    o.start(t);
+    o.stop(t + 1.3);
+  }
+
+  function sub(n, t) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.value = midi(n - 12);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.16, t + 0.06);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + BEAT * 1.8);
+    o.connect(g).connect(master);
+    o.start(t);
+    o.stop(t + BEAT * 2);
+  }
+
+  // Lay down one bar of music starting at time t
+  function scheduleBar(t) {
+    const chord = CHORDS[Math.floor(bar / 2) % CHORDS.length];
+    const intro = Math.min(1, bar / 8);        // the pluck and sub ease in
+    if (bar % 2 === 0) pad(chord.pad, t, BAR * 2);
+    for (let step = 0; step < 8; step++) {
+      if (Math.random() < 0.35 + 0.35 * intro && (step % 2 === 0 || Math.random() < 0.4)) {
+        const n = chord.arp[Math.floor(Math.random() * chord.arp.length)];
+        pluck(n, t + step * BEAT / 2, 0.05 * intro + 0.015);
+      }
+    }
+    if (bar >= 4) for (let b = 0; b < 4; b += 2) sub(chord.root, t + b * BEAT);
+    bar++;
+  }
+
+  function tick() {
+    while (nextBar < ctx.currentTime + 1.5) {
+      scheduleBar(nextBar);
+      nextBar += BAR;
+    }
+  }
+
+  async function play() {
+    if (!ctx) build();
+    await ctx.resume();
+    playing = true;
+    if (nextBar < ctx.currentTime) nextBar = ctx.currentTime + 0.1;
+    tick();
+    clearInterval(timer);
+    timer = setInterval(tick, 250);
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(VOLUME, ctx.currentTime + 4);
+    render();
+  }
+
+  function stop() {
+    playing = false;
+    render();
+    if (!ctx) return;
+    clearInterval(timer);
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.2);
+    setTimeout(() => { if (!playing) ctx.suspend(); }, 1300);
+  }
+
+  function render() {
+    button.setAttribute('aria-pressed', String(playing));
+    button.setAttribute('aria-label', playing ? 'Turn background music off' : 'Turn background music on');
+  }
+
+  button.addEventListener('click', () => {
+    if (playing) { stop(); store('off'); } else { play(); store('on'); }
+  });
+
+  // Browsers only allow sound after a gesture, so a returning visitor's
+  // "on" choice resumes on their first interaction with the page.
+  if (stored() === 'on') {
+    const resume = (e) => {
+      if (e.target.closest?.('[data-sound-toggle]')) return;
+      removeEventListener('pointerdown', resume, true);
+      removeEventListener('keydown', resume, true);
+      if (!playing) play();
+    };
+    addEventListener('pointerdown', resume, true);
+    addEventListener('keydown', resume, true);
+  }
+
+  // Go quiet while the tab is in the background
+  document.addEventListener('visibilitychange', () => {
+    if (!ctx || !playing) return;
+    if (document.hidden) ctx.suspend(); else ctx.resume();
+  });
+
+  render();
+})();

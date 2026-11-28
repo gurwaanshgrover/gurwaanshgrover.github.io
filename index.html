@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=202611281158">
-  <link rel="stylesheet" href="css/loader.css?v=202611281158">
-  <link rel="stylesheet" href="css/hero.css?v=202611281158">
-  <link rel="stylesheet" href="css/work.css?v=202611281158">
-  <link rel="stylesheet" href="css/about.css?v=202611281158">
-  <link rel="stylesheet" href="css/cta.css?v=202611281158">
+  <link rel="stylesheet" href="css/base.css?v=202611281206">
+  <link rel="stylesheet" href="css/loader.css?v=202611281206">
+  <link rel="stylesheet" href="css/hero.css?v=202611281206">
+  <link rel="stylesheet" href="css/work.css?v=202611281206">
+  <link rel="stylesheet" href="css/about.css?v=202611281206">
+  <link rel="stylesheet" href="css/cta.css?v=202611281206">
 </head>
 <body>
 
@@ -35,6 +35,10 @@
       </svg>
     </a>
     <div class="nav__actions">
+      <!-- Turns the ambient score on / off -->
+      <button class="nav__round nav__round--sound" type="button" data-sound-toggle aria-pressed="false" aria-label="Turn background music on">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="snd-body" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="snd-wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="snd-off" d="m16 9.5 5 5m0-5-5 5"/></svg>
+      </button>
       <!-- Pauses / resumes the moving background -->
       <button class="nav__round" type="button" data-motion-toggle aria-pressed="false" aria-label="Pause background motion">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c2.2 0 2.6-7 5-7s2.6 10 5 10 2.6-7 5-7 2 4 3 4"/></svg>
@@ -295,18 +299,19 @@
     <p class="loader__caption">Loading</p>
   </div>
 
-  <script src="js/projects.js?v=202611281158"></script>
-  <script src="js/space.js?v=202611281158"></script>
-  <script src="js/loader.js?v=202611281158"></script>
-  <script src="js/portrait.js?v=202611281158"></script>
-  <script src="js/portrait-mask.js?v=202611281158"></script>
-  <script src="js/hero.js?v=202611281158"></script>
-  <script src="js/work.js?v=202611281158"></script>
-  <script src="js/about.js?v=202611281158"></script>
-  <script src="js/constellation.js?v=202611281158"></script>
-  <script src="js/cta.js?v=202611281158"></script>
-  <script src="js/nav.js?v=202611281158"></script>
-  <script src="js/aura.js?v=202611281158"></script>
-  <script src="js/cursor.js?v=202611281158"></script>
+  <script src="js/projects.js?v=202611281206"></script>
+  <script src="js/space.js?v=202611281206"></script>
+  <script src="js/loader.js?v=202611281206"></script>
+  <script src="js/portrait.js?v=202611281206"></script>
+  <script src="js/portrait-mask.js?v=202611281206"></script>
+  <script src="js/hero.js?v=202611281206"></script>
+  <script src="js/work.js?v=202611281206"></script>
+  <script src="js/about.js?v=202611281206"></script>
+  <script src="js/constellation.js?v=202611281206"></script>
+  <script src="js/cta.js?v=202611281206"></script>
+  <script src="js/nav.js?v=202611281206"></script>
+  <script src="js/sound.js?v=202611281206"></script>
+  <script src="js/aura.js?v=202611281206"></script>
+  <script src="js/cursor.js?v=202611281206"></script>
 </body>
 </html>
