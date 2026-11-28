@@ -2,8 +2,8 @@
  * An original, slowly evolving soundtrack generated live with Web Audio:
  * warm detuned pads over a minor progression, a soft echoing pluck and a
  * gentle sub pulse, all through a long synthetic reverb.
- * Off by default; the header's sound button starts and stops it. A visitor
- * who left it on gets it back on their next click or key press.
+ * On by default (from the first interaction the browser allows); the
+ * header's sound button stops and restarts it, and "off" is remembered.
  */
 (() => {
   const button = document.querySelector('[data-sound-toggle]');
@@ -183,17 +183,20 @@
     if (playing) { stop(); store('off'); } else { play(); store('on'); }
   });
 
-  // Browsers only allow sound after a gesture, so a returning visitor's
-  // "on" choice resumes on their first interaction with the page.
-  if (stored() === 'on') {
+  // On by default unless the visitor turned it off. Browsers only allow
+  // sound after a gesture, so try straight away and otherwise start on the
+  // first click, tap or key press anywhere on the page.
+  if (stored() !== 'off') {
+    const events = ['pointerdown', 'keydown', 'touchend'];
     const resume = (e) => {
-      if (e.target.closest?.('[data-sound-toggle]')) return;
-      removeEventListener('pointerdown', resume, true);
-      removeEventListener('keydown', resume, true);
+      if (e?.target?.closest?.('[data-sound-toggle]')) return;
+      events.forEach((ev) => removeEventListener(ev, resume, true));
       if (!playing) play();
     };
-    addEventListener('pointerdown', resume, true);
-    addEventListener('keydown', resume, true);
+    events.forEach((ev) => addEventListener(ev, resume, true));
+
+    build();
+    ctx.resume().then(() => { if (ctx.state === 'running' && !playing) resume(); }).catch(() => {});
   }
 
   // Go quiet while the tab is in the background
