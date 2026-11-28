@@ -7,9 +7,9 @@
   <meta name="description" content="Get in touch with Gurwaansh Grover, interaction designer: email, phone and LinkedIn.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=202611281228">
-  <link rel="stylesheet" href="css/contact.css?v=202611281228">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="css/base.css?v=202611281234">
+  <link rel="stylesheet" href="css/contact.css?v=202611281234">
 </head>
 <body class="is-loaded">
   <canvas id="space" class="space" aria-hidden="true"></canvas>
@@ -55,55 +55,43 @@
     </div>
   </header>
 
-  <!-- The view from a ship: Earth through a porthole (js/contact.js) -->
-  <main class="ct">
-    <div class="ct__room" aria-hidden="true"></div>
+  <main>
+    <!-- 1 · Earth through a ship's porthole (photo: NASA, ISS Expedition 70) -->
+    <section class="ct-view" aria-labelledby="ct-title">
+      <div class="crosshairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="ct-view__kicker">Contact · Transmission open</p>
+      <figure class="ct-port">
+        <div class="ct-port__glass">
+          <img src="assets/earth-porthole.jpg" alt="City lights of North America at night under Earth's airglow, seen from the International Space Station" width="1440" height="830">
+        </div>
+      </figure>
+      <h1 class="ct-view__title" id="ct-title"><span>Say hello</span> <em>from orbit</em></h1>
+      <p class="ct-view__corner ct-view__corner--left">Beyond Earth<br>© 2026</p>
+      <p class="ct-view__corner ct-view__corner--right"><strong>Gurwaansh</strong><br><a href="mailto:groverkhush.2002@gmail.com">groverkhush.2002@gmail.com</a></p>
+    </section>
 
-    <header class="ct__head">
-      <p class="ct__kicker">Contact · Transmission open</p>
-      <h1 class="ct__title">Say hello from <em>orbit</em></h1>
-    </header>
-
-    <div class="ct__window" aria-hidden="true">
-      <canvas class="ct__view"></canvas>
-      <i class="ct__glass"></i>
-      <svg class="ct__crew" viewBox="0 0 60 160">
-        <circle cx="30" cy="14" r="10.5"/>
-        <path d="M21 27q9-5 18 0l6 7q3 26 1 52l-4 2-1 70h-8l-3-58-3 58h-8l-1-70-4-2q-2-26 1-52z"/>
-      </svg>
-    </div>
-
-    <ul class="ct__links">
-      <li>
-        <span class="ct__label">Email</span>
-        <a class="ct__link" href="mailto:groverkhush.2002@gmail.com">groverkhush.2002@gmail.com<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-      </li>
-      <li>
-        <span class="ct__label">Phone</span>
-        <a class="ct__link" href="tel:+918307647284">+91 830764 7284<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-      </li>
-      <li>
-        <span class="ct__label">LinkedIn</span>
-        <a class="ct__link" href="https://www.linkedin.com/in/gurwaanshgrover" target="_blank" rel="noopener">in/gurwaanshgrover<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-      </li>
-      <li>
-        <span class="ct__label">Resume</span>
-        <a class="ct__link" href="assets/Gurwaansh_Grover_CV.pdf" download>Download CV<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m-4-4 4 4 4-4"/></svg></a>
-      </li>
-    </ul>
-
-    <footer class="ct__meta">
-      <p><strong>Beyond Earth</strong><span>© 2026 Gurwaansh Grover</span></p>
-      <p><strong>Gurwaansh</strong><span>Interaction designer · open to new missions</span></p>
-      <p><span>gurwaanshgrover.github.io</span><span>All rights reserved.</span></p>
-    </footer>
+    <!-- 2 · The channels -->
+    <section class="ct-links" aria-labelledby="ct-links-title">
+      <h2 class="ct-links__title" id="ct-links-title"><span>Get in touch</span></h2>
+      <ul class="ct-rows">
+        <li><a class="ct-row" href="mailto:groverkhush.2002@gmail.com"><span class="ct-row__label">Email</span><span class="ct-row__value">groverkhush.2002@gmail.com</span><svg class="ct-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
+        <li><a class="ct-row" href="tel:+918307647284"><span class="ct-row__label">Phone</span><span class="ct-row__value">+91 830764 7284</span><svg class="ct-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
+        <li><a class="ct-row" href="https://www.linkedin.com/in/gurwaanshgrover" target="_blank" rel="noopener"><span class="ct-row__label">LinkedIn</span><span class="ct-row__value">in/gurwaanshgrover</span><svg class="ct-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
+        <li><a class="ct-row" href="assets/Gurwaansh_Grover_CV.pdf" download><span class="ct-row__label">Resume</span><span class="ct-row__value">Download CV</span><svg class="ct-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a></li>
+      </ul>
+      <footer class="ct-links__foot">
+        <span>gurwaanshgrover.github.io</span>
+        <span>Earth photo: NASA / ISS</span>
+        <span>All rights reserved.</span>
+      </footer>
+    </section>
   </main>
 
-  <script src="js/space.js?v=202611281228"></script>
-  <script src="js/contact.js?v=202611281228"></script>
-  <script src="js/nav.js?v=202611281228"></script>
-  <script src="js/sound.js?v=202611281228"></script>
-  <script src="js/aura.js?v=202611281228"></script>
-  <script src="js/cursor.js?v=202611281228"></script>
+  <script src="js/space.js?v=202611281234"></script>
+  <script src="js/contact.js?v=202611281234"></script>
+  <script src="js/nav.js?v=202611281234"></script>
+  <script src="js/sound.js?v=202611281234"></script>
+  <script src="js/aura.js?v=202611281234"></script>
+  <script src="js/cursor.js?v=202611281234"></script>
 </body>
 </html>

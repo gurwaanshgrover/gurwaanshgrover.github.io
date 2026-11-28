@@ -17,3 +17,5 @@ python3 -m http.server 8000
 ```
 
 and opening http://localhost:8000.
+
+Earth photo on the contact page: NASA, ISS Expedition 70 (iss070e062746), public domain.
