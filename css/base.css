@@ -464,3 +464,94 @@ button {
   .nav__back:hover { transform: none; }
   .nav__back span { display: none; }
 }
+
+/* ---------- Mission HUD (js/hud.js) ---------- */
+
+.hud {
+  position: fixed;
+  left: clamp(10px, 1.2vw, 20px);
+  top: 50%;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .6);
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.hud__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8fb0ff;
+  box-shadow: 0 0 8px #8fb0ff;
+  animation: hud-pulse 2s ease-in-out infinite;
+}
+
+.hud__chapter { color: #fff; }
+.hud.is-switching .hud__chapter { animation: hud-switch .7s var(--ease-out); }
+
+.hud__line {
+  position: relative;
+  width: 1px;
+  height: clamp(60px, 12vh, 120px);
+  background: rgba(255, 255, 255, .2);
+}
+
+.hud__line i {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+
+.hud__clock { font-variant-numeric: tabular-nums; }
+
+@keyframes hud-pulse { 50% { opacity: .35; } }
+@keyframes hud-switch { from { opacity: 0; letter-spacing: .5em; } }
+
+@media (max-width: 760px) { .hud { display: none; } }
+
+/* ---------- Lightspeed between pages ---------- */
+
+.warp {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .0) 0deg 2.2deg, rgba(200, 220, 255, .55) 2.4deg 2.6deg, rgba(255, 255, 255, 0) 2.8deg 7deg),
+    radial-gradient(circle at 50% 50%, transparent 0 6%, #000 60%);
+}
+
+.warp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+}
+
+.is-warping .warp { animation: warp-in .52s cubic-bezier(.6, 0, .9, .4) forwards; }
+.is-warping .warp::after { animation: warp-black .52s ease-in forwards; }
+.warp.is-arriving { animation: warp-out .7s ease-out forwards; }
+.warp.is-arriving::after { opacity: 1; animation: warp-clear .7s ease-out forwards; }
+
+@keyframes warp-in {
+  from { opacity: 0; transform: scale(.6) rotate(0deg); }
+  to   { opacity: 1; transform: scale(2.4) rotate(4deg); }
+}
+@keyframes warp-black { 60% { opacity: 0; } to { opacity: 1; } }
+@keyframes warp-out {
+  from { opacity: 1; transform: scale(2.2); }
+  to   { opacity: 0; transform: scale(1); }
+}
+@keyframes warp-clear { to { opacity: 0; } }

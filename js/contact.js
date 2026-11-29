@@ -1,6 +1,8 @@
 /* Contact page
  * 1. The porthole: a NASA photo of Earth at night that drifts slowly and
  *    shifts a little with the pointer, like looking out of a moving ship.
+ *    It plays along: drag to look around, tap (or Enter) to send a signal,
+ *    which ripples out from the tap and copies the email address.
  * 2. The "Get in touch" title is fitted to the full width of the page.
  */
 (() => {
@@ -14,6 +16,72 @@
       glass.style.setProperty('--mx', (e.clientX / innerWidth - 0.5).toFixed(3));
       glass.style.setProperty('--my', (e.clientY / innerHeight - 0.5).toFixed(3));
     }, { passive: true });
+  }
+
+  // ---------- Playing with the porthole ----------
+  const port = document.querySelector('.ct-port');
+  const signals = port?.querySelector('.ct-port__signals');
+  const toast = port?.querySelector('.ct-port__toast');
+  const EMAIL = 'groverkhush.2002@gmail.com';
+  if (port && glass) {
+    const look = { x: 0, y: 0 };
+    let drag = null;
+
+    const setLook = () => {
+      glass.style.setProperty('--dx', look.x.toFixed(3));
+      glass.style.setProperty('--dy', look.y.toFixed(3));
+    };
+
+    port.addEventListener('pointerdown', (e) => {
+      drag = { x: e.clientX, y: e.clientY, lx: look.x, ly: look.y, moved: false };
+      port.setPointerCapture(e.pointerId);
+      port.classList.add('is-dragging');
+    });
+    port.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const r = port.getBoundingClientRect();
+      const dx = (e.clientX - drag.x) / r.width;
+      const dy = (e.clientY - drag.y) / r.height;
+      if (Math.abs(dx) + Math.abs(dy) > 0.02) drag.moved = true;
+      look.x = Math.max(-1, Math.min(1, drag.lx + dx * 2));
+      look.y = Math.max(-1, Math.min(1, drag.ly + dy * 2));
+      setLook();
+    });
+    const end = (e) => {
+      if (!drag) return;
+      const tapped = !drag.moved;
+      drag = null;
+      port.classList.remove('is-dragging');
+      if (tapped && e.type === 'pointerup') transmit(e.clientX, e.clientY);
+    };
+    port.addEventListener('pointerup', end);
+    port.addEventListener('pointercancel', end);
+    port.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      const r = port.getBoundingClientRect();
+      transmit(r.left + r.width / 2, r.top + r.height / 2);
+    });
+
+    // A signal: rings ripple out from the tap, the address is copied
+    let toastTimer = 0;
+    async function transmit(x, y) {
+      const r = glass.getBoundingClientRect();
+      for (let i = 0; i < 3; i++) {
+        const ring = document.createElement('i');
+        ring.style.left = `${x - r.left}px`;
+        ring.style.top = `${y - r.top}px`;
+        ring.style.animationDelay = `${i * 0.18}s`;
+        signals.append(ring);
+        setTimeout(() => ring.remove(), 1800 + i * 180);
+      }
+      let copied = false;
+      try { await navigator.clipboard.writeText(EMAIL); copied = true; } catch {}
+      toast.textContent = copied ? `Signal received ✦ ${EMAIL} copied` : `Signal received ✦ ${EMAIL}`;
+      port.classList.add('is-transmitting');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => port.classList.remove('is-transmitting'), 2600);
+    }
   }
 
   // ---------- Full-width title ----------

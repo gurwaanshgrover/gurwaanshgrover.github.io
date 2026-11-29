@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261128220019">
-  <link rel="stylesheet" href="css/contact.css?v=20261128220019">
-  <link rel="stylesheet" href="css/type.css?v=20261128220019">
+  <link rel="stylesheet" href="css/base.css?v=20261129100714">
+  <link rel="stylesheet" href="css/contact.css?v=20261129100714">
+  <link rel="stylesheet" href="css/type.css?v=20261129100714">
 </head>
 <body class="is-loaded">
   <canvas id="space" class="space" aria-hidden="true"></canvas>
@@ -58,22 +58,36 @@
 
   <main>
     <!-- 1 · Earth through a ship's porthole (photo: NASA, ISS Expedition 70) -->
-    <section class="ct-view" aria-labelledby="ct-title">
+    <section class="ct-view" aria-labelledby="ct-title" data-chapter="06 · Transmission">
       <div class="crosshairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <p class="ct-view__kicker">Contact · Transmission open</p>
-      <figure class="ct-port">
+      <!-- a window you can play with: drag to look around, tap to send a signal (js/contact.js) -->
+      <figure class="ct-port" tabindex="0" role="button" aria-label="Send a transmission: copies my email address" aria-describedby="ct-port-hint">
         <div class="ct-port__glass">
-          <img src="assets/earth-porthole.jpg" alt="City lights of North America at night under Earth's airglow, seen from the International Space Station" width="1440" height="830">
+          <img src="assets/earth-porthole.jpg" alt="City lights of North America at night under Earth's airglow, seen from the International Space Station" width="1440" height="830" draggable="false">
+          <span class="ct-port__signals" aria-hidden="true"></span>
+          <span class="ct-port__hint" id="ct-port-hint">Drag to look around · Tap to send a signal</span>
+          <span class="ct-port__toast" role="status" aria-live="polite"></span>
         </div>
       </figure>
       <h1 class="ct-view__title" id="ct-title"><span>Say hello</span> <em>from orbit</em></h1>
+      <p class="ct-view__sub">Open for new missions: full-time roles, freelance projects and bold collaborations.</p>
       <p class="ct-view__corner ct-view__corner--left">Beyond Earth<br>© 2026</p>
       <p class="ct-view__corner ct-view__corner--right"><strong>Gurwaansh</strong><br><a href="mailto:groverkhush.2002@gmail.com">groverkhush.2002@gmail.com</a></p>
     </section>
 
     <!-- 2 · The channels -->
-    <section class="ct-links" aria-labelledby="ct-links-title">
+    <section class="ct-links" aria-labelledby="ct-links-title" data-chapter="06 · Open channels">
       <h2 class="ct-links__title" id="ct-links-title"><span>Get in touch</span></h2>
+      <div class="ct-intro">
+        <p class="ct-intro__lead">Got a product that needs to <em>make more sense</em>, or an idea still sitting on the launchpad? I design interfaces people understand the first time, from enterprise dashboards that tame complex data to playful mobile experiences. Tell me where you're headed and let's chart the route together.</p>
+        <dl class="ct-intro__facts">
+          <div><dt>Status</dt><dd><i class="ct-live" aria-hidden="true"></i>Available for new missions</dd></div>
+          <div><dt>Response time</dt><dd>Within 24 hours</dd></div>
+          <div><dt>Base</dt><dd>India · working worldwide</dd></div>
+          <div><dt>Speciality</dt><dd>Interaction, UX/UI &amp; product design</dd></div>
+        </dl>
+      </div>
       <ul class="ct-rows">
         <li><a class="ct-row" href="mailto:groverkhush.2002@gmail.com"><span class="ct-row__label">Email</span><span class="ct-row__value">groverkhush.2002@gmail.com</span><svg class="ct-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
         <li><a class="ct-row" href="tel:+918307647284"><span class="ct-row__label">Phone</span><span class="ct-row__value">+91 830764 7284</span><svg class="ct-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
@@ -88,11 +102,12 @@
     </section>
   </main>
 
-  <script src="js/space.js?v=20261128220019"></script>
-  <script src="js/contact.js?v=20261128220019"></script>
-  <script src="js/nav.js?v=20261128220019"></script>
-  <script src="js/sound.js?v=20261128220019"></script>
-  <script src="js/aura.js?v=20261128220019"></script>
-  <script src="js/cursor.js?v=20261128220019"></script>
+  <script src="js/space.js?v=20261129100714"></script>
+  <script src="js/contact.js?v=20261129100714"></script>
+  <script src="js/hud.js?v=20261129100714"></script>
+  <script src="js/nav.js?v=20261129100714"></script>
+  <script src="js/sound.js?v=20261129100714"></script>
+  <script src="js/aura.js?v=20261129100714"></script>
+  <script src="js/cursor.js?v=20261129100714"></script>
 </body>
 </html>

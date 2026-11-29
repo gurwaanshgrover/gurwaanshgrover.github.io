@@ -5,8 +5,10 @@
  *      blue atmosphere on the limb), slowly turning;
  *   2. the portrait as a cloud of stars, built the same way as hero.js, turning
  *      with the mouse.
- * Scrolling through the section raises the camera a little and brings the
- * statements up (--p on the section).
+ * Scrolling tells a short story: an astronaut falls from high orbit while
+ * the camera drops toward the horizon (--fall), then the figure appears,
+ * framed close on the face, with the name and then the statement
+ * (--p on the section).
  */
 (() => {
   const section = document.querySelector('.ab-scene');
@@ -18,10 +20,6 @@
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
   const smooth = (a, b, v) => { const t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 
-  // stagger the statement lines
-  section.querySelectorAll('.ab-scene__left > *, .ab-scene__right > *').forEach((el, i) => {
-    el.style.setProperty('--i', i % 4);
-  });
 
   function program(vs, fs) {
     const p = gl.createProgram();
@@ -49,7 +47,7 @@
     void main() { gl_Position = vec4(aQuad, 0.0, 1.0); }`, `
     precision highp float;
     uniform vec2 uRes;
-    uniform float uTime, uLift, uDpr;
+    uniform float uTime, uLift, uDpr, uDrop;
     uniform vec2 uMouse;
 
     float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
@@ -78,10 +76,10 @@
 
       // ---- the Earth, ray-traced from a camera in low orbit looking out to the horizon ----
       vec2 uv = (px - res * 0.5) / res.y;               // y up, screen height = 1
-      float alt = 0.06;                                  // camera altitude, in Earth radii
+      float alt = 0.06 + min(uDrop, 1.0) * 0.55;         // camera altitude, in Earth radii (high orbit while falling)
       vec3 ro = vec3(0.0, 1.0 + alt, 0.0);
       float dep = acos(1.0 / (1.0 + alt));               // how far the horizon dips below level
-      float hy = -0.5 + 0.30 + uLift * 0.06;             // horizon at 30% from the bottom of the screen
+      float hy = -0.5 + 0.30 + uLift * 0.06 - uDrop * 0.22; // horizon at 30% from the bottom, lower while falling
       float fov = 0.95;
       float pitch = -dep - atan(hy * fov);
       vec3 rd = normalize(vec3(uv.x * fov, uv.y * fov, 1.0));
@@ -135,7 +133,7 @@
     attribute vec3 aPos;
     attribute vec4 aData; // brightness, size, phase, tint
     uniform vec2 uRes, uOrigin, uRot;
-    uniform float uScale, uTime, uDpr;
+    uniform float uScale, uTime, uDpr, uFade;
     varying vec3 vColor;
     varying float vAlpha;
     void main() {
@@ -151,7 +149,7 @@
       gl_Position = vec4(px.x / uRes.x * 2.0 - 1.0, 1.0 - px.y / uRes.y * 2.0, 0.0, 1.0);
       gl_PointSize = aData.y * uDpr * f;
       float twinkle = 0.75 + 0.25 * sin(uTime * 2.0 + aData.z * 90.0 + aData.w * 20.0);
-      vAlpha = aData.x * twinkle;
+      vAlpha = aData.x * twinkle * uFade;
       vColor = mix(vec3(0.42, 0.56, 1.0), vec3(1.0), aData.w);
     }`, `
     precision mediump float;
@@ -186,7 +184,7 @@
     }
     const pivotX = sumX / count;
     const at = (x, y) => x >= 0 && y >= 0 && x < w && y < h && keep[y * w + x];
-    const PER_PIXEL = 2;
+    const PER_PIXEL = 3;                 // denser, so the zoomed-in face stays clear
     const data = new Float32Array(count * PER_PIXEL * 7);
     let o = 0;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let rep = 0; rep < PER_PIXEL; rep++) {
@@ -202,7 +200,7 @@
       data[o++] = (x - pivotX + Math.random() - 0.5) / h + (Math.random() - 0.5) * scatter * 0.14;
       data[o++] = 0.5 - (y + Math.random() - 0.5) / h + (Math.random() - 0.6) * scatter * 0.12;
       data[o++] = depth + (Math.random() - 0.5) * (0.01 + scatter * 0.12);
-      const bright = sparkle ? 1 : edge ? 1 : 0.3 + 0.7 * Math.pow(L, 1.2);
+      const bright = sparkle ? 1 : edge ? 1 : 0.22 + 0.78 * Math.pow(L, 1.05);
       data[o++] = bright * (0.15 + 0.85 * fade);
       data[o++] = sparkle ? 3.6 : edge ? 2.6 : 1.7 + 1.4 * L;
       data[o++] = Math.random();
@@ -256,7 +254,19 @@
     const rect = section.getBoundingClientRect();
     if (rect.bottom > 0 && rect.top < innerHeight) {
       const p = clamp01(-rect.top / Math.max(rect.height - innerHeight, 1));
+      // the story: the hero (p 0 → .06), the helmet drops straight down while
+      // the camera falls from orbit and Earth rises (→ .42), the face appears
+      // (.4 → .52), then the name and the statement (CSS, from --p)
+      const heroOut = smooth(0.05, 0.14, p);
+      const fall = smooth(0.05, 0.4, p);
+      const drop = 1.7 * (1 - smooth(0.05, 0.44, p));   // > 1: Earth still below the screen
+      const figFade = smooth(0.4, 0.52, p);
+      const lift = smooth(0.5, 1, p);
       section.style.setProperty('--p', p.toFixed(4));
+      section.style.setProperty('--a', heroOut.toFixed(4));
+      section.style.setProperty('--fall', fall.toFixed(4));
+      const chapter = p < 0.46 ? '01 · The leap' : '02 · Hello, Earth';
+      if (section.dataset.chapter !== chapter) section.dataset.chapter = chapter;
 
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.disable(gl.BLEND);
@@ -265,18 +275,20 @@
       const qLoc = attrib(earth, 'aQuad', 2, 2, 0);
       gl.uniform2f(earth.u.uRes, canvas.width, canvas.height);
       gl.uniform1f(earth.u.uTime, time);
-      gl.uniform1f(earth.u.uLift, p);
+      gl.uniform1f(earth.u.uLift, lift);
+      gl.uniform1f(earth.u.uDrop, drop);
       gl.uniform1f(earth.u.uDpr, dpr);
       gl.uniform2f(earth.u.uMouse, eased.x, eased.y);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.disableVertexAttribArray(qLoc);
 
-      if (figBuf) {
-        // the figure stands over the horizon, its legs dissolving into the atmosphere
+      if (figBuf && figFade > 0.001) {
+        // a close-up: the face fills the upper half of the screen and the
+        // shoulders sink into the atmosphere; scrolling pushes in a little more
         const mobile = W < 760;
-        const figH = mobile ? Math.min(H * 0.5, W * 1.05) : Math.min(H * 0.66, W * 0.56);
-        const horizon = H * (0.70 - p * 0.06);           // matches the shader's horizon
-        const originY = horizon - figH * 0.5 + figH * 0.18;
+        const figH = (mobile ? Math.min(H * 1.05, W * 2.1) : Math.min(H * 1.55, W * 1.2)) * (1 + lift * 0.12);
+        const faceY = 0.3;                                 // face centre, in figure heights above its middle
+        const originY = H * (mobile ? 0.34 : 0.36) + figH * faceY;
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.useProgram(fig.p);
@@ -285,10 +297,11 @@
         const l2 = attrib(fig, 'aData', 4, 7, 3);
         gl.uniform2f(fig.u.uRes, canvas.width, canvas.height);
         gl.uniform2f(fig.u.uOrigin, (W / 2) * dpr, originY * dpr);
-        gl.uniform2f(fig.u.uRot, eased.x * 0.7 + Math.sin(time * 0.4) * 0.12, eased.y * 0.18);
-        gl.uniform1f(fig.u.uScale, figH * dpr * (1 + p * 0.08));
+        gl.uniform2f(fig.u.uRot, eased.x * 0.45 + Math.sin(time * 0.4) * 0.08, eased.y * 0.12);
+        gl.uniform1f(fig.u.uScale, figH * dpr);
         gl.uniform1f(fig.u.uTime, time);
-        gl.uniform1f(fig.u.uDpr, dpr);
+        gl.uniform1f(fig.u.uFade, figFade);
+        gl.uniform1f(fig.u.uDpr, dpr * 1.3);             // slightly larger points at this zoom
         gl.drawArrays(gl.POINTS, 0, figCount);
         gl.disableVertexAttribArray(l1);
         gl.disableVertexAttribArray(l2);

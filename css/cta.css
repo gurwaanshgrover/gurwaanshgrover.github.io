@@ -12,7 +12,9 @@
   padding: clamp(90px, 13vh, 130px) var(--gutter) clamp(28px, 5vh, 48px);
   overflow: hidden;
   text-align: center;
-  background: var(--blue);
+  /* deep space fades into the brand blue, so the page never breaks into a hard edge
+     (--cta-from: the colour of the section above) */
+  background: linear-gradient(180deg, var(--cta-from, #000) 0, color-mix(in srgb, var(--cta-from, #000) 55%, var(--blue)) 18%, var(--blue) 42%);
 }
 
 /* the crowd of little astronauts floating up from below (js/cta.js) */

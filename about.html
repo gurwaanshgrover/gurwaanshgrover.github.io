@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261128220019">
-  <link rel="stylesheet" href="css/about-page.css?v=20261128220019">
-  <link rel="stylesheet" href="css/cta.css?v=20261128220019">
-  <link rel="stylesheet" href="css/type.css?v=20261128220019">
+  <link rel="stylesheet" href="css/base.css?v=20261129100714">
+  <link rel="stylesheet" href="css/about-page.css?v=20261129100714">
+  <link rel="stylesheet" href="css/cta.css?v=20261129100714">
+  <link rel="stylesheet" href="css/type.css?v=20261129100714">
 </head>
 <body class="is-loaded">
   <canvas id="space" class="space" aria-hidden="true"></canvas>
@@ -58,8 +58,15 @@
   </header>
 
   <main>
-    <!-- 1 · An astronaut looking back at us; the roles fade through either side of the helmet -->
-    <section class="ab-hero" aria-labelledby="ab-title">
+
+    <!-- 1 · One pinned story (js/about-earth.js): an astronaut looks back at us while
+         the roles fade through either side of the helmet; scrolling drops the helmet
+         straight down to a realistic Earth, then the star figure, framed on the face,
+         says hello -->
+    <section class="ab-scene" aria-labelledby="ab-title" data-chapter="01 · The leap">
+      <div class="ab-scene__stage">
+        <canvas class="ab-scene__canvas" aria-hidden="true"></canvas>
+        <div class="ab-hero">
       <!-- the toolkit, hidden in the dark until the pointer's light finds it -->
       <ul class="ab-tools" aria-label="Tools I use">
           <li class="ab-tools__item ab-tools__item--xl" style="--x:14%;--y:22%">Figma</li>
@@ -89,24 +96,25 @@
         <span class="ab-hero__word ab-hero__word--right" data-role-right aria-hidden="true">Designer</span>
       </h1>
       <p class="ab-hero__cue">Move your light to find my tools</p>
-    </section>
-
-    <!-- 2 · The star figure above a realistic Earth (js/about-earth.js) -->
-    <section class="ab-scene" aria-label="Design that makes sense">
-      <div class="ab-scene__stage">
-        <canvas class="ab-scene__canvas" aria-hidden="true"></canvas>
-        <div class="crosshairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <!-- the leap: the helmet falls straight down to Earth as you scroll -->
+        <div class="ab-dust" aria-hidden="true"></div>
+        <p class="ab-leap" aria-hidden="true"><span>Every design</span> <em>starts with a leap</em></p>
+        <p class="ab-scene__name">
+          <em style="--i:0">Hi, my name is</em>
+          <span style="--i:1">Gurwaansh Grover</span>
+        </p>
         <p class="ab-scene__left">
-          <span>Design that</span>
-          <span>makes sense</span>
-          <span>with</span>
-          <em>experiences</em>
+          <span style="--i:0">Design that</span>
+          <span style="--i:1">makes sense</span>
+          <span style="--i:2">with</span>
+          <em style="--i:3">experiences</em>
         </p>
       </div>
     </section>
 
     <!-- 3 · Expertise: the toolkit, grouped -->
-    <section class="ab-expertise" aria-labelledby="expertise-title">
+    <section class="ab-expertise" aria-labelledby="expertise-title" data-chapter="03 · Toolkit">
       <header class="ab-expertise__head">
         <h2 class="ab-expertise__title" id="expertise-title">Expertise</h2>
         <p class="ab-expertise__intro">The tools I reach for, from the first sketch to the final handoff.</p>
@@ -137,7 +145,7 @@
   </main>
 
   <!-- ===================== Footer: let's work together ===================== -->
-  <footer class="cta-footer" id="contact" aria-labelledby="cta-title">
+  <footer class="cta-footer" id="contact" aria-labelledby="cta-title" data-chapter="04 · Next launch">
     <canvas class="cta-footer__field" aria-hidden="true"></canvas>
     <div class="crosshairs crosshairs--cta" aria-hidden="true"><i></i><i></i></div>
     <p class="cta-footer__kicker">Is your big idea ready to take off?</p>
@@ -151,15 +159,16 @@
     </a>
   </footer>
 
-  <script src="js/space.js?v=20261128220019"></script>
-  <script src="js/portrait.js?v=20261128220019"></script>
-  <script src="js/portrait-mask.js?v=20261128220019"></script>
-  <script src="js/about-page.js?v=20261128220019"></script>
-  <script src="js/about-earth.js?v=20261128220019"></script>
-  <script src="js/cta.js?v=20261128220019"></script>
-  <script src="js/nav.js?v=20261128220019"></script>
-  <script src="js/sound.js?v=20261128220019"></script>
-  <script src="js/aura.js?v=20261128220019"></script>
-  <script src="js/cursor.js?v=20261128220019"></script>
+  <script src="js/space.js?v=20261129100714"></script>
+  <script src="js/portrait.js?v=20261129100714"></script>
+  <script src="js/portrait-mask.js?v=20261129100714"></script>
+  <script src="js/about-page.js?v=20261129100714"></script>
+  <script src="js/about-earth.js?v=20261129100714"></script>
+  <script src="js/cta.js?v=20261129100714"></script>
+  <script src="js/hud.js?v=20261129100714"></script>
+  <script src="js/nav.js?v=20261129100714"></script>
+  <script src="js/sound.js?v=20261129100714"></script>
+  <script src="js/aura.js?v=20261129100714"></script>
+  <script src="js/cursor.js?v=20261129100714"></script>
 </body>
 </html>

@@ -7,17 +7,15 @@ main { position: relative; z-index: 10; }
 /* ---------- 1 · Hero ---------- */
 
 .ab-hero {
-  /* --w: width of the photo; --eye: height of the visor on screen */
+  /* --w: width of the photo; --eye: height of the visor on screen.
+     --a (hero fades out) and --fall (helmet drops) come from about-earth.js */
   --w: min(100vw, 140svh, 1500px);
   --eye: 45svh;
   --mx: 0;
   --my: 0;
-  position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 560px;
-  overflow: hidden;
-  background: #000;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 /* the toolkit, scattered in the dark behind the astronaut; only the area
@@ -42,6 +40,7 @@ main { position: relative; z-index: 10; }
 @property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
 .ab-hero.is-hover .ab-tools { --r: clamp(180px, 22vw, 320px); }
+.ab-tools { opacity: calc(1 - var(--a, 0) * 1.5); }
 
 .ab-tools__item {
   position: absolute;
@@ -73,6 +72,7 @@ main { position: relative; z-index: 10; }
 
 /* the astronaut, faded into black at the edges and graded silver */
 .ab-astro {
+  opacity: calc((1 - var(--fall, 0)) * 4);
   position: absolute;
   left: calc(50% - var(--w) * .51);
   top: calc(var(--eye) - var(--w) / 1.5 * .41);
@@ -81,6 +81,7 @@ main { position: relative; z-index: 10; }
   transform:
     translate3d(calc(var(--mx) * -22px), calc(var(--my) * -14px), 0)
     rotate(calc(var(--mx) * 1.6deg))
+    translateY(calc(var(--fall, 0) * 78svh))
     scale(1.02);
   pointer-events: none;
   transition: transform 1.4s var(--ease-out);
@@ -138,6 +139,7 @@ main { position: relative; z-index: 10; }
 
 /* the role, written in spaced capitals either side of the helmet */
 .ab-hero__title {
+  opacity: calc(1 - var(--a, 0) * 2);
   pointer-events: none;
   position: absolute;
   inset: var(--eye) 0 auto;
@@ -187,6 +189,57 @@ main { position: relative; z-index: 10; }
   text-transform: uppercase;
 }
 
+
+/* ---------- The leap ----------
+   --fall (0 → 1, set by about-earth.js): the helmet drops straight down while
+   the camera falls from high orbit toward the horizon */
+
+/* a faint drift of stardust while falling (no star field) */
+.ab-dust {
+  position: absolute;
+  inset: -20% 0 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, .7), transparent),
+    radial-gradient(1px 1px at 68% 32%, rgba(255, 255, 255, .5), transparent),
+    radial-gradient(1.5px 1.5px at 38% 64%, rgba(200, 220, 255, .55), transparent),
+    radial-gradient(1px 1px at 84% 76%, rgba(255, 255, 255, .45), transparent),
+    radial-gradient(1px 1px at 24% 88%, rgba(255, 255, 255, .4), transparent);
+  background-size: 420px 420px;
+  opacity: calc(min(var(--fall, 0) * 6, (1 - var(--fall, 0)) * 3) * .5);
+  animation: dust 14s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes dust { to { transform: translateY(-420px); } }
+
+.ab-leap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 13svh;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(22px, 3vw, 48px);
+  font-weight: 300;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  opacity: calc(min(var(--fall, 0) * 5, (.85 - var(--fall, 0)) * 5));
+  pointer-events: none;
+}
+
+.ab-leap em {
+  display: block;
+  font-family: var(--script);
+  font-size: 1.5em;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--nebula);
+}
+
+.ab-hero__cue { opacity: calc(1 - var(--a, 0) * 3); }
+
 /* ---------- 2 · Scene ---------- */
 
 .ab-scene { position: relative; height: 230vh; }
@@ -210,11 +263,12 @@ main { position: relative; z-index: 10; }
   right: 0;
   bottom: 0;
   height: 40%;
-  background: linear-gradient(transparent, rgba(0, 2, 10, .4));
+  background: linear-gradient(transparent, rgba(0, 2, 10, .4) 60%, #02060f);
   pointer-events: none;
 }
 
 .ab-scene__left { z-index: 1; }
+.ab-scene { height: 360vh; }
 
 .ab-scene__left {
   position: absolute;
@@ -233,10 +287,48 @@ main { position: relative; z-index: 10; }
 .ab-scene__left { left: 50%; transform: translateX(-50%); text-align: center; white-space: nowrap; }
 .ab-scene em { font-weight: 400; }
 
-/* lines rise in, driven by the scroll progress (--p) set by about-page.js */
+/* lines rise in, driven by the scroll progress (--p) set by about-earth.js:
+   first the name, then the statement */
 .ab-scene__left > * {
-  opacity: calc(var(--p, 0) * 6 - var(--i, 0) * .6);
-  transform: translateY(calc((1 - min(1, var(--p, 0) * 5)) * 30px));
+  opacity: calc((var(--p, 0) - .78) * 10 - var(--i, 0) * .5);
+  transform: translateY(calc((1 - min(1, max(0, var(--p, 0) - .78) * 6)) * 30px));
+}
+
+.ab-scene__name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(60px, 14vh, 150px);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  text-align: center;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, .5);
+  pointer-events: none;
+}
+
+.ab-scene__name > * {
+  opacity: min(calc((var(--p, 0) - .5) * 10 - var(--i, 0) * .6), calc((.74 - var(--p, 0)) * 10));
+  transform: translateY(calc((1 - min(1, max(0, var(--p, 0) - .5) * 6)) * 30px));
+}
+
+.ab-scene__name em {
+  font-family: var(--script);
+  font-size: clamp(34px, 4.4vw, 76px);
+  font-style: normal;
+  line-height: 1;
+  color: var(--nebula);
+}
+
+.ab-scene__name span {
+  font-size: clamp(40px, 7.4vw, 132px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 /* ---------- 3 · Expertise ---------- */
@@ -244,7 +336,8 @@ main { position: relative; z-index: 10; }
 .ab-expertise {
   position: relative;
   padding: clamp(100px, 14vh, 160px) var(--gutter) clamp(100px, 14vh, 160px);
-  background: var(--blue);
+  /* rises out of the dark of the Earth scene into the brand blue */
+  background: linear-gradient(180deg, #02060f 0, #0a1450 160px, #1c28c4 380px, var(--blue) 560px);
 }
 
 .ab-expertise__head {
@@ -343,6 +436,7 @@ main { position: relative; z-index: 10; }
   .ab-hero__word--right { margin-right: -.55em; }
   .ab-hero__word--left { margin-right: -.55em; }
   .ab-scene__left { font-size: clamp(24px, 7vw, 34px); }
+  .ab-scene__name span { font-size: clamp(30px, 10vw, 44px); white-space: normal; }
   .ab-tools { -webkit-mask-image: none; mask-image: none; opacity: .32; }
   .ab-tools__item--xl { font-size: 18px; }
   .ab-tools__item--l, .ab-tools__item--m { font-size: 13px; }
@@ -355,4 +449,10 @@ main { position: relative; z-index: 10; }
   .ab-astro, .ab-astro__flare { transition: none; }
   .ab-hero__word .ch, .ab-hero__word.is-out .ch { animation: none; }
   .ab-scene__left > * { opacity: 1; transform: none; }
+  .ab-scene__name > * { opacity: 1; transform: none; }
+  .ab-scene__name { bottom: auto; top: 18vh; }
+  .ab-dust { animation: none; }
 }
+
+/* the footer follows the blue Expertise section, so it starts blue */
+.cta-footer { --cta-from: var(--blue); }

@@ -65,19 +65,19 @@
       hero.style.setProperty('--mx', 0);
       hero.style.setProperty('--my', 0);
     });
-    if (!reduceMotion) {
-      hero.addEventListener('pointermove', (e) => {
-        const r = hero.getBoundingClientRect();
+    // positions are measured against the pinned layer, not the tall section
+    const stage = hero;
+    hero.addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      if (!reduceMotion) {
         hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
         hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-      }, { passive: true });
-    }
-    // the light that reveals the tools follows the pointer exactly
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
+      }
+      // the light that reveals the tools follows the pointer exactly
       hero.style.setProperty('--cx', `${e.clientX - r.left}px`);
       hero.style.setProperty('--cy', `${e.clientY - r.top}px`);
     }, { passive: true });
+
   }
 
   // ---------- 3 · Expertise ----------

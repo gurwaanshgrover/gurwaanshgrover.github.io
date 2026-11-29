@@ -5,7 +5,7 @@ main { position: relative; z-index: 10; }
 /* ---------- 1 · Earth through a ship's porthole ---------- */
 
 .ct-view {
-  --port-w: min(84vw, 1180px, 50svh * 2.6);
+  --port-w: min(84vw, 1120px, 44svh * 2.6);
   position: relative;
   display: grid;
   justify-items: center;
@@ -60,7 +60,9 @@ main { position: relative; z-index: 10; }
   height: 108%;
   object-fit: cover;
   object-position: 50% 42%;
-  transform: translate3d(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -10px), 0) scale(1.02);
+  transform:
+    translate3d(calc(var(--mx, 0) * -14px + var(--dx, 0) * 5%), calc(var(--my, 0) * -10px + var(--dy, 0) * 4%), 0)
+    scale(1.06);
   transition: transform 1.6s var(--ease-out);
   animation: ct-drift 40s ease-in-out infinite alternate;
 }
@@ -79,6 +81,65 @@ main { position: relative; z-index: 10; }
 @keyframes ct-drift {
   from { object-position: 46% 40%; }
   to   { object-position: 56% 46%; }
+}
+
+/* the porthole plays along */
+.ct-port { cursor: grab; outline-offset: 8px; transition: box-shadow .6s ease; }
+.ct-port.is-dragging { cursor: grabbing; }
+.ct-port.is-dragging .ct-port__glass img { transition-duration: .2s; }
+.ct-port:hover,
+.ct-port:focus-visible { box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .2), 0 50px 160px -20px rgba(143, 176, 255, .45); }
+
+.ct-port__signals { position: absolute; inset: 0; pointer-events: none; }
+.ct-port__signals i {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 1.5px solid rgba(190, 215, 255, .9);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(143, 176, 255, .6);
+  animation: ct-signal 1.6s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+
+@keyframes ct-signal {
+  from { transform: scale(.2); opacity: 1; }
+  to   { transform: scale(18); opacity: 0; }
+}
+
+.ct-port__hint,
+.ct-port__toast {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: rgba(0, 0, 0, .5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity .5s ease, transform .6s var(--ease-out);
+}
+
+.ct-port__hint { opacity: 0; transform: translate(-50%, 8px); }
+.ct-port:hover .ct-port__hint,
+.ct-port:focus-visible .ct-port__hint { opacity: 1; transform: translate(-50%, 0); }
+.ct-port__toast { opacity: 0; color: #fff; background: rgba(42, 55, 255, .75); }
+.ct-port.is-transmitting .ct-port__toast { opacity: 1; }
+.ct-port.is-transmitting .ct-port__hint { opacity: 0; }
+
+.ct-view__sub {
+  max-width: 46ch;
+  margin: calc(clamp(22px, 4vh, 44px) * -.5) 0 0;
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.6;
+  color: var(--fg-dim);
 }
 
 .ct-view__title {
@@ -128,6 +189,51 @@ main { position: relative; z-index: 10; }
 
 /* sized by contact.js to span the full width */
 .ct-links__title span { display: inline-block; font-size: var(--fit, 14vw); }
+
+.ct-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 90px);
+  margin: 0 0 clamp(40px, 8vh, 90px);
+}
+
+.ct-intro__lead {
+  margin: 0;
+  font-size: clamp(18px, 1.7vw, 28px);
+  font-weight: 300;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, .86);
+}
+
+.ct-intro__lead em {
+  font-family: var(--script);
+  font-size: 1.5em;
+  font-style: normal;
+  line-height: .8;
+  color: var(--nebula);
+}
+
+.ct-intro__facts { display: grid; gap: 0; margin: 0; }
+.ct-intro__facts div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--fg-faint);
+}
+.ct-intro__facts dt { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--fg-dim); }
+.ct-intro__facts dd { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; }
+
+.ct-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5cf0a1;
+  box-shadow: 0 0 0 0 rgba(92, 240, 161, .6);
+  animation: ct-live 2s ease-out infinite;
+}
+
+@keyframes ct-live { to { box-shadow: 0 0 0 10px rgba(92, 240, 161, 0); } }
 
 .ct-rows { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--fg-faint); }
 
@@ -211,6 +317,7 @@ main { position: relative; z-index: 10; }
 .ct-view__kicker,
 .ct-port,
 .ct-view__title,
+.ct-view__sub,
 .ct-view__corner {
   opacity: 0;
   transform: translateY(24px);
@@ -219,11 +326,13 @@ main { position: relative; z-index: 10; }
 
 .ct-port { transform: scale(.96); transition-delay: .1s; }
 .ct-view__title { transition-delay: .3s; }
+.ct-view__sub { transition-delay: .42s; }
 .ct-view__corner { transition-delay: .5s; }
 
 .is-ready .ct-view__kicker,
 .is-ready .ct-port,
 .is-ready .ct-view__title,
+.is-ready .ct-view__sub,
 .is-ready .ct-view__corner { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -241,4 +350,7 @@ main { position: relative; z-index: 10; }
   .ct-row { grid-template-columns: 1fr 28px; row-gap: 6px; }
   .ct-row__label { grid-column: 1 / -1; }
   .ct-links__foot { flex-direction: column; gap: 6px; }
+  .ct-intro { grid-template-columns: 1fr; }
+  .ct-intro__facts div { grid-template-columns: 110px 1fr; }
+  .ct-port__hint { font-size: 9px; letter-spacing: .1em; }
 }
