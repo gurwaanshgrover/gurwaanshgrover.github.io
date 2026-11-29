@@ -17,7 +17,7 @@
   background: linear-gradient(180deg, var(--cta-from, #000) 0, color-mix(in srgb, var(--cta-from, #000) 55%, var(--blue)) 18%, var(--blue) 42%);
 }
 
-/* the crowd of little astronauts floating up from below (js/cta.js) */
+/* the field of little planets and stars floating up from below (js/cta.js) */
 .cta-footer__field { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 .cta-footer > :not(canvas) { position: relative; }
