@@ -1,7 +1,8 @@
 /* Ambient score
- * An original, slowly evolving soundtrack generated live with Web Audio:
- * warm detuned pads over a minor progression, a soft echoing pluck and a
- * gentle sub pulse, all through a long synthetic reverb.
+ * An original score generated live with Web Audio, in the spirit of a
+ * space-film soundtrack: pipe-organ chords that swell and recede over a deep
+ * drone, a steady organ arpeggio that builds over long cycles, and a quiet
+ * clock ticking on every beat, all in a cathedral-sized reverb.
  * On by default (from the first interaction the browser allows); the
  * header's sound button stops and restarts it, and "off" is remembered.
  * While it's on, every click also makes a soft droplet note, and tiles
@@ -16,16 +17,17 @@
 
   const KEY = 'gg-sound';
   const VOLUME = 0.42;
-  const BEAT = 60 / 112;            // seconds per beat
+  const BEAT = 60 / 72;             // seconds per beat: slow and patient
   const BAR = BEAT * 4;
   const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
-  // A minor: Am9 · Fmaj7 · C(add9) · G6 — two bars each
+  // A minor: Am · Fmaj7 · C · E — two bars each. The arpeggio walks
+  // root, fifth, octave, fifth of each chord.
   const CHORDS = [
-    { root: 45, pad: [57, 60, 64, 71], arp: [69, 72, 76, 79, 83] },
-    { root: 41, pad: [53, 57, 60, 64], arp: [65, 69, 72, 76, 81] },
-    { root: 48, pad: [55, 60, 62, 64], arp: [67, 72, 74, 76, 79] },
-    { root: 43, pad: [55, 59, 62, 64], arp: [67, 71, 74, 76, 79] },
+    { root: 45, pad: [57, 60, 64, 69], arp: [69, 76, 81, 76] },
+    { root: 41, pad: [53, 57, 60, 64], arp: [65, 72, 77, 72] },
+    { root: 48, pad: [55, 60, 64, 67], arp: [72, 79, 84, 79] },
+    { root: 40, pad: [52, 56, 59, 64], arp: [64, 71, 76, 71] },
   ];
 
   let ctx, master, wet, delay, taps, playing = false, timer = 0, nextBar = 0, bar = 0;
@@ -59,16 +61,16 @@
     taps.connect(comp);
 
     const reverb = ctx.createConvolver();
-    reverb.buffer = impulse(5, 2.6);
+    reverb.buffer = impulse(7, 2.2);      // a big stone hall
     wet = ctx.createGain();
-    wet.gain.value = 0.55;
+    wet.gain.value = 0.62;
     wet.connect(reverb).connect(master);
 
     // dotted-eighth echo feeding the reverb
     delay = ctx.createDelay(2);
     delay.delayTime.value = BEAT * 0.75;
     const fb = ctx.createGain();
-    fb.gain.value = 0.38;
+    fb.gain.value = 0.3;
     const tone = ctx.createBiquadFilter();
     tone.type = 'lowpass';
     tone.frequency.value = 2400;
@@ -77,61 +79,92 @@
     tone.connect(wet);
   }
 
-  function pad(notes, t, len) {
+  // A pipe-organ voice: a stack of pure harmonics through a soft filter
+  const STOPS = [[1, 1], [2, 0.45], [3, 0.2], [4, 0.12], [0.5, 0.35]];
+  function organ(notes, t, len, level, bright) {
     const out = ctx.createGain();
     const lp = ctx.createBiquadFilter();
     lp.type = 'lowpass';
-    lp.Q.value = 0.7;
-    lp.frequency.setValueAtTime(500, t);
-    lp.frequency.linearRampToValueAtTime(1400, t + len * 0.5);
-    lp.frequency.linearRampToValueAtTime(600, t + len);
+    lp.Q.value = 0.5;
+    lp.frequency.setValueAtTime(900 + 1800 * bright, t);
     out.gain.setValueAtTime(0, t);
-    out.gain.linearRampToValueAtTime(0.06, t + len * 0.3);
-    out.gain.setValueAtTime(0.06, t + len * 0.7);
-    out.gain.linearRampToValueAtTime(0, t + len + 1.5);
+    out.gain.linearRampToValueAtTime(level, t + Math.min(1.6, len * 0.3));   // slow swell in
+    out.gain.setValueAtTime(level, t + len * 0.8);
+    out.gain.linearRampToValueAtTime(0, t + len + 2.2);                     // long release
     lp.connect(out);
     out.connect(master);
     out.connect(wet);
     for (const n of notes) {
-      for (const detune of [-7, 7]) {
+      for (const [mult, gain] of STOPS) {
         const o = ctx.createOscillator();
-        o.type = 'sawtooth';
-        o.frequency.value = midi(n);
-        o.detune.value = detune;
-        o.connect(lp);
+        const g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.value = midi(n) * mult;
+        o.detune.value = (Math.random() - 0.5) * 4;
+        g.gain.value = gain / notes.length;
+        o.connect(g).connect(lp);
         o.start(t);
-        o.stop(t + len + 1.6);
+        o.stop(t + len + 2.4);
       }
     }
   }
 
-  function pluck(n, t, level) {
-    const o = ctx.createOscillator();
+  // one note of the arpeggio: a short organ stab
+  function pipe(n, t, dur, level) {
     const g = ctx.createGain();
-    o.type = 'triangle';
-    o.frequency.value = midi(n);
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(level, t + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
-    o.connect(g);
+    g.gain.linearRampToValueAtTime(level, t + 0.03);
+    g.gain.linearRampToValueAtTime(level * 0.6, t + dur * 0.8);
+    g.gain.linearRampToValueAtTime(0, t + dur + 0.25);
     g.connect(master);
     g.connect(delay);
     g.connect(wet);
-    o.start(t);
-    o.stop(t + 1.3);
+    for (const [mult, gain] of [[1, 1], [2, 0.4], [3, 0.12]]) {
+      const o = ctx.createOscillator();
+      const og = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.value = midi(n) * mult;
+      og.gain.value = gain;
+      o.connect(og).connect(g);
+      o.start(t);
+      o.stop(t + dur + 0.3);
+    }
   }
 
-  function sub(n, t) {
+  // the deep drone under each chord
+  function drone(n, t, len) {
     const o = ctx.createOscillator();
     const g = ctx.createGain();
     o.type = 'sine';
     o.frequency.value = midi(n - 12);
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(0.16, t + 0.06);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + BEAT * 1.8);
+    g.gain.linearRampToValueAtTime(0.14, t + 2);
+    g.gain.setValueAtTime(0.14, t + len - 0.5);
+    g.gain.linearRampToValueAtTime(0, t + len + 1.5);
     o.connect(g).connect(master);
     o.start(t);
-    o.stop(t + BEAT * 2);
+    o.stop(t + len + 1.6);
+  }
+
+  // a clock: a tiny dry click on every beat
+  let noiseBuf = null;
+  function clock(t, level) {
+    if (!noiseBuf) {
+      const len = Math.round(ctx.sampleRate * 0.02);
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6);
+    }
+    const src = ctx.createBufferSource();
+    const hp = ctx.createBiquadFilter();
+    const g = ctx.createGain();
+    src.buffer = noiseBuf;
+    hp.type = 'bandpass';
+    hp.frequency.value = 3400;
+    hp.Q.value = 2.5;
+    g.gain.value = level;
+    src.connect(hp).connect(g).connect(master);
+    src.start(t);
   }
 
   // A soft droplet: a rounded sine note from the score's key, a faint
@@ -199,15 +232,21 @@
   // Lay down one bar of music starting at time t
   function scheduleBar(t) {
     const chord = CHORDS[Math.floor(bar / 2) % CHORDS.length];
-    const intro = Math.min(1, bar / 8);        // the pluck and sub ease in
-    if (bar % 2 === 0) pad(chord.pad, t, BAR * 2);
-    for (let step = 0; step < 8; step++) {
-      if (Math.random() < 0.35 + 0.35 * intro && (step % 2 === 0 || Math.random() < 0.4)) {
-        const n = chord.arp[Math.floor(Math.random() * chord.arp.length)];
-        pluck(n, t + step * BEAT / 2, 0.05 * intro + 0.015);
+    // the music breathes in long cycles of 16 bars, building then easing off
+    const swell = 0.5 - 0.5 * Math.cos((bar % 16) / 16 * Math.PI * 2);
+    const intro = Math.min(1, bar / 4);
+    if (bar % 2 === 0) {
+      organ(chord.pad, t, BAR * 2, 0.11 + 0.05 * swell, swell);
+      drone(chord.root, t, BAR * 2);
+    }
+    // the arpeggio comes in after the first chord and grows with the swell
+    if (bar >= 2) {
+      for (let step = 0; step < 8; step++) {
+        const n = chord.arp[step % chord.arp.length];
+        pipe(n, t + step * BEAT / 2, BEAT / 2, (0.02 + 0.05 * swell) * intro);
       }
     }
-    if (bar >= 4) for (let b = 0; b < 4; b += 2) sub(chord.root, t + b * BEAT);
+    for (let b = 0; b < 4; b++) clock(t + b * BEAT, 0.035 * intro);
     bar++;
   }
 
