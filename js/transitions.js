@@ -1,6 +1,5 @@
-/* Page transitions: moving between pages is a short jump to lightspeed.
- * Stars stretch into streaks on the way out, then the next page comes out
- * of the jump on arrival.
+/* Page transitions: moving between pages of the site fades through deep
+ * space, out to black and back in on the next page.
  */
 (() => {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,7 +9,7 @@
   warp.setAttribute('aria-hidden', 'true');
   document.body.append(warp);
 
-  // arriving from another page of the site: come out of the jump
+  // arriving from another page of the site: fade in from black
   try {
     if (document.referrer && new URL(document.referrer).origin === location.origin && !reduceMotion) warp.classList.add('is-arriving');
   } catch {}
@@ -29,6 +28,6 @@
     e.preventDefault();
     warp.classList.remove('is-arriving');
     document.documentElement.classList.add('is-warping');
-    setTimeout(() => { location.href = url.href; }, 520);
+    setTimeout(() => { location.href = url.href; }, 450);
   });
 })();

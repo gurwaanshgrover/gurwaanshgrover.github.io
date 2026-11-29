@@ -465,7 +465,7 @@ button {
   .nav__back span { display: none; }
 }
 
-/* ---------- Lightspeed between pages (js/transitions.js) ---------- */
+/* ---------- Page transitions (js/transitions.js): a soft fade through deep space ---------- */
 
 .warp {
   position: fixed;
@@ -473,31 +473,11 @@ button {
   z-index: 3000;
   pointer-events: none;
   opacity: 0;
-  background:
-    repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .0) 0deg 2.2deg, rgba(200, 220, 255, .55) 2.4deg 2.6deg, rgba(255, 255, 255, 0) 2.8deg 7deg),
-    radial-gradient(circle at 50% 50%, transparent 0 6%, #000 60%);
+  background: radial-gradient(circle at 50% 50%, #05070f, #000 70%);
 }
 
-.warp::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #000;
-  opacity: 0;
-}
+html.is-warping .warp { animation: warp-in .45s ease-in forwards; }
+.warp.is-arriving { opacity: 1; animation: warp-out .7s ease-out .05s forwards; }
 
-html.is-warping .warp { animation: warp-in .52s cubic-bezier(.6, 0, .9, .4) forwards; }
-html.is-warping .warp::after { opacity: 0; animation: warp-black .52s ease-in forwards; }
-.warp.is-arriving { animation: warp-out .7s ease-out forwards; }
-.warp.is-arriving::after { opacity: 1; animation: warp-clear .7s ease-out forwards; }
-
-@keyframes warp-in {
-  from { opacity: 0; transform: scale(.6) rotate(0deg); }
-  to   { opacity: 1; transform: scale(2.4) rotate(4deg); }
-}
-@keyframes warp-black { 60% { opacity: 0; } to { opacity: 1; } }
-@keyframes warp-out {
-  from { opacity: 1; transform: scale(2.2); }
-  to   { opacity: 0; transform: scale(1); }
-}
-@keyframes warp-clear { to { opacity: 0; } }
+@keyframes warp-in { to { opacity: 1; } }
+@keyframes warp-out { to { opacity: 0; } }
