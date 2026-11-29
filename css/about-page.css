@@ -418,6 +418,6 @@ main { position: relative; z-index: 10; }
   .ab-scene__name { bottom: auto; top: 18vh; }
 }
 
-/* the footer follows the blue Expertise section, so it starts blue */
-.cta-footer { --cta-from: var(--blue); }
+/* the footer follows the dark Feedback stage */
+.cta-footer { --cta-from: #000; }
 

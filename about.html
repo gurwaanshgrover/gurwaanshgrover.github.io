@@ -8,10 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261129102317">
-  <link rel="stylesheet" href="css/about-page.css?v=20261129102317">
-  <link rel="stylesheet" href="css/cta.css?v=20261129102317">
-  <link rel="stylesheet" href="css/type.css?v=20261129102317">
+  <link rel="stylesheet" href="css/base.css?v=20261129103331">
+  <link rel="stylesheet" href="css/about-page.css?v=20261129103331">
+  <link rel="stylesheet" href="css/cta.css?v=20261129103331">
+  <link rel="stylesheet" href="css/feedback.css?v=20261129103331">
+  <link rel="stylesheet" href="css/type.css?v=20261129103331">
 </head>
 <body class="is-loaded">
   <canvas id="space" class="space" aria-hidden="true"></canvas>
@@ -138,6 +139,98 @@
         </li>
       </ul>
     </section>
+
+    <!-- 4 · Feedback from the people I've worked with (js/feedback.js) -->
+    <section class="fb" aria-labelledby="fb-title">
+      <p class="fb__intro">Since you made it this far, I'm guessing some of my work <em>resonated</em> with you. Now let's build systems and experiences that create real impact and real business growth.</p>
+
+      <div class="fb-stage" aria-roledescription="carousel" aria-labelledby="fb-title">
+        <canvas class="fb-stage__field" aria-hidden="true"></canvas>
+        <div class="crosshairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="fb-stage__count" aria-hidden="true">[[ <span data-fb-index>001</span> ]]</p>
+        <i class="fb-stage__ruler fb-stage__ruler--top" aria-hidden="true"></i>
+        <i class="fb-stage__ruler fb-stage__ruler--bottom" aria-hidden="true"></i>
+        <i class="fb-stage__dots" aria-hidden="true"></i>
+        <h2 class="fb-stage__title" id="fb-title">Feedback</h2>
+
+        <ol class="fb-slides" aria-live="polite">
+          <li class="fb-slide is-active" data-initials="IL" aria-roledescription="slide" aria-label="1 of 5">
+            <figure class="fb-slide__quote">
+              <blockquote>
+              <p>We want to extend our deepest appreciation to you, Gurwaansh, for your hard work, creativity, and dedication in the DAT Design Team. Your contributions have been instrumental in driving innovation, elevating design excellence, and delivering meaningful impact across all our projects. Thank you for consistently bringing your best, embracing collaboration, and living our core values every day.</p>
+              <p>Gurwaansh, thank you for your work in the 360 Value Navigator Finance design team and your contributions to the Emissions Forecast and Gen AI Emissions reports. You have added real value through your thoughtful design work and collaborative approach. Keep ideating, creating, and being vocal with your ideas to continue growing and making an impact. Congratulations, Gurwaansh!</p>
+              </blockquote>
+              <p class="fb-slide__source">Recognize · Rapid Asset Engineering · Embracing shared success</p>
+            </figure>
+            <div class="fb-slide__who">
+              <p class="fb-slide__name"><i aria-hidden="true">::</i>Itziar Lopez</p>
+              <p class="fb-slide__role">User Experience Arch Senior Manager<br>Team · Data &amp; AI</p>
+            </div>
+            <span class="fb-slide__letter" aria-hidden="true">I</span>
+          </li>
+          <li class="fb-slide" data-initials="HS" aria-roledescription="slide" aria-label="2 of 5" hidden>
+            <figure class="fb-slide__quote">
+              <blockquote>
+              <p>I&#x27;d like to appreciate the great work you&#x27;ve been doing on the finance reports for 360 Value Navigator. Your ability to quickly grasp business requirements and delivering the work on time is great, additionally your contribution to maintain the UAT reports has been excellent. In such a short time, you&#x27;ve shown strong learning skills and a keen understanding of the stakeholders&#x27; perspectives, which has helped you deliver quality work on time.</p>
+              <p>Going forward, I encourage you to take more initiative in requirement gathering and analysis, especially around the technical feasibility aspects. Additionally, gaining more technical expertise in Power BI will not only enhance your capabilities but also add value to the team and support your professional growth. Keep up the good work!</p>
+              </blockquote>
+            </figure>
+            <div class="fb-slide__who">
+              <p class="fb-slide__name"><i aria-hidden="true">::</i>Haridass Sivasubramaniam</p>
+              <p class="fb-slide__role">Interaction Design Associate Manager<br>Team · Data &amp; AI</p>
+            </div>
+            <span class="fb-slide__letter" aria-hidden="true">H</span>
+          </li>
+          <li class="fb-slide" data-initials="PG" aria-roledescription="slide" aria-label="3 of 5" hidden>
+            <figure class="fb-slide__quote">
+              <blockquote>
+              <p>You&#x27;ve done a great job on your Financial report (D&amp;AT) work, your effort and ownership are clearly visible. Keep it up, and continue refining your approach further.</p>
+              </blockquote>
+            </figure>
+            <div class="fb-slide__who">
+              <p class="fb-slide__name"><i aria-hidden="true">::</i>Prabagaran G. In</p>
+              <p class="fb-slide__role">Interaction Design Senior Analyst<br>Team · Data &amp; AI</p>
+            </div>
+            <span class="fb-slide__letter" aria-hidden="true">P</span>
+          </li>
+          <li class="fb-slide" data-initials="VK" aria-roledescription="slide" aria-label="4 of 5" hidden>
+            <figure class="fb-slide__quote">
+              <blockquote>
+              <p><strong>What you are doing well:</strong> Over the past two months, I have had the opportunity to work with you on the Emission Dashboard project. You have demonstrated a good understanding of UX principles and are able to manage your assigned tasks effectively. The work you deliver is consistent and of solid quality, showing that you take care in execution.</p>
+              <p><strong>What you can do better:</strong> To increase your impact, you need to be more active and participative in design tasks. At times, your contributions stay hidden because you tend to speak very little in discussions. By sharing your thoughts, asking questions, and contributing more openly during group calls and design sessions, you will make your inputs more visible and valuable to the team.</p>
+              </blockquote>
+            </figure>
+            <div class="fb-slide__who">
+              <p class="fb-slide__name"><i aria-hidden="true">::</i>Vaibhav Kumar Kaushal</p>
+              <p class="fb-slide__role">Interaction Design Specialist<br>Team · Data &amp; AI</p>
+            </div>
+            <span class="fb-slide__letter" aria-hidden="true">V</span>
+          </li>
+          <li class="fb-slide" data-initials="CR" aria-roledescription="slide" aria-label="5 of 5" hidden>
+            <figure class="fb-slide__quote">
+              <blockquote>
+              <p>Although our interactions were limited, working with him has been a pleasure. He demonstrated a strong ability to quickly understand business requirements and consistently delivered on time—often ahead of schedule. His expertise in UI/UX is commendable and added significant value to the overall outcomes.</p>
+              </blockquote>
+            </figure>
+            <div class="fb-slide__who">
+              <p class="fb-slide__name"><i aria-hidden="true">::</i>Chiraag Rastogi</p>
+              <p class="fb-slide__role">BI Engineering Analyst<br>Team · Data &amp; AI</p>
+            </div>
+            <span class="fb-slide__letter" aria-hidden="true">C</span>
+          </li>
+        </ol>
+
+        <div class="fb-stage__progress" aria-hidden="true"><i></i></div>
+        <div class="fb-stage__controls">
+          <button class="fb-btn fb-btn--prev" type="button" data-fb-prev aria-label="Previous feedback">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
+          </button>
+          <button class="fb-btn fb-btn--next" type="button" data-fb-next aria-label="Next feedback">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ===================== Footer: let's work together ===================== -->
@@ -155,16 +248,17 @@
     </a>
   </footer>
 
-  <script src="js/space.js?v=20261129102317"></script>
-  <script src="js/portrait.js?v=20261129102317"></script>
-  <script src="js/portrait-mask.js?v=20261129102317"></script>
-  <script src="js/about-page.js?v=20261129102317"></script>
-  <script src="js/about-earth.js?v=20261129102317"></script>
-  <script src="js/cta.js?v=20261129102317"></script>
-  <script src="js/transitions.js?v=20261129102317"></script>
-  <script src="js/nav.js?v=20261129102317"></script>
-  <script src="js/sound.js?v=20261129102317"></script>
-  <script src="js/aura.js?v=20261129102317"></script>
-  <script src="js/cursor.js?v=20261129102317"></script>
+  <script src="js/space.js?v=20261129103331"></script>
+  <script src="js/portrait.js?v=20261129103331"></script>
+  <script src="js/portrait-mask.js?v=20261129103331"></script>
+  <script src="js/about-page.js?v=20261129103331"></script>
+  <script src="js/feedback.js?v=20261129103331"></script>
+  <script src="js/about-earth.js?v=20261129103331"></script>
+  <script src="js/cta.js?v=20261129103331"></script>
+  <script src="js/transitions.js?v=20261129103331"></script>
+  <script src="js/nav.js?v=20261129103331"></script>
+  <script src="js/sound.js?v=20261129103331"></script>
+  <script src="js/aura.js?v=20261129103331"></script>
+  <script src="js/cursor.js?v=20261129103331"></script>
 </body>
 </html>
