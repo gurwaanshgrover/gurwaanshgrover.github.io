@@ -301,8 +301,29 @@ main { position: relative; z-index: 10; }
 .ab-expertise {
   position: relative;
   padding: clamp(100px, 14vh, 160px) var(--gutter) clamp(100px, 14vh, 160px);
-  /* rises out of the dark of the Earth scene into the brand blue */
-  background: linear-gradient(180deg, #02060f 0, #0a1450 160px, #1c28c4 380px, var(--blue) 560px);
+  /* deep space with a blue nebula glowing behind the cards */
+  background:
+    radial-gradient(60% 50% at 50% 68%, rgba(42, 55, 255, .42), transparent 70%),
+    radial-gradient(40% 35% at 85% 30%, rgba(120, 90, 255, .18), transparent 70%),
+    linear-gradient(180deg, #02060f 0, #050a22 40%, #070d30 100%);
+}
+
+/* on wide screens the section pins once it fills the screen, and the cards
+   turn over while you keep scrolling (js/about-page.js) */
+@media (min-width: 1001px) and (min-height: 620px) {
+  .ab-expertise { height: 230vh; padding: 0; }
+  .ab-expertise__pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100vh;
+    height: 100svh;
+    padding: clamp(90px, 12vh, 120px) var(--gutter) clamp(30px, 6vh, 60px);
+  }
+  .ab-expertise__head { margin-bottom: clamp(28px, 5vh, 60px); }
+  .xcard { min-height: clamp(340px, 50vh, 500px); }
 }
 
 .ab-expertise__head {
@@ -342,15 +363,14 @@ main { position: relative; z-index: 10; }
   list-style: none;
 }
 
+/* each card is a playing card: its space-themed back shows first, and it
+   turns over to its face as you scroll (--f: 0 back → 1 face, set by
+   about-page.js) */
 .xcard {
-  display: flex;
-  flex-direction: column;
+  --f: 0;
+  position: relative;
   min-height: clamp(380px, 46vh, 520px);
-  padding: clamp(24px, 2.4vw, 40px);
-  border-radius: 22px;
-  color: #0b0c12;
-  background: #fff;
-  box-shadow: 0 30px 60px rgba(0, 0, 30, .25);
+  perspective: 1600px;
   transform: translateY(80px) rotate(calc(var(--tilt) * 4));
   opacity: 0;
   transition: transform 1.1s var(--ease-out), opacity .8s ease;
@@ -360,10 +380,80 @@ main { position: relative; z-index: 10; }
 .xcards.is-in .xcard { transform: rotate(var(--tilt)); opacity: 1; }
 .xcards.is-in .xcard:hover { transform: rotate(0deg) translateY(-8px); transition-delay: 0s; transition-duration: .5s; }
 
+.xcard__flip {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform:
+    rotateY(calc((1 - var(--f)) * -180deg))
+    translateZ(calc(sin(var(--f) * 3.1416rad) * 60px))
+    rotateZ(calc((1 - var(--f)) * 3deg));
+  will-change: transform;
+}
+
+.xcard__front,
+.xcard__back {
+  border-radius: 22px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* the face: white card, black type */
+.xcard__front {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(24px, 2.4vw, 40px);
+  color: #0b0c12;
+  background: #fff;
+  box-shadow: 0 0 40px rgba(60, 90, 255, .25), 0 30px 70px rgba(0, 0, 20, .55);
+}
+
+/* the back: a nebula with a sprinkle of stars, a glowing rim and inner frame,
+   and the line art (the #card-back symbol) */
+.xcard__back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background:
+    radial-gradient(1px 1px at 18% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 76% 14%, rgba(255, 255, 255, .8), transparent),
+    radial-gradient(1.5px 1.5px at 84% 72%, #fff, transparent),
+    radial-gradient(1px 1px at 30% 82%, rgba(255, 255, 255, .7), transparent),
+    radial-gradient(1px 1px at 58% 92%, rgba(255, 255, 255, .6), transparent),
+    radial-gradient(1px 1px at 10% 60%, rgba(255, 255, 255, .6), transparent),
+    radial-gradient(55% 40% at 50% 50%, rgba(80, 110, 255, .55), transparent 75%),
+    radial-gradient(70% 50% at 20% 85%, rgba(140, 90, 255, .28), transparent 70%),
+    linear-gradient(170deg, #121a62, #070b2a 55%, #04061a);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(190, 210, 255, .75),
+    inset 0 0 40px rgba(80, 120, 255, .25),
+    0 0 40px rgba(60, 90, 255, .3),
+    0 30px 70px rgba(0, 0, 20, .6);
+  transform: rotateY(180deg);
+}
+
+.xcard__back::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(190, 210, 255, .45);
+  border-radius: 13px;
+}
+
+.xcard__back svg { width: 100%; height: 100%; filter: drop-shadow(0 0 6px rgba(150, 180, 255, .55)); }
+
+.xcards__defs { position: absolute; }
+
+.ab-expertise__head,
+.xcards { position: relative; z-index: 1; }
+
 .xcard__top,
 .xcard__bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 
-.xcard h3 { margin: 0; font-size: clamp(22px, 2.1vw, 34px); font-weight: 400; letter-spacing: -.01em; text-transform: uppercase; }
+.xcard h3 { margin: 0; font-size: clamp(18px, 1.75vw, 30px); font-weight: 400; letter-spacing: -.01em; text-transform: uppercase; }
 
 /* chunky block initial, like the reference's pixel letters */
 .xcard__glyph {
@@ -411,6 +501,8 @@ main { position: relative; z-index: 10; }
 
 @media (prefers-reduced-motion: reduce) {
   .ab-hero__word, .ab-astro img, .xcard { transition: none; transform: none; opacity: 1; }
+  .xcard__flip { transform: none; }
+  .xcard__back { display: none; }
   .ab-astro, .ab-astro__flare { transition: none; }
   .ab-hero__word .ch, .ab-hero__word.is-out .ch { animation: none; }
   .ab-scene__left > * { opacity: 1; transform: none; }
@@ -421,3 +513,6 @@ main { position: relative; z-index: 10; }
 /* the footer follows the dark Feedback stage */
 .cta-footer { --cta-from: #000; }
 
+
+/* the cards' 3D turn must never widen the page */
+.ab-expertise { overflow-x: clip; }

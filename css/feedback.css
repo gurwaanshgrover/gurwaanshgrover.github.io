@@ -8,8 +8,8 @@
 .fb {
   position: relative;
   z-index: 10;
-  /* rises out of the blue Expertise section into deep space */
-  background: linear-gradient(180deg, var(--blue) 0, #0c1350 160px, #03050f 440px, #000 760px);
+  /* continues the deep space of the Expertise section */
+  background: linear-gradient(180deg, #070d30 0, #040824 200px, #02030a 460px, #000 760px);
 }
 
 /* heading: the same thin capitals and script accent as the rest of the site */

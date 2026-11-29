@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261129104305">
-  <link rel="stylesheet" href="css/loader.css?v=20261129104305">
-  <link rel="stylesheet" href="css/hero.css?v=20261129104305">
-  <link rel="stylesheet" href="css/work.css?v=20261129104305">
-  <link rel="stylesheet" href="css/about.css?v=20261129104305">
-  <link rel="stylesheet" href="css/cta.css?v=20261129104305">
-  <link rel="stylesheet" href="css/type.css?v=20261129104305">
+  <link rel="stylesheet" href="css/base.css?v=20261129111848">
+  <link rel="stylesheet" href="css/loader.css?v=20261129111848">
+  <link rel="stylesheet" href="css/hero.css?v=20261129111848">
+  <link rel="stylesheet" href="css/work.css?v=20261129111848">
+  <link rel="stylesheet" href="css/about.css?v=20261129111848">
+  <link rel="stylesheet" href="css/cta.css?v=20261129111848">
+  <link rel="stylesheet" href="css/type.css?v=20261129111848">
 </head>
 <body>
 
@@ -184,15 +184,41 @@
       </ol>
 
       <div class="xp__extra">
-        <!-- the award, framed like a poster -->
-        <article class="award">
-          <i class="award__glow" aria-hidden="true"></i>
-          <div class="crosshairs award__marks" aria-hidden="true"><i></i><i></i></div>
-          <span class="xp__label"><i class="spark" aria-hidden="true"></i>Achievement</span>
-          <p class="award__name"><span class="award__brand">iF</span> Design <em>Award</em></p>
-          <p class="award__year" aria-label="2026">2026</p>
-          <p class="award__text">For the <strong>360° Value Navigator</strong>, a strategic reporting platform supporting enterprise programs.</p>
-        </article>
+        <!-- awards: a table over a giant outlined word that lights up around the pointer (js/about.js) -->
+        <div class="awards">
+          <div class="awards__word" aria-hidden="true">
+            <svg class="awards__base" viewBox="0 0 1400 260" preserveAspectRatio="xMidYMid meet"><text x="700" y="215" text-anchor="middle">AWARDED</text></svg>
+            <svg class="awards__lit" viewBox="0 0 1400 260" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="awards-glow" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#8fb0ff"/>
+                  <stop offset=".45" stop-color="#9a7bff"/>
+                  <stop offset=".75" stop-color="#ff8aa8"/>
+                  <stop offset="1" stop-color="#ffbe7a"/>
+                </linearGradient>
+              </defs>
+              <text x="700" y="215" text-anchor="middle">AWARDED</text>
+            </svg>
+          </div>
+          <div class="awards__head">
+            <h3 class="awards__title">Awards</h3>
+            <p class="awards__count"><i class="awards__star" aria-hidden="true"></i><span>02</span><span class="visually-hidden"> recognitions</span></p>
+          </div>
+          <div class="awards__table">
+            <div class="awards__row">
+              <p class="awards__org">iF Design Award</p>
+              <ul>
+                <li><span>001</span>Winner 2026 · 360° Value Navigator</li>
+              </ul>
+            </div>
+            <div class="awards__row">
+              <p class="awards__org">Recognize</p>
+              <ul>
+                <li><span>001</span>Embracing shared success · DAT Design Team</li>
+              </ul>
+            </div>
+          </div>
+        </div>
         <div class="caps">
           <span class="xp__label"><i class="spark" aria-hidden="true"></i>Capabilities</span>
           <ol class="caps__list">
@@ -306,20 +332,20 @@
     <p class="loader__caption">Loading</p>
   </div>
 
-  <script src="js/projects.js?v=20261129104305"></script>
-  <script src="js/space.js?v=20261129104305"></script>
-  <script src="js/loader.js?v=20261129104305"></script>
-  <script src="js/portrait.js?v=20261129104305"></script>
-  <script src="js/portrait-mask.js?v=20261129104305"></script>
-  <script src="js/hero.js?v=20261129104305"></script>
-  <script src="js/work.js?v=20261129104305"></script>
-  <script src="js/about.js?v=20261129104305"></script>
-  <script src="js/constellation.js?v=20261129104305"></script>
-  <script src="js/cta.js?v=20261129104305"></script>
-  <script src="js/transitions.js?v=20261129104305"></script>
-  <script src="js/nav.js?v=20261129104305"></script>
-  <script src="js/sound.js?v=20261129104305"></script>
-  <script src="js/aura.js?v=20261129104305"></script>
-  <script src="js/cursor.js?v=20261129104305"></script>
+  <script src="js/projects.js?v=20261129111848"></script>
+  <script src="js/space.js?v=20261129111848"></script>
+  <script src="js/loader.js?v=20261129111848"></script>
+  <script src="js/portrait.js?v=20261129111848"></script>
+  <script src="js/portrait-mask.js?v=20261129111848"></script>
+  <script src="js/hero.js?v=20261129111848"></script>
+  <script src="js/work.js?v=20261129111848"></script>
+  <script src="js/about.js?v=20261129111848"></script>
+  <script src="js/constellation.js?v=20261129111848"></script>
+  <script src="js/cta.js?v=20261129111848"></script>
+  <script src="js/transitions.js?v=20261129111848"></script>
+  <script src="js/nav.js?v=20261129111848"></script>
+  <script src="js/sound.js?v=20261129111848"></script>
+  <script src="js/aura.js?v=20261129111848"></script>
+  <script src="js/cursor.js?v=20261129111848"></script>
 </body>
 </html>

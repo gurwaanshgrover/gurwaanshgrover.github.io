@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261129104305">
-  <link rel="stylesheet" href="css/about-page.css?v=20261129104305">
-  <link rel="stylesheet" href="css/cta.css?v=20261129104305">
-  <link rel="stylesheet" href="css/feedback.css?v=20261129104305">
-  <link rel="stylesheet" href="css/type.css?v=20261129104305">
+  <link rel="stylesheet" href="css/base.css?v=20261129111848">
+  <link rel="stylesheet" href="css/about-page.css?v=20261129111848">
+  <link rel="stylesheet" href="css/cta.css?v=20261129111848">
+  <link rel="stylesheet" href="css/feedback.css?v=20261129111848">
+  <link rel="stylesheet" href="css/type.css?v=20261129111848">
 </head>
 <body class="is-loaded">
   <canvas id="space" class="space" aria-hidden="true"></canvas>
@@ -112,32 +112,101 @@
 
     <!-- 3 · Expertise: the toolkit, grouped -->
     <section class="ab-expertise" aria-labelledby="expertise-title">
+      <div class="ab-expertise__pin">
       <header class="ab-expertise__head">
         <h2 class="ab-expertise__title" id="expertise-title">Expertise</h2>
         <p class="ab-expertise__intro">The tools I reach for, from the first sketch to the final handoff.</p>
       </header>
+
+      <!-- the shared card back: space line art on brand blue -->
+      <svg class="xcards__defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="cb-cut"><polygon points="-450,-300 83.8,-300 -117.8,-36 450,-36 450,300 -450,300"/></clipPath>
+          <symbol id="card-back" viewBox="0 0 200 300">
+            <g fill="none" stroke="#dfe7ff" stroke-width="1.3" stroke-linecap="round" opacity=".92">
+              <!-- orbits crossing behind the planet -->
+              <ellipse cx="100" cy="150" rx="78" ry="26" transform="rotate(-32 100 150)"/>
+              <ellipse cx="100" cy="150" rx="78" ry="26" transform="rotate(32 100 150)"/>
+              <ellipse cx="100" cy="150" rx="60" ry="96" stroke-dasharray="2 5"/>
+              <!-- rays from the corners -->
+              <path d="M30 62 72 116M42 56 80 108M170 62 128 116M158 56 120 108M30 238 72 184M42 244 80 192M170 238 128 184M158 244 120 192"/>
+              <!-- the planet and its ring -->
+              <circle cx="100" cy="150" r="33" fill="#1b2490"/>
+              <circle cx="100" cy="150" r="25"/>
+              <path d="M54 162c10 8 82-8 92-24" stroke-width="2.4"/>
+              <!-- dotted rails -->
+              <path d="M20 96v108M180 96v108" stroke-dasharray="0 12" stroke-width="3"/>
+              <!-- crescent moons, top and bottom -->
+              <circle cx="100" cy="42" r="14"/>
+              <circle cx="100" cy="258" r="14"/>
+              <path d="M70 42h-18M130 42h18M70 258h-18M130 258h18"/>
+            </g>
+            <g fill="#e9efff">
+              <path d="M96 31a12 12 0 1 0 12 15 10 10 0 0 1-12-15z"/>
+              <path d="M104 269a12 12 0 1 0-12-15 10 10 0 0 1 12 15z"/>
+              <!-- white wedges either side of the planet -->
+              <path d="M44 150l16-14v28zM156 150l-16-14v28z"/>
+              <!-- stars -->
+              <path d="M38 34l1.6 4.4L44 40l-4.4 1.6L38 46l-1.6-4.4L32 40l4.4-1.6z"/>
+              <path d="M164 268l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/>
+              <path d="M160 86l1.2 3.3 3.3 1.2-3.3 1.2-1.2 3.3-1.2-3.3-3.3-1.2 3.3-1.2z"/>
+              <path d="M40 206l1.2 3.3 3.3 1.2-3.3 1.2-1.2 3.3-1.2-3.3-3.3-1.2 3.3-1.2z"/>
+              <circle cx="62" cy="78" r="1.4"/><circle cx="142" cy="222" r="1.4"/><circle cx="150" cy="120" r="1"/><circle cx="52" cy="182" r="1"/>
+            </g>
+            <!-- the GG mark at the heart of the planet -->
+            <g transform="translate(100 150) scale(.06)">
+              <g fill="none" stroke="#fff" stroke-width="70">
+                <g clip-path="url(#cb-cut)"><circle cx="-115" r="140"/></g>
+                <g transform="rotate(180)"><g clip-path="url(#cb-cut)"><circle cx="-115" r="140"/></g></g>
+              </g>
+              <rect x="-116" y="-35" width="232" height="70" fill="#fff"/>
+            </g>
+          </symbol>
+        </defs>
+      </svg>
       <ul class="xcards">
         <li class="xcard" style="--tilt:-1.5deg">
+          <div class="xcard__flip">
+            <div class="xcard__front">
           <div class="xcard__top"><h3>Design</h3><span class="xcard__glyph" aria-hidden="true">D</span></div>
           <ul><li>Figma</li><li>Framer</li><li>Adobe XD</li><li>FigJam</li></ul>
           <div class="xcard__bottom" aria-hidden="true"><span class="xcard__glyph">D</span><span>Design</span></div>
+            </div>
+            <div class="xcard__back" aria-hidden="true"><svg viewBox="0 0 200 300"><use href="#card-back"/></svg></div>
+          </div>
         </li>
         <li class="xcard" style="--tilt:1deg">
+          <div class="xcard__flip">
+            <div class="xcard__front">
           <div class="xcard__top"><h3>Prototyping</h3><span class="xcard__glyph" aria-hidden="true">P</span></div>
           <ul><li>ProtoPie</li><li>Lovable</li><li>Claude</li></ul>
           <div class="xcard__bottom" aria-hidden="true"><span class="xcard__glyph">P</span><span>Prototyping</span></div>
+            </div>
+            <div class="xcard__back" aria-hidden="true"><svg viewBox="0 0 200 300"><use href="#card-back"/></svg></div>
+          </div>
         </li>
         <li class="xcard" style="--tilt:-.5deg">
+          <div class="xcard__flip">
+            <div class="xcard__front">
           <div class="xcard__top"><h3>Research</h3><span class="xcard__glyph" aria-hidden="true">R</span></div>
           <ul><li>Maze</li><li>Hotjar</li><li>A/B Testing</li><li>Miro</li></ul>
           <div class="xcard__bottom" aria-hidden="true"><span class="xcard__glyph">R</span><span>Research</span></div>
+            </div>
+            <div class="xcard__back" aria-hidden="true"><svg viewBox="0 0 200 300"><use href="#card-back"/></svg></div>
+          </div>
         </li>
         <li class="xcard" style="--tilt:2deg">
+          <div class="xcard__flip">
+            <div class="xcard__front">
           <div class="xcard__top"><h3>Handoff</h3><span class="xcard__glyph" aria-hidden="true">H</span></div>
           <ul><li>Zeplin</li><li>Jira</li><li>Premiere Rush</li></ul>
           <div class="xcard__bottom" aria-hidden="true"><span class="xcard__glyph">H</span><span>Handoff</span></div>
+            </div>
+            <div class="xcard__back" aria-hidden="true"><svg viewBox="0 0 200 300"><use href="#card-back"/></svg></div>
+          </div>
         </li>
       </ul>
+      </div>
     </section>
 
     <!-- 4 · Feedback from the people I've worked with (js/feedback.js) -->
@@ -250,17 +319,17 @@
     </a>
   </footer>
 
-  <script src="js/space.js?v=20261129104305"></script>
-  <script src="js/portrait.js?v=20261129104305"></script>
-  <script src="js/portrait-mask.js?v=20261129104305"></script>
-  <script src="js/about-page.js?v=20261129104305"></script>
-  <script src="js/feedback.js?v=20261129104305"></script>
-  <script src="js/about-earth.js?v=20261129104305"></script>
-  <script src="js/cta.js?v=20261129104305"></script>
-  <script src="js/transitions.js?v=20261129104305"></script>
-  <script src="js/nav.js?v=20261129104305"></script>
-  <script src="js/sound.js?v=20261129104305"></script>
-  <script src="js/aura.js?v=20261129104305"></script>
-  <script src="js/cursor.js?v=20261129104305"></script>
+  <script src="js/space.js?v=20261129111848"></script>
+  <script src="js/portrait.js?v=20261129111848"></script>
+  <script src="js/portrait-mask.js?v=20261129111848"></script>
+  <script src="js/about-page.js?v=20261129111848"></script>
+  <script src="js/feedback.js?v=20261129111848"></script>
+  <script src="js/about-earth.js?v=20261129111848"></script>
+  <script src="js/cta.js?v=20261129111848"></script>
+  <script src="js/transitions.js?v=20261129111848"></script>
+  <script src="js/nav.js?v=20261129111848"></script>
+  <script src="js/sound.js?v=20261129111848"></script>
+  <script src="js/aura.js?v=20261129111848"></script>
+  <script src="js/cursor.js?v=20261129111848"></script>
 </body>
 </html>

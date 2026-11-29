@@ -75,4 +75,16 @@
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
+
+  // ---------- Awards: the outlined word lights up around the pointer ----------
+  const awards = document.querySelector('.awards');
+  if (awards && matchMedia('(hover: hover)').matches) {
+    awards.addEventListener('pointermove', (e) => {
+      const word = awards.querySelector('.awards__lit').getBoundingClientRect();
+      awards.style.setProperty('--cx', `${e.clientX - word.left}px`);
+      awards.style.setProperty('--cy', `${e.clientY - word.top}px`);
+      awards.style.setProperty('--r', '340px');
+    });
+    awards.addEventListener('pointerleave', () => awards.style.setProperty('--r', '0px'));
+  }
 })();

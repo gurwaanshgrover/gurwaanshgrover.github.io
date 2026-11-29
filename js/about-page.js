@@ -4,7 +4,8 @@
  *    each fading away letter by letter before the next fades in. The tools
  *    behind are lit only around the pointer.
  * 2. Scene: see about-earth.js (the star figure above a realistic Earth).
- * 3. Expertise cards deal in when they reach the screen.
+ * 3. Expertise cards deal in face down, then turn over to their faces as
+ *    you scroll, one after another.
  */
 (() => {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,5 +89,35 @@
       if (entries.some((e) => e.isIntersecting)) { cards.classList.add('is-in'); io.disconnect(); }
     }, { rootMargin: '0px 0px -15% 0px' });
     io.observe(cards);
+
+    // Scrolling turns the cards over from their backs to their faces, one
+    // after another. On wide screens the section pins first, so the turning
+    // only starts once it fills the screen; on narrow screens each card turns
+    // as it rises into view.
+    const section = cards.closest('.ab-expertise');
+    const pin = section?.querySelector('.ab-expertise__pin');
+    const list = [...cards.querySelectorAll('.xcard')];
+    const ease = (v) => { const t = Math.min(1, Math.max(0, v)); return t * t * (3 - 2 * t); };
+    let queued = false;
+    const flip = () => {
+      queued = false;
+      const vh = innerHeight;
+      const pinned = pin && getComputedStyle(pin).position === 'sticky';
+      if (pinned) {
+        const r = section.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, -r.top / Math.max(r.height - vh, 1)));
+        list.forEach((card, i) => {
+          card.style.setProperty('--f', reduceMotion ? 1 : ease((p - 0.06 - i * 0.18) / 0.34).toFixed(4));
+        });
+        return;
+      }
+      for (const card of list) {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--f', reduceMotion ? 1 : ease((vh * 0.85 - r.top) / (vh * 0.4)).toFixed(4));
+      }
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(flip); } }, { passive: true });
+    addEventListener('resize', flip);
+    flip();
   }
 })();
