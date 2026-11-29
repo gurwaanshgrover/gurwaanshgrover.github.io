@@ -174,7 +174,7 @@ main { position: relative; z-index: 10; }
 
 .ct-links {
   position: relative;
-  padding: 0 var(--gutter) clamp(22px, 4vh, 40px);
+  padding: clamp(60px, 12vh, 140px) var(--gutter) clamp(22px, 4vh, 40px);
   background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .85) 30%, #000);
 }
 
@@ -189,54 +189,6 @@ main { position: relative; z-index: 10; }
 
 /* sized by contact.js to span the full width */
 .ct-links__title span { display: inline-block; font-size: var(--fit, 14vw); }
-
-/* ---------- The touch: pinned while the hands meet ---------- */
-
-.ct-touch {
-  --t: 0;        /* how close the hands are, 0 → 1 (js/hands.js) */
-  --d: 0;        /* the details fading in after the touch */
-  height: 280vh;
-  margin: 0 calc(var(--gutter) * -1);
-}
-
-.ct-touch__stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  min-height: 600px;
-  padding: clamp(96px, 13vh, 130px) var(--gutter) clamp(28px, 5vh, 50px);
-  overflow: hidden;
-}
-
-.ct-touch__hands { position: absolute; inset: 0; width: 100%; height: 100%; }
-
-.ct-touch .ct-links__title { position: relative; margin: 0; opacity: calc(1 - var(--d) * .55); }
-
-.ct-touch__cue {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(24px, 5vh, 44px);
-  margin: 0;
-  font-size: 12px;
-  letter-spacing: .24em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
-  transform: translateX(-50%);
-  opacity: calc(1 - var(--t) * 2);
-}
-
-/* the details rise in once the fingertips have met */
-.ct-touch .ct-intro {
-  position: absolute;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: clamp(28px, 6vh, 60px);
-  margin: 0;
-  opacity: var(--d);
-  transform: translateY(calc((1 - var(--d)) * 40px));
-  pointer-events: none;
-}
 
 .ct-intro {
   display: grid;
@@ -399,8 +351,6 @@ main { position: relative; z-index: 10; }
   .ct-row__label { grid-column: 1 / -1; }
   .ct-links__foot { flex-direction: column; gap: 6px; }
   .ct-intro { grid-template-columns: 1fr; gap: 22px; }
-  .ct-touch { height: 260vh; }
-  .ct-touch__stage { padding-top: 100px; }
   .ct-intro__lead { font-size: 16px; }
   .ct-intro__facts div { padding: 9px 0; }
   .ct-intro__facts div { grid-template-columns: 110px 1fr; }
