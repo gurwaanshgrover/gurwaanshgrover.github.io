@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261129112222">
-  <link rel="stylesheet" href="css/loader.css?v=20261129112222">
-  <link rel="stylesheet" href="css/hero.css?v=20261129112222">
-  <link rel="stylesheet" href="css/work.css?v=20261129112222">
-  <link rel="stylesheet" href="css/about.css?v=20261129112222">
-  <link rel="stylesheet" href="css/cta.css?v=20261129112222">
-  <link rel="stylesheet" href="css/type.css?v=20261129112222">
+  <link rel="stylesheet" href="css/base.css?v=20261129113300">
+  <link rel="stylesheet" href="css/loader.css?v=20261129113300">
+  <link rel="stylesheet" href="css/hero.css?v=20261129113300">
+  <link rel="stylesheet" href="css/work.css?v=20261129113300">
+  <link rel="stylesheet" href="css/about.css?v=20261129113300">
+  <link rel="stylesheet" href="css/cta.css?v=20261129113300">
+  <link rel="stylesheet" href="css/type.css?v=20261129113300">
 </head>
 <body>
 
@@ -105,10 +105,9 @@
 
         <div class="manifesto__copy">
           <p class="manifesto__lead">I don't design to decorate. I design to make complex systems feel simple: enterprise data, AI and everyday workflows shaped into experiences people actually understand.</p>
-          <p class="manifesto__text">Two and a half years at Accenture Song taught me that clarity is the most powerful thing a screen can offer. I work closely with PMs and engineers, grounded in visual hierarchy, typography, layout and proportion.</p>
+          <p class="manifesto__text">Two and a half years at Accenture Song taught me that clarity is the most powerful thing a screen can offer.</p>
           <dl class="stats">
-            <div><dt>Years designing at Accenture Song</dt><dd data-count="2.5">2.5</dd></div>
-            <div><dt>Executive stakeholders served</dt><dd data-count="500" data-suffix="+">500+</dd></div>
+            <div><dt>Years at Accenture Song</dt><dd data-count="2.5">2.5</dd></div>
             <div><dt>iF Design Award</dt><dd>2026</dd></div>
           </dl>
         </div>
@@ -219,19 +218,85 @@
             </div>
           </div>
         </div>
+        <!-- capabilities: each with a small 3D icon (a solid form and its dashed ghost) -->
         <div class="caps">
-          <span class="xp__label"><i class="spark" aria-hidden="true"></i>Capabilities</span>
-          <ol class="caps__list">
-            <li><span>01</span>UX &amp; interaction design</li>
-            <li><span>02</span>Enterprise dashboards</li>
-            <li><span>03</span>Data visualisation</li>
-            <li><span>04</span>Design systems</li>
-            <li><span>05</span>High-fidelity prototyping</li>
-            <li><span>06</span>User research</li>
-            <li><span>07</span>Usability testing</li>
-            <li><span>08</span>Accessibility</li>
-            <li><span>09</span>Responsive &amp; omnichannel</li>
-          </ol>
+          <svg class="caps__defs" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="cap-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a8090"/><stop offset="1" stop-color="#262932"/></linearGradient>
+              <linearGradient id="cap-light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9c0d0"/><stop offset="1" stop-color="#5b6170"/></linearGradient>
+              <linearGradient id="cap-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3e48"/><stop offset="1" stop-color="#14161b"/></linearGradient>
+              <radialGradient id="cap-sphere" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#c3c9d8"/><stop offset=".45" stop-color="#5b6170"/><stop offset="1" stop-color="#16181e"/></radialGradient>
+            </defs>
+          </svg>
+          <header class="caps__head">
+            <h3 class="caps__title">Capabilities <em>what I bring</em></h3>
+            <p class="caps__hint">Nine things I bring to a team, from the first question to the final pixel.</p>
+          </header>
+          <ul class="caps__grid">
+            <li class="cap">
+              <svg class="cap__icon" viewBox="0 0 120 120" aria-hidden="true"><circle class="g" cx="50" cy="40" r="26"/><circle class="g" cx="50" cy="40" r="14"/><path fill="url(#cap-metal)" d="M50 38v58l15-14 11 24 10-5-11-23h21z"/></svg>
+              <div class="cap__text">
+                <h4 class="cap__name">UX &amp; interaction design</h4>
+                <p>Flows and micro-interactions that make every next step feel obvious.</p>
+              </div>
+            </li>
+            <li class="cap">
+              <svg class="cap__icon" viewBox="0 0 120 120" aria-hidden="true"><path class="g" d="M18 38 60 18l42 20-42 20z"/><path class="g" d="M44 36v-10M56 38v-16M68 36v-12"/><path fill="url(#cap-dark)" d="M18 72v14l42 20V92z"/><path fill="url(#cap-metal)" d="M102 72v14L60 106V92z"/><path fill="url(#cap-light)" d="M18 72 60 52l42 20-42 20z"/></svg>
+              <div class="cap__text">
+                <h4 class="cap__name">Enterprise dashboards</h4>
+                <p>KPI views for leaders, built so the story in the numbers is clear at a glance.</p>
+              </div>
+            </li>
+            <li class="cap">
+              <svg class="cap__icon" viewBox="0 0 120 120" aria-hidden="true"><path class="g" d="M18 54 44 36l24 12 32-30"/><circle class="g" cx="44" cy="36" r="4"/><circle class="g" cx="68" cy="48" r="4"/><circle class="g" cx="100" cy="18" r="4"/><rect fill="url(#cap-metal)" x="22" y="72" width="18" height="32" rx="3"/><rect fill="url(#cap-metal)" x="50" y="58" width="18" height="46" rx="3"/><rect fill="url(#cap-light)" x="78" y="44" width="18" height="60" rx="3"/></svg>
+              <div class="cap__text">
+                <h4 class="cap__name">Data visualisation</h4>
+                <p>Charts chosen for the question being asked, never for decoration.</p>
+              </div>
+            </li>
+            <li class="cap">
+              <svg class="cap__icon" viewBox="0 0 120 120" aria-hidden="true"><path class="g" d="M18 30 60 10l42 20-42 20z"/><path class="g" d="M18 50 60 30l42 20-42 20z"/><path fill="url(#cap-dark)" d="M18 74v12l42 20V94z"/><path fill="url(#cap-metal)" d="M102 74v12L60 106V94z"/><path fill="url(#cap-light)" d="M18 74 60 54l42 20-42 20z"/></svg>
+              <div class="cap__text">
+                <h4 class="cap__name">Design systems</h4>
+                <p>Reusable components and tokens that keep teams fast and screens consistent.</p>
+              </div>
+            </li>
+            <li class="cap">
+              <svg class="cap__icon" viewBox="0 0 120 120" aria-hidden="true"><rect class="g" x="22" y="14" width="42" height="74" rx="9"/><rect fill="url(#cap-metal)" x="50" y="30" width="44" height="78" rx="10"/><rect fill="url(#cap-dark)" x="56" y="40" width="32" height="54" rx="4"/><rect fill="#c9cfdc" x="64" y="99" width="16" height="3" rx="1.5"/></svg>
+              <div class="cap__text">
+                <h4 class="cap__name">High-fidelity prototyping</h4>
+                <p>Clickable prototypes in Figma, Framer and ProtoPie to test ideas before they are built.</p>
+              </div>
+            </li>
+            <li class="cap">
+              <svg class="cap__icon" viewBox="0 0 120 120" aria-hidden="true"><circle class="g" cx="42" cy="40" r="28"/><circle cx="56" cy="56" r="22" fill="none" stroke="url(#cap-metal)" stroke-width="11"/><circle cx="56" cy="56" r="16" fill="url(#cap-dark)" opacity=".6"/><path d="m72 72 22 22" stroke="url(#cap-metal)" stroke-width="13" stroke-linecap="round"/></svg>
+              <div class="cap__text">
+                <h4 class="cap__name">User research</h4>
+                <p>Interviews, surveys and analytics to find out what people actually need.</p>
+              </div>
+            </li>
+            <li class="cap">
+              <svg class="cap__icon" viewBox="0 0 120 120" aria-hidden="true"><circle class="g" cx="44" cy="44" r="34"/><path class="g" d="m30 44 10 10 22-22"/><circle fill="url(#cap-metal)" cx="64" cy="70" r="32"/><circle fill="url(#cap-dark)" cx="64" cy="70" r="20"/><circle fill="url(#cap-light)" cx="64" cy="70" r="8"/></svg>
+              <div class="cap__text">
+                <h4 class="cap__name">Usability testing</h4>
+                <p>Watching real people use the product, then fixing whatever trips them up.</p>
+              </div>
+            </li>
+            <li class="cap">
+              <svg class="cap__icon" viewBox="0 0 120 120" aria-hidden="true"><circle class="g" cx="46" cy="44" r="32"/><circle class="g" cx="46" cy="28" r="5"/><path class="g" d="M30 38h32M46 38v18l-9 14M46 56l9 14"/><circle fill="url(#cap-sphere)" cx="66" cy="70" r="32"/></svg>
+              <div class="cap__text">
+                <h4 class="cap__name">Accessibility</h4>
+                <p>Contrast, structure and focus states so everyone can use what I design.</p>
+              </div>
+            </li>
+            <li class="cap">
+              <svg class="cap__icon" viewBox="0 0 120 120" aria-hidden="true"><rect class="g" x="74" y="16" width="30" height="52" rx="6"/><rect class="g" x="10" y="22" width="40" height="30" rx="4"/><rect fill="url(#cap-metal)" x="20" y="52" width="66" height="42" rx="5"/><rect fill="url(#cap-dark)" x="26" y="58" width="54" height="30" rx="2"/><path fill="url(#cap-light)" d="M10 96h86l-6 8H16z"/></svg>
+              <div class="cap__text">
+                <h4 class="cap__name">Responsive &amp; omnichannel</h4>
+                <p>One experience that holds up from a phone to a wall-sized screen.</p>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -332,20 +397,20 @@
     <p class="loader__caption">Loading</p>
   </div>
 
-  <script src="js/projects.js?v=20261129112222"></script>
-  <script src="js/space.js?v=20261129112222"></script>
-  <script src="js/loader.js?v=20261129112222"></script>
-  <script src="js/portrait.js?v=20261129112222"></script>
-  <script src="js/portrait-mask.js?v=20261129112222"></script>
-  <script src="js/hero.js?v=20261129112222"></script>
-  <script src="js/work.js?v=20261129112222"></script>
-  <script src="js/about.js?v=20261129112222"></script>
-  <script src="js/constellation.js?v=20261129112222"></script>
-  <script src="js/cta.js?v=20261129112222"></script>
-  <script src="js/transitions.js?v=20261129112222"></script>
-  <script src="js/nav.js?v=20261129112222"></script>
-  <script src="js/sound.js?v=20261129112222"></script>
-  <script src="js/aura.js?v=20261129112222"></script>
-  <script src="js/cursor.js?v=20261129112222"></script>
+  <script src="js/projects.js?v=20261129113300"></script>
+  <script src="js/space.js?v=20261129113300"></script>
+  <script src="js/loader.js?v=20261129113300"></script>
+  <script src="js/portrait.js?v=20261129113300"></script>
+  <script src="js/portrait-mask.js?v=20261129113300"></script>
+  <script src="js/hero.js?v=20261129113300"></script>
+  <script src="js/work.js?v=20261129113300"></script>
+  <script src="js/about.js?v=20261129113300"></script>
+  <script src="js/constellation.js?v=20261129113300"></script>
+  <script src="js/cta.js?v=20261129113300"></script>
+  <script src="js/transitions.js?v=20261129113300"></script>
+  <script src="js/nav.js?v=20261129113300"></script>
+  <script src="js/sound.js?v=20261129113300"></script>
+  <script src="js/aura.js?v=20261129113300"></script>
+  <script src="js/cursor.js?v=20261129113300"></script>
 </body>
 </html>

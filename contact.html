@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261129112222">
-  <link rel="stylesheet" href="css/contact.css?v=20261129112222">
-  <link rel="stylesheet" href="css/type.css?v=20261129112222">
+  <link rel="stylesheet" href="css/base.css?v=20261129113300">
+  <link rel="stylesheet" href="css/contact.css?v=20261129113300">
+  <link rel="stylesheet" href="css/type.css?v=20261129113300">
 </head>
 <body class="is-loaded">
   <canvas id="space" class="space" aria-hidden="true"></canvas>
@@ -78,15 +78,23 @@
 
     <!-- 2 · The channels -->
     <section class="ct-links" aria-labelledby="ct-links-title">
-      <h2 class="ct-links__title" id="ct-links-title"><span>Get in touch</span></h2>
-      <div class="ct-intro">
-        <p class="ct-intro__lead">Got a product that needs to <em>make more sense</em>, or an idea still sitting on the launchpad? I design interfaces people understand the first time, from enterprise dashboards that tame complex data to playful mobile experiences. Tell me where you're headed and let's chart the route together.</p>
-        <dl class="ct-intro__facts">
-          <div><dt>Status</dt><dd><i class="ct-live" aria-hidden="true"></i>Available for new missions</dd></div>
-          <div><dt>Response time</dt><dd>Within 24 hours</dd></div>
-          <div><dt>Base</dt><dd>India · working worldwide</dd></div>
-          <div><dt>Speciality</dt><dd>Interaction, UX/UI &amp; product design</dd></div>
-        </dl>
+      <!-- two hands reach for each other as you scroll; their fingertips touch,
+           then the details arrive (js/hands.js). Scrolling back reverses it. -->
+      <div class="ct-touch">
+        <div class="ct-touch__stage">
+          <canvas class="ct-touch__hands" aria-hidden="true"></canvas>
+          <h2 class="ct-links__title" id="ct-links-title"><span>Get in touch</span></h2>
+          <p class="ct-touch__cue" aria-hidden="true">Scroll to connect</p>
+          <div class="ct-intro">
+            <p class="ct-intro__lead">Got a product that needs to <em>make more sense</em>, or an idea still sitting on the launchpad? I design interfaces people understand the first time, from enterprise dashboards that tame complex data to playful mobile experiences. Tell me where you're headed and let's chart the route together.</p>
+            <dl class="ct-intro__facts">
+              <div><dt>Status</dt><dd><i class="ct-live" aria-hidden="true"></i>Available for new missions</dd></div>
+              <div><dt>Response time</dt><dd>Within 24 hours</dd></div>
+              <div><dt>Base</dt><dd>India · working worldwide</dd></div>
+              <div><dt>Speciality</dt><dd>Interaction, UX/UI &amp; product design</dd></div>
+            </dl>
+          </div>
+        </div>
       </div>
       <ul class="ct-rows">
         <li><a class="ct-row" href="mailto:groverkhush.2002@gmail.com"><span class="ct-row__label">Email</span><span class="ct-row__value">groverkhush.2002@gmail.com</span><svg class="ct-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
@@ -102,12 +110,13 @@
     </section>
   </main>
 
-  <script src="js/space.js?v=20261129112222"></script>
-  <script src="js/contact.js?v=20261129112222"></script>
-  <script src="js/transitions.js?v=20261129112222"></script>
-  <script src="js/nav.js?v=20261129112222"></script>
-  <script src="js/sound.js?v=20261129112222"></script>
-  <script src="js/aura.js?v=20261129112222"></script>
-  <script src="js/cursor.js?v=20261129112222"></script>
+  <script src="js/space.js?v=20261129113300"></script>
+  <script src="js/contact.js?v=20261129113300"></script>
+  <script src="js/hands.js?v=20261129113300"></script>
+  <script src="js/transitions.js?v=20261129113300"></script>
+  <script src="js/nav.js?v=20261129113300"></script>
+  <script src="js/sound.js?v=20261129113300"></script>
+  <script src="js/aura.js?v=20261129113300"></script>
+  <script src="js/cursor.js?v=20261129113300"></script>
 </body>
 </html>
