@@ -5,10 +5,9 @@
  *      blue atmosphere on the limb), slowly turning;
  *   2. the portrait as a cloud of stars, built the same way as hero.js, turning
  *      with the mouse.
- * Scrolling tells a short story: an astronaut falls from high orbit while
- * the camera drops toward the horizon (--fall), then the figure appears,
- * framed close on the face, with the name and then the statement
- * (--p on the section).
+ * The figure is framed close on the face. Scrolling through the section
+ * raises the camera a little and brings up first the name, then the
+ * statement (--p on the section).
  */
 (() => {
   const section = document.querySelector('.ab-scene');
@@ -254,24 +253,12 @@
     const rect = section.getBoundingClientRect();
     if (rect.bottom > 0 && rect.top < innerHeight) {
       const p = clamp01(-rect.top / Math.max(rect.height - innerHeight, 1));
-      // the story: the hero (p 0 → .05); the helmet becomes an astronaut
-      // reaching out (→ .16) who holds a small Earth (.14 → .28); both fall
-      // straight down as the camera drops and the big Earth rises (.3 → .54);
-      // the face appears (.52 → .62), then the name and the statement (CSS)
-      const heroOut = smooth(0.04, 0.12, p);
-      const hold = smooth(0.05, 0.16, p);
-      const globe = smooth(0.14, 0.28, p);
-      const fall = smooth(0.3, 0.54, p);
-      const drop = 1.7 * (1 - smooth(0.3, 0.56, p));   // > 1: Earth still below the screen
-      const figFade = smooth(0.52, 0.62, p);
-      const lift = smooth(0.6, 1, p);
+      // the face is there from the start; scrolling raises the camera a little
+      // and brings up the name, then the statement (CSS, from --p)
+      const drop = 0;
+      const figFade = 1;
+      const lift = p;
       section.style.setProperty('--p', p.toFixed(4));
-      section.style.setProperty('--a', heroOut.toFixed(4));
-      section.style.setProperty('--hold', hold.toFixed(4));
-      section.style.setProperty('--globe', globe.toFixed(4));
-      section.style.setProperty('--fall', fall.toFixed(4));
-      const chapter = p < 0.56 ? '01 · The leap' : '02 · Hello, Earth';
-      if (section.dataset.chapter !== chapter) section.dataset.chapter = chapter;
 
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.disable(gl.BLEND);
