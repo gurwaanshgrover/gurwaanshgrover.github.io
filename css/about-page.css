@@ -322,35 +322,59 @@ main { position: relative; z-index: 10; }
     height: 100svh;
     padding: clamp(90px, 12vh, 120px) var(--gutter) clamp(30px, 6vh, 60px);
   }
-  .ab-expertise__head { margin-bottom: clamp(28px, 5vh, 60px); }
+  .ab-expertise .ab-expertise__head { margin-bottom: clamp(28px, 5vh, 56px); }
+  /* smaller here, so heading and cards fit on one screen (beats type.css) */
+  .ab-expertise .ab-expertise__title { font-size: clamp(44px, min(6.4vw, 10vh), 120px); }
   .xcard { min-height: clamp(340px, 50vh, 500px); }
 }
 
+/* heading: the same thin capitals, script accent and intro as Feedback */
 .ab-expertise__head {
   display: flex;
   justify-content: space-between;
   align-items: end;
-  gap: 30px;
+  gap: clamp(30px, 5vw, 90px);
+  width: 100%;
   max-width: 1600px;
   margin: 0 auto clamp(48px, 7vh, 80px);
 }
 
 .ab-expertise__title {
   margin: 0;
-  font-size: clamp(56px, 9.6vw, 168px);
-  font-weight: 400;
+  font-size: clamp(44px, 8.2vw, 148px);
+  font-weight: 300;
   line-height: .9;
-  letter-spacing: -.045em;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+}
+
+.ab-expertise__title em {
+  display: block;
+  margin-top: .08em;
+  font-family: var(--script);
+  font-size: .62em;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--nebula);
 }
 
 .ab-expertise__intro {
-  max-width: 30ch;
+  max-width: 34ch;
   margin: 0 0 .6em;
-  font-size: 13px;
-  line-height: 1.55;
-  letter-spacing: .02em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, .8);
+  font-size: clamp(16px, 1.35vw, 22px);
+  font-weight: 300;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .82);
+}
+
+.ab-expertise__intro em {
+  font-family: var(--script);
+  font-size: 1.45em;
+  font-style: normal;
+  line-height: .8;
+  color: var(--nebula);
 }
 
 .xcards {
