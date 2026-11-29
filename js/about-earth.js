@@ -254,18 +254,23 @@
     const rect = section.getBoundingClientRect();
     if (rect.bottom > 0 && rect.top < innerHeight) {
       const p = clamp01(-rect.top / Math.max(rect.height - innerHeight, 1));
-      // the story: the hero (p 0 → .06), the helmet drops straight down while
-      // the camera falls from orbit and Earth rises (→ .42), the face appears
-      // (.4 → .52), then the name and the statement (CSS, from --p)
-      const heroOut = smooth(0.05, 0.14, p);
-      const fall = smooth(0.05, 0.4, p);
-      const drop = 1.7 * (1 - smooth(0.05, 0.44, p));   // > 1: Earth still below the screen
-      const figFade = smooth(0.4, 0.52, p);
-      const lift = smooth(0.5, 1, p);
+      // the story: the hero (p 0 → .05); the helmet becomes an astronaut
+      // reaching out (→ .16) who holds a small Earth (.14 → .28); both fall
+      // straight down as the camera drops and the big Earth rises (.3 → .54);
+      // the face appears (.52 → .62), then the name and the statement (CSS)
+      const heroOut = smooth(0.04, 0.12, p);
+      const hold = smooth(0.05, 0.16, p);
+      const globe = smooth(0.14, 0.28, p);
+      const fall = smooth(0.3, 0.54, p);
+      const drop = 1.7 * (1 - smooth(0.3, 0.56, p));   // > 1: Earth still below the screen
+      const figFade = smooth(0.52, 0.62, p);
+      const lift = smooth(0.6, 1, p);
       section.style.setProperty('--p', p.toFixed(4));
       section.style.setProperty('--a', heroOut.toFixed(4));
+      section.style.setProperty('--hold', hold.toFixed(4));
+      section.style.setProperty('--globe', globe.toFixed(4));
       section.style.setProperty('--fall', fall.toFixed(4));
-      const chapter = p < 0.46 ? '01 · The leap' : '02 · Hello, Earth';
+      const chapter = p < 0.56 ? '01 · The leap' : '02 · Hello, Earth';
       if (section.dataset.chapter !== chapter) section.dataset.chapter = chapter;
 
       gl.viewport(0, 0, canvas.width, canvas.height);

@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261129100714">
-  <link rel="stylesheet" href="css/about-page.css?v=20261129100714">
-  <link rel="stylesheet" href="css/cta.css?v=20261129100714">
-  <link rel="stylesheet" href="css/type.css?v=20261129100714">
+  <link rel="stylesheet" href="css/base.css?v=20261129101317">
+  <link rel="stylesheet" href="css/about-page.css?v=20261129101317">
+  <link rel="stylesheet" href="css/cta.css?v=20261129101317">
+  <link rel="stylesheet" href="css/type.css?v=20261129101317">
 </head>
 <body class="is-loaded">
   <canvas id="space" class="space" aria-hidden="true"></canvas>
@@ -60,9 +60,9 @@
   <main>
 
     <!-- 1 · One pinned story (js/about-earth.js): an astronaut looks back at us while
-         the roles fade through either side of the helmet; scrolling drops the helmet
-         straight down to a realistic Earth, then the star figure, framed on the face,
-         says hello -->
+         the roles fade through either side of the helmet; scrolling turns it into an
+         astronaut holding a small Earth who then falls straight down to the real one,
+         and the star figure, framed on the face, says hello -->
     <section class="ab-scene" aria-labelledby="ab-title" data-chapter="01 · The leap">
       <div class="ab-scene__stage">
         <canvas class="ab-scene__canvas" aria-hidden="true"></canvas>
@@ -88,6 +88,11 @@
       <div class="ab-astro" aria-hidden="true">
         <img src="assets/astronaut-helmet.jpg" alt="" width="735" height="490">
         <i class="ab-astro__flare"></i>
+      </div>
+      <!-- on scroll: the astronaut reaches out, holds a small Earth (js/globe.js), then falls -->
+      <div class="ab-hold" aria-hidden="true">
+        <img src="assets/astronaut-hands.jpg" alt="" width="736" height="736">
+        <canvas class="ab-globe"></canvas>
       </div>
       <div class="crosshairs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <h1 class="ab-hero__title" id="ab-title">
@@ -159,16 +164,17 @@
     </a>
   </footer>
 
-  <script src="js/space.js?v=20261129100714"></script>
-  <script src="js/portrait.js?v=20261129100714"></script>
-  <script src="js/portrait-mask.js?v=20261129100714"></script>
-  <script src="js/about-page.js?v=20261129100714"></script>
-  <script src="js/about-earth.js?v=20261129100714"></script>
-  <script src="js/cta.js?v=20261129100714"></script>
-  <script src="js/hud.js?v=20261129100714"></script>
-  <script src="js/nav.js?v=20261129100714"></script>
-  <script src="js/sound.js?v=20261129100714"></script>
-  <script src="js/aura.js?v=20261129100714"></script>
-  <script src="js/cursor.js?v=20261129100714"></script>
+  <script src="js/space.js?v=20261129101317"></script>
+  <script src="js/portrait.js?v=20261129101317"></script>
+  <script src="js/portrait-mask.js?v=20261129101317"></script>
+  <script src="js/about-page.js?v=20261129101317"></script>
+  <script src="js/about-earth.js?v=20261129101317"></script>
+  <script src="js/globe.js?v=20261129101317"></script>
+  <script src="js/cta.js?v=20261129101317"></script>
+  <script src="js/hud.js?v=20261129101317"></script>
+  <script src="js/nav.js?v=20261129101317"></script>
+  <script src="js/sound.js?v=20261129101317"></script>
+  <script src="js/aura.js?v=20261129101317"></script>
+  <script src="js/cursor.js?v=20261129101317"></script>
 </body>
 </html>

@@ -70,9 +70,49 @@ main { position: relative; z-index: 10; }
 
 .ab-tools__item:hover { color: #fff; text-shadow: 0 0 18px rgba(143, 176, 255, .9); }
 
+
+/* the astronaut reaching out (crossfades in from the helmet, --hold), a small
+   Earth growing between the hands (--globe), then both falling straight down
+   to the big Earth (--fall); all set by about-earth.js */
+.ab-hold {
+  --hw: min(92vw, 96svh);
+  position: absolute;
+  left: 50%;
+  top: calc(50svh - var(--hw) * .5);
+  width: var(--hw);
+  aspect-ratio: 1;
+  margin-left: calc(var(--hw) / -2);
+  opacity: min(var(--hold, 0) * 1.4, calc((1 - var(--fall, 0)) * 3.5));
+  transform:
+    translate3d(calc(var(--mx) * -16px), calc(var(--fall, 0) * 82svh + var(--my) * -10px), 0)
+    scale(calc(.94 + var(--hold, 0) * .06));
+  pointer-events: none;
+}
+
+.ab-hold img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: grayscale(.25) brightness(.92) contrast(1.06);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 62%, transparent 100%);
+}
+
+/* held just in front of the palms */
+.ab-globe {
+  position: absolute;
+  left: 50%;
+  top: 63%;
+  width: 30%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(calc(var(--globe, 0) * 1));
+  opacity: min(1, calc(var(--globe, 0) * 3));
+  filter: drop-shadow(0 0 30px rgba(90, 150, 255, .45));
+}
+
 /* the astronaut, faded into black at the edges and graded silver */
 .ab-astro {
-  opacity: calc((1 - var(--fall, 0)) * 4);
+  opacity: calc(1 - var(--hold, 0));
   position: absolute;
   left: calc(50% - var(--w) * .51);
   top: calc(var(--eye) - var(--w) / 1.5 * .41);
@@ -81,8 +121,7 @@ main { position: relative; z-index: 10; }
   transform:
     translate3d(calc(var(--mx) * -22px), calc(var(--my) * -14px), 0)
     rotate(calc(var(--mx) * 1.6deg))
-    translateY(calc(var(--fall, 0) * 78svh))
-    scale(1.02);
+    scale(calc(1.02 + var(--hold, 0) * .06));
   pointer-events: none;
   transition: transform 1.4s var(--ease-out);
 }
@@ -268,7 +307,7 @@ main { position: relative; z-index: 10; }
 }
 
 .ab-scene__left { z-index: 1; }
-.ab-scene { height: 360vh; }
+.ab-scene { height: 400vh; }
 
 .ab-scene__left {
   position: absolute;
@@ -290,8 +329,8 @@ main { position: relative; z-index: 10; }
 /* lines rise in, driven by the scroll progress (--p) set by about-earth.js:
    first the name, then the statement */
 .ab-scene__left > * {
-  opacity: calc((var(--p, 0) - .78) * 10 - var(--i, 0) * .5);
-  transform: translateY(calc((1 - min(1, max(0, var(--p, 0) - .78) * 6)) * 30px));
+  opacity: calc((var(--p, 0) - .84) * 12 - var(--i, 0) * .5);
+  transform: translateY(calc((1 - min(1, max(0, var(--p, 0) - .84) * 6)) * 30px));
 }
 
 .ab-scene__name {
@@ -310,8 +349,8 @@ main { position: relative; z-index: 10; }
 }
 
 .ab-scene__name > * {
-  opacity: min(calc((var(--p, 0) - .5) * 10 - var(--i, 0) * .6), calc((.74 - var(--p, 0)) * 10));
-  transform: translateY(calc((1 - min(1, max(0, var(--p, 0) - .5) * 6)) * 30px));
+  opacity: min(calc((var(--p, 0) - .6) * 10 - var(--i, 0) * .6), calc((.8 - var(--p, 0)) * 10));
+  transform: translateY(calc((1 - min(1, max(0, var(--p, 0) - .6) * 6)) * 30px));
 }
 
 .ab-scene__name em {
@@ -456,3 +495,6 @@ main { position: relative; z-index: 10; }
 
 /* the footer follows the blue Expertise section, so it starts blue */
 .cta-footer { --cta-from: var(--blue); }
+
+/* no mission readout on the About story */
+.hud { display: none !important; }
