@@ -3,7 +3,7 @@
  *    moves on, and it advances by itself while on screen, pausing on hover.
  * 2. The field: each person's initials hang in the dark as a cloud of light
  *    points that stream into the next initials when the slide changes and
- *    step aside from the pointer, over faint falling columns of glyphs.
+ *    step aside from the pointer, among slowly drifting stardust.
  */
 (() => {
   const stage = document.querySelector('.fb-stage');
@@ -63,16 +63,15 @@
   let points = [];
   let targets = [];
   let initials = slides[0].dataset.initials;
-  let columns = [];
+  let dust = [];
   const pointer = { x: -9999, y: -9999 };
-  const GLYPHS = 'アイウエオカキクケコサシスセソ0123456789UXDESIGN';
 
   const mobile = () => W < 860;
 
   // where the initials sit and how tall they are
   function frameOf() {
     return mobile()
-      ? { cx: W * 0.5, cy: 320, h: Math.min(230, W * 0.56) }
+      ? { cx: W * 0.5, cy: 270, h: Math.min(230, W * 0.56) }
       : { cx: W * 0.27, cy: H * 0.5, h: Math.min(H * 0.42, W * 0.22) };
   }
 
@@ -133,9 +132,10 @@
     H = canvas.clientHeight;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
-    columns = [];
-    for (let x = 10; x < W; x += 26) {
-      if (Math.random() < 0.38) columns.push({ x, y: Math.random() * H, speed: 18 + Math.random() * 40, len: 8 + (Math.random() * 18 | 0), seed: Math.random() * 100 });
+    dust = [];
+    const n = Math.round(W * H / 9000);
+    for (let i = 0; i < n; i++) {
+      dust.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() < 0.08 ? 1.4 : 0.4 + Math.random() * 0.7, vx: -2 - Math.random() * 4, vy: -1 - Math.random() * 3, tw: Math.random() * 6.28 });
     }
     setTargets(initials);
   }
@@ -169,19 +169,16 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
-    // falling glyph columns, very faint
-    ctx.font = '11px ui-monospace, Menlo, monospace';
-    ctx.textAlign = 'center';
-    for (const c of columns) {
-      c.y += c.speed * dt;
-      if (c.y - c.len * 14 > H) c.y = -Math.random() * 200;
-      for (let k = 0; k < c.len; k++) {
-        const y = c.y - k * 14;
-        if (y < 0 || y > H) continue;
-        const g = GLYPHS[(Math.floor(c.seed + k * 7 + t * 2) % GLYPHS.length + GLYPHS.length) % GLYPHS.length];
-        ctx.fillStyle = `rgba(190, 210, 255, ${(k === 0 ? 0.5 : 0.16 * (1 - k / c.len))})`;
-        ctx.fillText(g, c.x, y);
-      }
+    // stardust drifting slowly up and across
+    for (const d of dust) {
+      d.x += d.vx * dt;
+      d.y += d.vy * dt;
+      if (d.x < -4) d.x = W + 4;
+      if (d.y < -4) d.y = H + 4;
+      ctx.fillStyle = `rgba(200, 215, 255, ${0.15 + 0.35 * (0.5 + 0.5 * Math.sin(t * 1.4 + d.tw))})`;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     // the initials as points of light

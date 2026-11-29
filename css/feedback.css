@@ -1,29 +1,61 @@
 /* ---------- Feedback (about.html, js/feedback.js) ----------
- * A HUD-like stage: each colleague's initials hang in the dark as a cloud of
- * light, their words on the right, a large initial, and a blue button to move
- * on. On phones everything stacks into one column.
+ * A heading in the site's type, then a stage: each colleague's initials hang
+ * in deep space as a cloud of light among drifting stardust, their words on
+ * the right, a large initial, and back/next buttons. On phones everything
+ * stacks into one column.
  */
 
 .fb {
   position: relative;
   z-index: 10;
   /* rises out of the blue Expertise section into deep space */
-  background: linear-gradient(180deg, var(--blue) 0, #0c1350 160px, #02030a 420px, #000 640px);
+  background: linear-gradient(180deg, var(--blue) 0, #0c1350 160px, #03050f 440px, #000 760px);
+}
+
+/* heading: the same thin capitals and script accent as the rest of the site */
+.fb__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: clamp(30px, 5vw, 90px);
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: clamp(110px, 16vh, 180px) var(--gutter) clamp(50px, 8vh, 90px);
+}
+
+.fb__title {
+  margin: 0;
+  font-size: clamp(44px, 8.2vw, 148px);
+  font-weight: 300;
+  line-height: .9;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+}
+
+.fb__title em {
+  display: block;
+  margin-top: .08em;
+  font-family: var(--script);
+  font-size: .62em;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--nebula);
 }
 
 .fb__intro {
-  max-width: 24ch;
-  margin: 0;
-  padding: clamp(120px, 18vh, 200px) var(--gutter) clamp(60px, 10vh, 120px) clamp(var(--gutter), 14vw, 260px);
-  font-size: clamp(28px, 3.6vw, 62px);
+  max-width: 34ch;
+  margin: 0 0 .6em;
+  font-size: clamp(16px, 1.35vw, 22px);
   font-weight: 300;
-  line-height: 1.12;
-  letter-spacing: -.01em;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .82);
 }
 
 .fb__intro em {
   font-family: var(--script);
-  font-size: 1.35em;
+  font-size: 1.45em;
   font-style: normal;
   line-height: .8;
   color: var(--nebula);
@@ -37,7 +69,8 @@
   height: 100svh;
   min-height: 680px;
   overflow: hidden;
-  background: radial-gradient(70% 60% at 38% 46%, #081022, #000 70%);
+  /* a soft nebula glow, transparent at the edges so it blends with the heading above */
+  background: radial-gradient(60% 55% at 32% 52%, rgba(14, 26, 70, .55), transparent 70%);
 }
 
 .fb-stage__field { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -47,7 +80,7 @@
 .fb-stage__count {
   position: absolute;
   left: var(--gutter);
-  top: 128px;
+  top: 116px;
   margin: 0;
   font-size: 12px;
   letter-spacing: .3em;
@@ -70,30 +103,17 @@
   opacity: .7;
 }
 
-.fb-stage__ruler--top { top: 130px; }
+.fb-stage__ruler--top { top: 118px; }
 .fb-stage__ruler--bottom { bottom: 34px; }
 
 .fb-stage__dots {
   position: absolute;
   right: var(--gutter);
-  top: 212px;
+  top: 120px;
   width: 140px;
   height: 18px;
   background: radial-gradient(circle, rgba(255, 255, 255, .7) 1px, transparent 1.5px) 0 0 / 13px 6px;
   opacity: .6;
-}
-
-.fb-stage__title {
-  position: absolute;
-  right: var(--gutter);
-  top: 108px;
-  margin: 0;
-  font-size: clamp(44px, 5.2vw, 96px);
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: .32em;
-  margin-right: -.32em;
-  text-transform: uppercase;
 }
 
 /* ---------- Slides ---------- */
@@ -269,22 +289,21 @@
 /* ---------- Phones and narrow tablets: one column ---------- */
 
 @media (max-width: 860px) {
-  .fb__intro { padding-left: var(--gutter); }
+  .fb__head { flex-direction: column; align-items: start; }
 
   .fb-stage {
     height: auto;
     min-height: 0;
-    padding: 90px var(--gutter) 40px;
+    padding: 120px var(--gutter) 40px;
   }
 
-  .fb-stage__field { height: 580px; }
-  .fb-stage .crosshairs { top: 420px; }
+  .fb-stage__field { height: 520px; }
+  .fb-stage .crosshairs { top: 360px; }
   .fb-stage__ruler, .fb-stage__dots { display: none; }
-  .fb-stage__count { top: 104px; }
-  .fb-stage__title { top: 130px; font-size: clamp(34px, 11vw, 56px); letter-spacing: .28em; margin-right: -.28em; }
+  .fb-stage__count { top: 96px; }
 
   /* the initials' cloud takes the top; the words follow underneath */
-  .fb-slides { position: relative; margin-top: 380px; }
+  .fb-slides { position: relative; margin-top: 300px; }
   .fb-slide { position: relative; inset: auto; display: flex; flex-direction: column; gap: 22px; }
   .fb-slide[hidden] { display: none; }
   .fb-slide__who, .fb-slide__quote { position: static; width: auto; max-width: none; max-height: none; }
