@@ -1,6 +1,7 @@
 /* Single source of truth for projects: used by the Featured Work grid (work.js) and the
  * case-study pages (project.js → project.html?id=<id>).
  *
+ * `cover` (optional) replaces `images.hero` on the home tile only.
  * Projects with only `behance` set render a short page that links out to Behance.
  * Add `overview`, `challenge`, `role`, `impact` and `images` to give one a full case study.
  * `layout: 'horizontal'` renders the long-form, sideways-scrolling case study
@@ -40,6 +41,7 @@ function enterprise(p) {
 window.PROJECTS = [
   {
     id: 'insight-os',
+    cover: 'assets/projects/insightos-tile.svg',   // home tile only; the case study keeps its own images
     title: 'InsightOS',
     layout: 'horizontal',
     category: 'Enterprise AI · Product design',
@@ -88,6 +90,7 @@ window.PROJECTS = [
   },
   {
     id: 'tree-education',
+    cover: 'assets/projects/tree-tile.svg',   // home tile only; the case study keeps its own images
     title: 'Tree Education',
     layout: 'horizontal',
     category: 'Social impact · Product design',
@@ -217,6 +220,7 @@ window.PROJECTS = [
   },
   {
     id: 'headspace-gamification',
+    cover: 'assets/projects/hs-tile.svg',   // home tile only; the case study keeps its own images
     title: 'Headspace Gamification',
     layout: 'horizontal',
     category: 'UX design · Gamification',
@@ -354,9 +358,9 @@ window.PROJECTS = [
     ],
   },
   enterprise({
-    id: 'logistics-360-navigator',
-    screen: 'assets/projects/logistics-screen.svg',
-    title: 'Logistics 360 Navigator',
+    id: 'atlas-freight-intelligence',
+    screen: 'assets/projects/atlas-screen.svg',
+    title: 'Atlas Freight Intelligence',
     category: 'Enterprise AI · Analytics',
     tagline: 'An AI-powered analytics and forecasting platform for the finance and operations leaders of a global logistics enterprise.',
     accent: '#19c7b1',
@@ -364,7 +368,7 @@ window.PROJECTS = [
     role: 'Product Designer',
     year: '2025',
     team: 'Team of 8: 3 senior designers, 1 team lead, 4 designers',
-    overview: 'Logistics 360 Navigator brings **finance, network and workforce data** into one place for a global logistics enterprise.\n\nLeaders open one home screen to see the numbers that matter, ask questions in plain language and get **answers with the drivers behind them**, instead of waiting on analysts and stitching together reports.',
+    overview: 'Atlas Freight Intelligence brings **finance, network and workforce data** into one place for a global logistics enterprise.\n\nLeaders open one home screen to see the numbers that matter, ask questions in plain language and get **answers with the drivers behind them**, instead of waiting on analysts and stitching together reports.',
     challenge: 'Leadership teams worked across disconnected financial systems, manual reporting and dense dashboards, so a simple question about cost or volume could take days to answer.',
     contribution: [
       'Worked as a product designer in a team of 8 (3 senior designers, 1 team lead, 4 designers).',
@@ -378,9 +382,9 @@ window.PROJECTS = [
       { name: 'Ask Atlas', text: 'A conversational assistant that answers in plain language and shows the drivers, with sources, in a small chart.' },
     ],
     images: {
-      hero: 'assets/projects/logistics-hero.svg',
-      gallery: 'assets/projects/logistics-gallery.svg',
-      prototype: 'assets/projects/logistics-prototype.svg',
+      hero: 'assets/projects/atlas-hero.svg',
+      gallery: 'assets/projects/atlas-gallery.svg',
+      prototype: 'assets/projects/atlas-prototype.svg',
     },
   }),
   enterprise({
@@ -415,9 +419,9 @@ window.PROJECTS = [
     },
   }),
   enterprise({
-    id: 'mobility-360-navigator',
-    screen: 'assets/projects/mobility-screen.svg',
-    title: 'Mobility 360 Navigator',
+    id: 'torque-business-intelligence',
+    screen: 'assets/projects/torque-screen.svg',
+    title: 'Torque Business Intelligence',
     category: 'Enterprise AI · Business intelligence',
     tagline: 'An AI-powered business intelligence platform for the leadership of a global mobility manufacturer.',
     accent: '#ff7a59',
@@ -425,7 +429,7 @@ window.PROJECTS = [
     role: 'UI/UX Designer',
     year: '2026',
     team: 'Team of 7, alongside junior analysts',
-    overview: 'Mobility 360 Navigator gives leadership one view of **financial performance, operations, demand and sustainability**.\n\nDirectors start from the metrics that matter this quarter, see how they compare with forecast and ask the AI assistant **what moved them**, without waiting for a reporting cycle.',
+    overview: 'Torque Business Intelligence gives leadership one view of **financial performance, operations, demand and sustainability**.\n\nDirectors start from the metrics that matter this quarter, see how they compare with forecast and ask the AI assistant **what moved them**, without waiting for a reporting cycle.',
     challenge: 'Business teams lost time to complex data, heavy reporting workflows and slow insight discovery, which delayed decisions at the top.',
     contribution: [
       'Worked as workflow creator and AI integrator in a team of 7, alongside junior analysts.',
@@ -436,12 +440,12 @@ window.PROJECTS = [
     features: [
       { name: 'Quarter at a glance', text: 'Sales, segment income, margin, units and price & mix against forecast, with good and bad news equally clear.' },
       { name: 'Forecast vs actual', text: 'Trends with forecast bands, regional splits and a variance table, built for director-level reviews.' },
-      { name: 'Ask Drive', text: 'Plain-language questions answered with a bridge chart of the drivers, so a variance explains itself.' },
+      { name: 'Ask Torque', text: 'Plain-language questions answered with a bridge chart of the drivers, so a variance explains itself.' },
     ],
     images: {
-      hero: 'assets/projects/mobility-hero.svg',
-      gallery: 'assets/projects/mobility-gallery.svg',
-      prototype: 'assets/projects/mobility-prototype.svg',
+      hero: 'assets/projects/torque-hero.svg',
+      gallery: 'assets/projects/torque-gallery.svg',
+      prototype: 'assets/projects/torque-prototype.svg',
     },
   }),
 ];

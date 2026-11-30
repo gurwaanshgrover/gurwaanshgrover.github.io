@@ -1,5 +1,5 @@
 /* Featured work: a two-column grid of project cards rendered from js/projects.js.
- * A project's `images.hero` is its card image; without one a placeholder cover is shown.
+ * A project's `cover` (or else `images.hero`) is its card image; without one a placeholder cover is shown.
  * `card: { fit: 'contain', bg }` shows a wide cover whole on a matching background.
  */
 (() => {
@@ -44,7 +44,7 @@
       media.querySelector('img')?.remove();
       media.prepend(ph);
     };
-    const src = p.images?.hero;
+    const src = p.cover || p.images?.hero;
     if (src) {
       const img = document.createElement('img');
       img.alt = '';
@@ -53,8 +53,8 @@
       img.onerror = placeholder;
       img.src = src;
       // covers with a different shape show whole, on their own colour (p.card)
-      if (p.card?.fit) img.style.objectFit = p.card.fit;
-      if (p.card?.bg) media.style.background = p.card.bg;
+      if (!p.cover && p.card?.fit) img.style.objectFit = p.card.fit;
+      if (!p.cover && p.card?.bg) media.style.background = p.card.bg;
       media.appendChild(img);
     } else {
       placeholder();
