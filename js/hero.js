@@ -17,9 +17,10 @@
 
   // Portrait source. A transparent PNG works best; for an opaque photo the light
   // studio background is keyed out (and `oval` clips to the photo's frame).
+  // A head-and-shoulders cut-out (transparent PNG), centred and facing the viewer
   const PORTRAIT = {
-    src: window.PORTRAIT_SRC || 'assets/portrait-source.png', // js/portrait.js embeds it for file://
-    oval: { cx: 120, cy: 110, rx: 126, ry: 150 },
+    src: 'assets/portrait-face.png',
+    oval: null,
   };
 
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
@@ -86,7 +87,13 @@
       gl_PointSize = mix(2.2, aData.y, k) * uDpr * f;
       float twinkle = 0.75 + 0.25 * sin(uTime * 2.0 + aData.z * 90.0 + aData.w * 20.0);
       vAlpha = mix(0.75, aData.x * twinkle, k) * uFade;
-      vColor = mix(vec3(1.0), mix(vec3(0.42, 0.56, 1.0), vec3(1.0), aData.w), k);
+      // glitter palette, all blue: deep navy in the shadows, electric blue in the
+      // mid-tones, icy pale blue on the highlights (the loader's logo stays white)
+      float t = aData.w;
+      vec3 c = mix(vec3(0.07, 0.12, 0.45), vec3(0.28, 0.45, 1.0), smoothstep(0.08, 0.5, t));
+      c = mix(c, vec3(0.66, 0.8, 1.0), smoothstep(0.58, 0.9, t));
+      c = mix(c, vec3(0.92, 0.96, 1.0), smoothstep(0.93, 1.0, t));
+      vColor = mix(vec3(1.0), c, k);
     }`, `
     precision mediump float;
     varying vec3 vColor;
@@ -167,26 +174,33 @@
     const hi = kept[Math.floor(kept.length * 0.97)];
     const tone = (i) => clamp01((sharp[i] - lo) / Math.max(hi - lo, 1e-3));
 
-    // the head gets twice the stars, finer and tighter, so the face holds its shape
-    const headEnd = h * 0.44;
-    const reps = (y) => (y < headEnd ? 4 : 2);
+    // the head gets twice the stars, finer and brighter, so the face holds its shape;
+    // the chest blends in gradually (no seam), and the photo's side edges dissolve
+    const faceOf = (y) => 1 - smooth(0.46, 0.64, y / h);
+    const reps = new Uint8Array(w * h);
     let total = 0;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (keep[y * w + x]) total += reps(y);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      if (!keep[i]) continue;
+      reps[i] = Math.random() < faceOf(y) ? 2 : 1;
+      total += reps[i];
+    }
     const data = new Float32Array(total * 10);
     let o = 0;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let rep = 0; rep < reps(y); rep++) {
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let rep = 0; rep < reps[y * w + x]; rep++) {
       if (!keep[y * w + x]) continue;
       const L = tone(y * w + x);
-      const face = y < headEnd;
+      const face = faceOf(y);
+      const side = smooth(0, 0.12, x / w) * smooth(0, 0.12, 1 - x / w);
       const edge = !at(x + 2, y) || !at(x - 2, y) || !at(x, y + 2) || !at(x, y - 2);
       // rounded body: depth from how far the pixel is from the row's centre line
       const half = Math.max((rowMax[y] - rowMin[y]) / 2, 1);
       const u = (x - (rowMax[y] + rowMin[y]) / 2) / half;
       const depth = Math.sqrt(Math.max(0, 1 - u * u)) * (half / h) * 0.8;
-      // lower body dissolves into dust
-      const fade = 1 - smooth(0.66, 1, y / h);
+      // lower body and the cut-off sides dissolve into dust
+      const fade = (1 - smooth(0.66, 1, y / h)) * (0.25 + 0.75 * side);
       const scatter = 1 - fade;
-      const sparkle = Math.random() < 0.012;
+      const sparkle = Math.random() < 0.02;
 
       data[o++] = (x - pivotX + Math.random() - 0.5) / h + (Math.random() - 0.5) * scatter * 0.14;
       data[o++] = 0.5 - (y + Math.random() - 0.5) / h + (Math.random() - 0.6) * scatter * 0.12;
@@ -198,12 +212,16 @@
       data[o++] = (Math.random() - 0.5) * 0.02;
 
       // darks go properly dark in the face, so features read instead of washing out
-      const bright = sparkle ? 1 : edge ? 1 : face ? 0.06 + 0.94 * Math.pow(L, 1.5) : 0.3 + 0.7 * Math.pow(L, 1.2);
+      // shadows keep a faint glitter instead of going black, like dusted stone
+      // the light sweater is held back a little so the face leads
+      const faceBright = 0.14 + 0.86 * Math.pow(L, 1.3);
+      const bodyBright = 0.16 + 0.55 * Math.pow(L, 1.4);
+      const bright = (sparkle ? 1 : edge ? 0.9 : bodyBright + (faceBright - bodyBright) * face) * (side < 1 ? side : 1);
       data[o++] = bright * (0.15 + 0.85 * fade);
-      data[o++] = sparkle ? 3.6 : edge ? (face ? 2 : 2.6) : face ? 1.2 + 1.2 * L : 1.7 + 1.4 * L;
+      data[o++] = sparkle ? 2.8 : edge ? 1.5 : 1.2 - 0.3 * face + 1.1 * L;
       const dist = Math.hypot(x - hx, y - hy) / h;
       data[o++] = Math.min(0.45, dist * 0.55 + Math.random() * 0.1);
-      data[o++] = sparkle ? 1 : edge ? 0.5 : L;
+      data[o++] = sparkle ? 0.8 + Math.random() * 0.2 : edge ? 0.45 : L;
     }
 
     figureBuf = gl.createBuffer();

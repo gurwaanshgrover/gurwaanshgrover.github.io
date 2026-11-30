@@ -221,6 +221,8 @@
   color: var(--fg-dim);
 }
 
+.xp-item__span { font-weight: 500; color: var(--fg); font-variant-numeric: tabular-nums; }
+
 .xp-item__company {
   font-size: clamp(32px, 4.4vw, 76px);
   line-height: 1;

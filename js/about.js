@@ -22,6 +22,73 @@
     title.append(outer, ' ');
   });
 
+  // ---------- Live tenure ----------
+  // Durations come from each role's dates (data-from / data-to, "YYYY-MM" or "YYYY"),
+  // counted the way LinkedIn does: both the first and last month included. A role
+  // without an end runs to today, so it grows by itself as the months pass.
+  const monthOf = (v, end) => {
+    if (!v) { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); }
+    const [y, m] = v.split('-').map(Number);
+    return y * 12 + (m ? m - 1 : end ? 11 : 0);
+  };
+  // year-only ranges ("2020" to "2024", like a degree) count whole years
+  const spanOf = (from, to) => (to && !from.includes('-') && !to.includes('-'))
+    ? (Number(to) - Number(from)) * 12
+    : monthOf(to, true) - monthOf(from) + 1;
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const label = (months) => {
+    const y = Math.floor(months / 12);
+    const m = months % 12;
+    return [y && plural(y, 'yr', 'yrs'), m && plural(m, 'mo', 'mos')].filter(Boolean).join(' ');
+  };
+  const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  const halfYears = (months) => Math.round(months / 6) / 2;     // to the nearest half year
+  const inWords = (years) => {
+    const whole = Math.floor(years);
+    const half = years - whole >= 0.5;
+    if (!whole) return 'Half a year';
+    return `${WORDS[whole] || whole}${half ? ' and a half' : ''} year${whole === 1 && !half ? '' : 's'}`;
+  };
+
+  const spans = [...document.querySelectorAll('.xp-item__dates[data-from]')].map((el) => {
+    const out = document.createElement('b');
+    out.className = 'xp-item__span';
+    el.append(' · ', out);
+    return { el, out, months: 0 };
+  });
+  function updateTenure() {
+    for (const s of spans) {
+      s.months = spanOf(s.el.dataset.from, s.el.dataset.to);
+      if (!s.counted) s.out.textContent = label(s.months);
+    }
+    for (const dd of document.querySelectorAll('[data-tenure]')) {
+      const years = halfYears(spanOf(dd.dataset.tenure));
+      dd.dataset.count = String(years % 1 ? years.toFixed(1) : years);
+      if (!dd.dataset.counted) dd.textContent = dd.dataset.count;
+    }
+    for (const el of document.querySelectorAll('[data-tenure-words]')) {
+      el.textContent = inWords(halfYears(spanOf(el.dataset.tenureWords)));
+    }
+  }
+  updateTenure();
+  // a page left open across a month boundary stays right
+  setInterval(updateTenure, 6 * 60 * 60 * 1000);
+
+  // a role's duration counts up, month by month, when it comes into view
+  function countTenure(item) {
+    const s = spans.find((x) => item.contains(x.el));
+    if (!s || reduceMotion) return;
+    s.counted = true;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = clamp01((now - start) / 1300);
+      const e = 1 - Math.pow(1 - t, 3);
+      s.out.textContent = label(Math.max(1, Math.round(s.months * e)));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
   // ---------- Reveals ----------
   const copy = manifesto.querySelector('.manifesto__copy');
   const items = [...document.querySelectorAll('.xp-item')];
@@ -30,6 +97,7 @@
       if (!e.isIntersecting) continue;
       e.target.classList.add('is-in');
       if (e.target === copy) countUp();
+      if (e.target.classList.contains('xp-item')) countTenure(e.target);
       io.unobserve(e.target);
     }
   }, { rootMargin: '0px 0px -15% 0px' });
