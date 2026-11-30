@@ -58,7 +58,7 @@
       '--b-font': brand.display, '--b-weight': brand.weight, '--b-stretch': brand.stretch,
       '--b-case': brand.case, '--b-track': brand.track, '--b-num': brand.num,
       '--b-dark': brand.dark, '--b-paper': brand.paper, '--b-ink': brand.ink,
-      '--b-on-accent': brand.onAccent, '--b-hi-light': brand.hiLight,
+      '--b-on-accent': brand.onAccent, '--b-hi-light': brand.hiLight, '--b-soft': brand.soft,
     };
     for (const [k, v] of Object.entries(vars)) if (v != null) main.style.setProperty(k, v);
   }
@@ -252,6 +252,21 @@
                 s.notes && h('ol.dk-notes', null, s.notes.map((n, i) => h('li', null,
                   h('span', null, pad(i + 1)), para('p', n))))),
               media(s.src, s.alt, `figure.dk-media.dk-screen__media${s.cover ? '.is-cover' : ''}`, s.bg, s.crop)));
+
+        // one screen, large, with a short title and a single line: the screen does the talking
+        case 'd-showcase':
+          return make(s.phone ? '.is-phone' : '',
+            h('div.dk-show__head', null, title(), s.text && para('p.dk-body', s.text)),
+            media(s.src, s.alt, 'figure.dk-media.dk-show__media', s.bg, s.crop));
+
+        // two screens side by side (a phone takes a narrower column)
+        case 'd-pair':
+          return make('',
+            (s.heading || s.text) && h('div.dk-show__head', null, title(), s.text && para('p.dk-body', s.text)),
+            h('div.dk-pair', { style: `grid-template-columns:${s.items.map((it) => (it.phone ? 'minmax(0,.42fr)' : 'minmax(0,1fr)')).join(' ')}` },
+              s.items.map((it) => h(`div.dk-pair__item${it.phone ? '.is-phone' : ''}`, null,
+                media(it.src, it.alt, 'figure.dk-media.dk-pair__media', it.bg, it.crop),
+                it.cap && para('p.dk-pair__cap', it.cap)))));
 
         case 'd-gallery':
           return make('',

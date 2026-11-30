@@ -45,7 +45,8 @@
 
 .dk--dark   { --dk-bg: var(--b-dark);  --dk-ink: #fff;           --dk-hi: var(--accent); }
 .dk--light  { --dk-bg: var(--b-paper); --dk-ink: var(--b-ink);   --dk-hi: var(--b-hi-light); }
-.dk--accent { --dk-bg: var(--accent);  --dk-ink: var(--b-on-accent); --dk-hi: var(--b-on-accent); }
+/* the 'accent' tone is a soft tint of the brand, so colour stays calm; the brand hue marks highlights */
+.dk--accent { --dk-bg: var(--b-soft, var(--accent)); --dk-ink: var(--b-ink); --dk-hi: var(--b-hi-light); }
 
 .dk {
   --dk-soft: color-mix(in srgb, var(--dk-ink) 82%, transparent);
@@ -57,11 +58,11 @@
 .dk--light { box-shadow: 0 40px 80px rgba(0, 0, 0, .45); }
 
 /* on a saturated accent, secondary text needs to stay close to full strength */
-.dk--accent.dk { --dk-soft: color-mix(in srgb, var(--dk-ink) 92%, transparent); --dk-mute: color-mix(in srgb, var(--dk-ink) 78%, transparent); }
+.dk--accent.dk { --dk-soft: color-mix(in srgb, var(--dk-ink) 86%, transparent); --dk-mute: color-mix(in srgb, var(--dk-ink) 66%, transparent); }
 
 .dk strong { font-weight: 600; color: var(--dk-ink); }
 .dk-display strong { font-weight: inherit; color: var(--dk-hi); }
-.dk--accent .dk-display strong { color: inherit; text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+
 .dk .mute { color: color-mix(in srgb, var(--dk-ink) 28%, transparent); }
 
 /* ---------- shared pieces ---------- */
@@ -460,6 +461,36 @@
 .dk-notes span { padding-top: 3px; font-size: 11px; font-weight: 600; color: var(--dk-hi); }
 .dk-notes p { margin: 0; font-size: clamp(12px, 1.35cqw, 15px); line-height: 1.5; color: var(--dk-soft); }
 
+/* ---------- d-showcase / d-pair: screens with room to breathe ---------- */
+
+.dk-show__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4cqw;
+  flex: none;
+  margin-bottom: clamp(12px, 2.6cqh, 26px);
+}
+
+.dk-show__head .dk-title { margin: 0; font-size: clamp(24px, min(3.2cqw, 6.4cqh), 52px); }
+.dk-show__head .dk-body { max-width: 34ch; text-align: right; }
+
+.dk-show__media,
+.dk-pair__media {
+  flex: 1;
+  padding: clamp(12px, 3cqh, 40px) clamp(14px, 2cqw, 36px);
+  background: var(--media, var(--dk-tint));
+}
+
+.dk-show__media img,
+.dk-pair__media img { object-fit: contain; filter: drop-shadow(0 24px 48px rgba(0, 0, 0, .28)); }
+.is-phone .dk-show__media img, .dk-pair__item.is-phone img { filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .35)); }
+
+.dk-pair { display: grid; gap: 2cqw; flex: 1; min-height: 0; }
+.dk-pair__item { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.dk-pair__media { padding: clamp(12px, 2.4cqh, 30px) clamp(12px, 1.6cqw, 26px); }
+.dk-pair__cap { margin: clamp(8px, 1.6cqh, 14px) 0 0; font-size: clamp(12px, 1.3cqw, 14px); line-height: 1.45; color: var(--dk-soft); }
+
 /* ---------- d-gallery ---------- */
 
 .dk-gallery { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1.6cqw; flex: 1; min-height: 0; margin: 0; padding: 0; list-style: none; }
@@ -573,6 +604,13 @@
   .dk-prob__words .dk-display { font-size: 40px; }
   .dk-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dk-team, .dk-ov__stats { grid-template-columns: minmax(0, 1fr); }
+  .dk-show__head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .dk-show__head .dk-body { text-align: left; }
+  .dk-show__media { flex: none; aspect-ratio: 1.5; }
+  .is-phone .dk-show__media { aspect-ratio: .8; }
+  .dk-pair { grid-template-columns: minmax(0, 1fr) !important; gap: 18px; }
+  .dk-pair__media { flex: none; aspect-ratio: 1.5; }
+  .dk-pair__item.is-phone .dk-pair__media { aspect-ratio: .8; }
   .d-quote.has-media .dk-quote__wrap, .d-chips.has-media .dk-chips__wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .dk-quote__media, .dk-chips__media, .dk-prob__media, .dk-flow__media { height: auto; max-height: none; aspect-ratio: 1.6; flex: none; }
   .dk-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
