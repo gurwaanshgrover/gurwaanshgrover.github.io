@@ -47,7 +47,7 @@ body { font-weight: 400; }
 .ab-expertise__title { font-size: clamp(44px, 8.2vw, 148px); letter-spacing: -.03em; }
 .cs-hero__title { font-size: clamp(38px, 7vw, 116px); letter-spacing: -.025em; }
 .hz-heading { font-size: clamp(28px, 3.1vw, 56px); letter-spacing: -.015em; }
-.cta-footer__title { font-size: clamp(54px, 9.4vw, 172px); letter-spacing: -.03em; }
+.cta-footer__title { font-size: clamp(44px, 7.6vw, 138px); letter-spacing: -.03em; }
 .ct-links__title { font-weight: 300; }
 .ab-hero__word { font-weight: 300; }
 

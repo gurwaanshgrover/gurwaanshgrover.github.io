@@ -1,7 +1,8 @@
 /* "Let's work together!" footer
- * 1. A crowd of little astronauts floats in the lower part of the blue panel
- *    under a slowly rolling wave. Near the pointer they drift apart a short
- *    way and ease back; a press sends a softer burst outward.
+ * 1. Faint stars above the clouds, and a crowd of little astronauts floating
+ *    in the lower left and right, clear of the title and button. Each bobs
+ *    around its own spot; moving the pointer sways them gently, nearer ones
+ *    further, like looking around.
  * 2. "Download my resume" launches a small rocket when clicked.
  */
 (() => {
@@ -36,15 +37,19 @@
     });
   }
 
-  // ---------- 1 · Astronaut field ----------
+  // ---------- 1 · Astronauts in the sky ----------
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
+  const clouds = footer.querySelector('.cta-footer__clouds');
 
   let W = 0;
   let H = 0;
   let dpr = 1;
   let crew = [];
-  const pointer = { x: -9999, y: -9999 };
+  let stars = [];
+  // pointer relative to the footer centre (-1…1), eased so the sky follows it slowly
+  const aim = { x: 0, y: 0 };
+  const look = { x: 0, y: 0 };
 
   // One little astronaut, drawn around (0, 0) at about 24 units tall
   const suit = new Path2D();
@@ -64,94 +69,92 @@
     return p;
   }
 
+  // the sky ends where the clouds thicken
+  const skyBottom = () => H - (clouds ? clouds.offsetHeight * 0.55 : 0);
+
   function build() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = footer.clientWidth;
     H = footer.clientHeight;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
-    // jittered grid so they never clump
-    const step = W < 760 ? 46 : 58;
+    const sky = skyBottom();
+    stars = Array.from({ length: Math.round(W * sky / 4200) }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * sky,
+      r: Math.random() * 0.9 + 0.3,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.4 + Math.random() * 1.2,
+    }));
+    // keep-clear boxes around the kicker, title and button (plus room for the sway)
+    const fr = footer.getBoundingClientRect();
+    const clear = [...footer.querySelectorAll('.cta-footer__kicker, .cta-footer__title, .cta-footer__button')].map((el) => {
+      const r = el.getBoundingClientRect();
+      return { l: r.left - fr.left - 70, r: r.right - fr.left + 70, t: r.top - fr.top - 60, b: r.bottom - fr.top + 60 };
+    });
+    const blocked = (x, y) => clear.some((c) => x > c.l && x < c.r && y > c.t && y < c.b);
+    // a crowd gathered in the lower left and right, thinning out toward the middle
+    const count = Math.min(90, Math.round(W * H / 16000));
     crew = [];
-    for (let y = step / 2; y < H; y += step) {
-      for (let x = step / 2; x < W; x += step) {
-        crew.push({
-          x: x + (Math.random() - 0.5) * step * 0.6,
-          y: y + (Math.random() - 0.5) * step * 0.6,
-          size: 0.5 + Math.random() * 0.35,
-          rot: (Math.random() - 0.5) * 1.6,
-          spin: (Math.random() - 0.5) * 0.25,
-          phase: Math.random() * Math.PI * 2,
-          ox: 0, oy: 0, vx: 0, vy: 0,
-        });
-      }
+    for (let tries = 0; crew.length < count && tries < count * 40; tries++) {
+      const side = Math.random() < 0.5 ? -1 : 1;
+      const x = W / 2 + side * Math.pow(Math.random(), 0.6) * W / 2;
+      const y = H * 0.38 + Math.pow(Math.random(), 0.7) * (H * 0.6 - 24);
+      if (blocked(x, y)) continue;
+      const depth = 0.35 + Math.random() * 0.65;
+      crew.push({
+        x, y, depth,
+        size: 0.45 + depth * 0.6,
+        rot: (Math.random() - 0.5) * 1.6,
+        spin: (Math.random() - 0.5) * 0.12,
+        phase: Math.random() * Math.PI * 2,
+      });
     }
   }
 
   footer.addEventListener('pointermove', (e) => {
-    const r = canvas.getBoundingClientRect();
-    pointer.x = e.clientX - r.left;
-    pointer.y = e.clientY - r.top;
+    const r = footer.getBoundingClientRect();
+    aim.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    aim.y = ((e.clientY - r.top) / r.height) * 2 - 1;
   });
-  footer.addEventListener('pointerleave', () => { pointer.x = pointer.y = -9999; });
-
-  // A press nudges everyone close by outward, a little further than hovering does
-  footer.addEventListener('pointerdown', (e) => {
-    const r = canvas.getBoundingClientRect();
-    const px = e.clientX - r.left;
-    const py = e.clientY - r.top;
-    for (const a of crew) {
-      const dx = a.x + a.ox - px;
-      const dy = a.y + a.oy - py;
-      const d = Math.hypot(dx, dy) || 1;
-      if (d < 160) {
-        const k = (1 - d / 160) * 2.2;
-        a.vx += (dx / d) * k;
-        a.vy += (dy / d) * k;
-        a.spin += (Math.random() - 0.5) * 0.6;
-      }
-    }
-  });
-
-  // the wave the field sits under: y position of its top edge at x
-  const waveTop = (x, t) => H * 0.44
-    + Math.sin(x / W * Math.PI * 2 + t * 0.5) * H * 0.04
-    + Math.sin(x / W * Math.PI * 5 - t * 0.35) * H * 0.02
-    - (x / W) * H * 0.06;
+  footer.addEventListener('pointerleave', () => { aim.x = aim.y = 0; });
 
   function draw(t, dt) {
+    // ease toward the pointer over a couple of seconds
+    const k = 1 - Math.exp(-dt * 0.9);
+    look.x += (aim.x - look.x) * k;
+    look.y += (aim.y - look.y) * k;
+
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    for (const a of crew) {
-      const top = waveTop(a.x, t);
-      if (a.y < top) continue;
-      // drift apart near the pointer (at most ~28px), then ease home on a soft spring
-      const dx = a.x + a.ox - pointer.x;
-      const dy = a.y + a.oy - pointer.y;
-      const d = Math.hypot(dx, dy) || 1;
-      const reach = 120;
-      const tx = d < reach ? (dx / d) * (1 - d / reach) * 28 : 0;
-      const ty = d < reach ? (dy / d) * (1 - d / reach) * 28 : 0;
-      a.vx += (tx - a.ox) * 0.012;
-      a.vy += (ty - a.oy) * 0.012;
-      a.vx *= 0.9;
-      a.vy *= 0.9;
-      a.ox += a.vx * dt * 60;
-      a.oy += a.vy * dt * 60;
-      a.spin *= 0.995;
-      a.rot += a.spin * dt;
 
-      const x = a.x + a.ox + Math.sin(t * 0.6 + a.phase) * 2;
-      const y = a.y + a.oy + Math.cos(t * 0.5 + a.phase) * 2.5;
-      ctx.globalAlpha = Math.min(1, (a.y - top) / 40);
+    ctx.fillStyle = '#fff';
+    for (const s of stars) {
+      ctx.globalAlpha = 0.35 + 0.45 * Math.sin(t * s.speed + s.phase) ** 2;
+      ctx.beginPath();
+      ctx.arc(s.x - look.x * 6, s.y - look.y * 4, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // a faint navy halo keeps them readable over the white clouds
+    ctx.shadowColor = 'rgba(4, 12, 60, .45)';
+    ctx.shadowBlur = 6 * dpr;
+    for (const a of crew) {
+      // each one bobs around its own spot, so none wander behind the CTAs
+      a.rot += a.spin * dt;
+      // nearer astronauts sway further with the pointer
+      const x = a.x + look.x * 40 * a.depth + Math.sin(t * 0.35 + a.phase) * 10;
+      const y = a.y + look.y * 26 * a.depth + Math.cos(t * 0.3 + a.phase) * 10;
+      ctx.globalAlpha = 0.6 + a.depth * 0.4;
       ctx.setTransform(dpr * a.size, 0, 0, dpr * a.size, x * dpr, y * dpr);
-      ctx.rotate(a.rot + Math.sin(t * 0.4 + a.phase) * 0.15);
+      ctx.rotate(a.rot + Math.sin(t * 0.3 + a.phase) * 0.15);
       ctx.fillStyle = '#fff';
       ctx.fill(suit);
       ctx.fillStyle = '#1b25c9';
       ctx.fill(visor);
     }
     ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
   }
 
   let running = false;
@@ -161,7 +164,7 @@
     if (!running) return;
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    draw(reduceMotion ? 0 : (now - start) / 1000, dt);
+    draw(reduceMotion ? 0 : (now - start) / 1000, reduceMotion ? 0 : dt);
     requestAnimationFrame(frame);
   }
 
@@ -172,6 +175,7 @@
   }).observe(footer);
 
   addEventListener('resize', build);
+  document.fonts?.ready.then(build);   // the title's final size sets its keep-clear box
   build();
   draw(0, 0);
 })();
