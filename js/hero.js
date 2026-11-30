@@ -294,6 +294,13 @@
     }
   }
 
+  // Intro, after the figure has formed: the statement arrives huge and out of
+  // focus, then eases down to its size and sharpens (e: 0 → 1)
+  function introStatement(e) {
+    statement.style.transform = `translate(-50%, -50%) scale(${(2.8 - 1.8 * e).toFixed(4)})`;
+    statement.style.filter = e < 0.999 ? `blur(${((1 - e) * 22).toFixed(2)}px)` : '';
+  }
+
   const rot = { yaw: 0, pitch: 0 };
   const rotTarget = { yaw: 0, pitch: 0 };
   addEventListener('pointermove', (e) => {
@@ -305,12 +312,19 @@
   let time = 0;
   let loadedAt = null;
   let assembleFrom = null;
+  // The intro starts once the figure has formed; scrolling skips straight to its end
+  const INTRO_DELAY = 2.9;
+  const INTRO_TIME = 3.2;
+  let introAt = null;
+  let introDone = reduceMotion;
+  statement.style.opacity = introDone ? '' : '0';
 
   document.addEventListener('gg:loaded', () => {
     loadedAt = time;
     document.body.classList.add('is-loaded');
-    // Slow, zoomed-in tunnel centred behind the statement so it never pulls focus
-    Space.set({ bright: 0.45, speed: 0.3, zoom: 1.45 });
+    // Slow, zoomed-in tunnel centred behind the statement so it never pulls focus;
+    // it stays dark while the figure forms and fades in with the statement
+    Space.set({ bright: introDone ? 0.45 : 0, speed: 0.3, zoom: 1.45 });
     measureWords();
   });
 
@@ -379,9 +393,25 @@
       const top = stage.getBoundingClientRect().top;
       Space.set({ cx: W / 2, cy: top + H * 0.46, hole: Math.min(W, H) * 0.2 });
 
-      // The statement and the moving background fade early so the figure has the stage
-      scrollStatement(clamp01(p / 0.5));
-      Space.set({ bright: 0.45 * (1 - smooth(0, 0.4, p)) });
+      // Intro first (figure alone, then the statement settles in), then the scroll takes over
+      if (!introDone && assembleFrom !== null && introAt === null && time - assembleFrom > INTRO_DELAY) introAt = time;
+      if (!introDone && (p > 0.02 || (introAt !== null && time - introAt >= INTRO_TIME))) {
+        introDone = true;
+        statement.style.opacity = '';
+        lastScroll = -1;
+      }
+      let light = 1;
+      if (introDone) {
+        // The statement and the moving background fade early so the figure has the stage
+        scrollStatement(clamp01(p / 0.5));
+      } else {
+        const t = introAt === null ? 0 : clamp01((time - introAt) / INTRO_TIME);
+        // ease in and out: it lingers large and soft, then glides down and sharpens
+        light = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        statement.style.opacity = Math.min(1, t * 3).toFixed(3);
+        introStatement(light);
+      }
+      Space.set({ bright: 0.45 * light * (1 - smooth(0, 0.4, p)) });
     }
 
     requestAnimationFrame(frame);

@@ -76,19 +76,10 @@
   will-change: transform, filter;
 }
 
-/* Words are split by hero.js: the outer span is moved by scroll, the inner one reveals on load */
+/* Words are split by hero.js: each one is moved and faded by the scroll. The whole
+   statement's entrance (in large and blurred, settling to size) is driven by hero.js too. */
 .word { display: inline-block; will-change: transform, opacity; }
-
-.word__inner {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(.4em);
-  filter: blur(8px);
-  transition: opacity .9s ease, transform 1s var(--ease-out), filter .9s ease;
-  transition-delay: calc(1.5s + var(--i) * 45ms);
-}
-
-.is-loaded .word__inner { opacity: 1; transform: none; filter: none; }
+.word__inner { display: inline-block; }
 
 /* ---------- Resume CTA (in the nav) ---------- */
 
