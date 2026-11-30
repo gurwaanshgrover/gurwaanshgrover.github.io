@@ -48,13 +48,16 @@
 .dk--accent { --dk-bg: var(--accent);  --dk-ink: var(--b-on-accent); --dk-hi: var(--b-on-accent); }
 
 .dk {
-  --dk-soft: color-mix(in srgb, var(--dk-ink) 74%, transparent);
-  --dk-mute: color-mix(in srgb, var(--dk-ink) 52%, transparent);
+  --dk-soft: color-mix(in srgb, var(--dk-ink) 82%, transparent);
+  --dk-mute: color-mix(in srgb, var(--dk-ink) 64%, transparent);
   --dk-line: color-mix(in srgb, var(--dk-ink) 16%, transparent);
   --dk-tint: color-mix(in srgb, var(--dk-ink) 6%, transparent);
 }
 
 .dk--light { box-shadow: 0 40px 80px rgba(0, 0, 0, .45); }
+
+/* on a saturated accent, secondary text needs to stay close to full strength */
+.dk--accent.dk { --dk-soft: color-mix(in srgb, var(--dk-ink) 92%, transparent); --dk-mute: color-mix(in srgb, var(--dk-ink) 78%, transparent); }
 
 .dk strong { font-weight: 600; color: var(--dk-ink); }
 .dk-display strong { font-weight: inherit; color: var(--dk-hi); }

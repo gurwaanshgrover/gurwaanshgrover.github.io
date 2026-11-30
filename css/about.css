@@ -225,7 +225,7 @@
   font-size: clamp(32px, 4.4vw, 76px);
   line-height: 1;
   letter-spacing: -.03em;
-  color: rgba(255, 255, 255, .55);
+  color: rgba(255, 255, 255, .72);
   transition: color .4s ease, transform .6s var(--ease-out);
 }
 

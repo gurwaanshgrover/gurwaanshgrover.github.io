@@ -63,7 +63,7 @@ body { font-weight: 400; }
   letter-spacing: 0;
 }
 
-.ab-scene em { font-size: 1.35em; line-height: .9; }
+.ab-scene__left em { font-size: 1.35em; line-height: .9; }
 .ct-view__title em { font-size: 1.4em; line-height: .8; color: var(--fg); }
 .cta-footer__title span + span { font-size: 1.15em; line-height: .9; padding-bottom: .02em; }
 

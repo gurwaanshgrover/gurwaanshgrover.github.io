@@ -246,7 +246,7 @@ main { position: relative; z-index: 10; }
   line-height: 1.02;
   letter-spacing: -.02em;
   text-transform: uppercase;
-  text-shadow: 0 2px 30px rgba(0, 0, 0, .45);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .7), 0 2px 30px rgba(0, 0, 0, .6);
 }
 
 .ab-scene__left { left: 50%; transform: translateX(-50%); text-align: center; white-space: nowrap; }
@@ -270,7 +270,8 @@ main { position: relative; z-index: 10; }
   align-items: center;
   margin: 0;
   text-align: center;
-  text-shadow: 0 2px 30px rgba(0, 0, 0, .5);
+  /* a tight dark edge plus a soft halo keeps the name readable over the Earth's glow */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .7), 0 2px 30px rgba(0, 0, 0, .6);
   pointer-events: none;
 }
 
@@ -280,11 +281,12 @@ main { position: relative; z-index: 10; }
 }
 
 .ab-scene__name em {
+  margin-bottom: .08em;
   font-family: var(--script);
-  font-size: clamp(34px, 4.4vw, 76px);
+  font-size: clamp(48px, 6.6vw, 118px);
   font-style: normal;
   line-height: 1;
-  color: var(--nebula);
+  color: #c3d4ff;
 }
 
 .ab-scene__name span {
@@ -516,6 +518,7 @@ main { position: relative; z-index: 10; }
   .ab-hero__word--left { margin-right: -.55em; }
   .ab-scene__left { font-size: clamp(24px, 7vw, 34px); }
   .ab-scene__name span { font-size: clamp(30px, 10vw, 44px); white-space: normal; }
+  .ab-scene__name em { font-size: clamp(40px, 13vw, 60px); }
   .ab-tools { -webkit-mask-image: none; mask-image: none; opacity: .32; }
   .ab-tools__item--xl { font-size: 18px; }
   .ab-tools__item--l, .ab-tools__item--m { font-size: 13px; }
