@@ -1,8 +1,5 @@
 /* "Let's work together!" footer
- * 1. Faint stars above the clouds, and a crowd of little astronauts floating
- *    in the lower left and right, clear of the title and button. Each bobs
- *    around its own spot; moving the pointer sways them gently, nearer ones
- *    further, like looking around.
+ * 1. Faint twinkling stars above the clouds that sway gently with the pointer.
  * 2. "Download my resume" launches a small rocket when clicked.
  */
 (() => {
@@ -37,7 +34,7 @@
     });
   }
 
-  // ---------- 1 · Astronauts in the sky ----------
+  // ---------- 1 · Stars in the sky ----------
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const clouds = footer.querySelector('.cta-footer__clouds');
@@ -45,29 +42,10 @@
   let W = 0;
   let H = 0;
   let dpr = 1;
-  let crew = [];
   let stars = [];
   // pointer relative to the footer centre (-1…1), eased so the sky follows it slowly
   const aim = { x: 0, y: 0 };
   const look = { x: 0, y: 0 };
-
-  // One little astronaut, drawn around (0, 0) at about 24 units tall
-  const suit = new Path2D();
-  suit.addPath(rounded(-7, -3, 14, 13, 3));                 // backpack
-  suit.addPath(rounded(-6, -2, 12, 12, 4));                 // body
-  suit.arc(0, -7, 6.2, 0, Math.PI * 2);                     // helmet
-  suit.addPath(rounded(-10, 0, 4, 8, 2));                   // arms
-  suit.addPath(rounded(6, 0, 4, 8, 2));
-  suit.addPath(rounded(-5.5, 9, 4.5, 6.5, 1.6));            // legs
-  suit.addPath(rounded(1, 9, 4.5, 6.5, 1.6));
-  const visor = new Path2D();
-  visor.ellipse(1, -7, 3.9, 2.8, 0, 0, Math.PI * 2);
-
-  function rounded(x, y, w, h, r) {
-    const p = new Path2D();
-    p.roundRect(x, y, w, h, r);
-    return p;
-  }
 
   // the sky ends where the clouds thicken
   const skyBottom = () => H - (clouds ? clouds.offsetHeight * 0.55 : 0);
@@ -86,30 +64,6 @@
       phase: Math.random() * Math.PI * 2,
       speed: 0.4 + Math.random() * 1.2,
     }));
-    // keep-clear boxes around the kicker, title and button (plus room for the sway)
-    const fr = footer.getBoundingClientRect();
-    const clear = [...footer.querySelectorAll('.cta-footer__kicker, .cta-footer__title, .cta-footer__button')].map((el) => {
-      const r = el.getBoundingClientRect();
-      return { l: r.left - fr.left - 70, r: r.right - fr.left + 70, t: r.top - fr.top - 60, b: r.bottom - fr.top + 60 };
-    });
-    const blocked = (x, y) => clear.some((c) => x > c.l && x < c.r && y > c.t && y < c.b);
-    // a crowd gathered in the lower left and right, thinning out toward the middle
-    const count = Math.min(90, Math.round(W * H / 16000));
-    crew = [];
-    for (let tries = 0; crew.length < count && tries < count * 40; tries++) {
-      const side = Math.random() < 0.5 ? -1 : 1;
-      const x = W / 2 + side * Math.pow(Math.random(), 0.6) * W / 2;
-      const y = H * 0.38 + Math.pow(Math.random(), 0.7) * (H * 0.6 - 24);
-      if (blocked(x, y)) continue;
-      const depth = 0.35 + Math.random() * 0.65;
-      crew.push({
-        x, y, depth,
-        size: 0.45 + depth * 0.6,
-        rot: (Math.random() - 0.5) * 1.6,
-        spin: (Math.random() - 0.5) * 0.12,
-        phase: Math.random() * Math.PI * 2,
-      });
-    }
   }
 
   footer.addEventListener('pointermove', (e) => {
@@ -135,26 +89,7 @@
       ctx.arc(s.x - look.x * 6, s.y - look.y * 4, s.r, 0, Math.PI * 2);
       ctx.fill();
     }
-
-    // a faint navy halo keeps them readable over the white clouds
-    ctx.shadowColor = 'rgba(4, 12, 60, .45)';
-    ctx.shadowBlur = 6 * dpr;
-    for (const a of crew) {
-      // each one bobs around its own spot, so none wander behind the CTAs
-      a.rot += a.spin * dt;
-      // nearer astronauts sway further with the pointer
-      const x = a.x + look.x * 40 * a.depth + Math.sin(t * 0.35 + a.phase) * 10;
-      const y = a.y + look.y * 26 * a.depth + Math.cos(t * 0.3 + a.phase) * 10;
-      ctx.globalAlpha = 0.6 + a.depth * 0.4;
-      ctx.setTransform(dpr * a.size, 0, 0, dpr * a.size, x * dpr, y * dpr);
-      ctx.rotate(a.rot + Math.sin(t * 0.3 + a.phase) * 0.15);
-      ctx.fillStyle = '#fff';
-      ctx.fill(suit);
-      ctx.fillStyle = '#1b25c9';
-      ctx.fill(visor);
-    }
     ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0;
   }
 
   let running = false;
@@ -175,7 +110,6 @@
   }).observe(footer);
 
   addEventListener('resize', build);
-  document.fonts?.ready.then(build);   // the title's final size sets its keep-clear box
   build();
   draw(0, 0);
 })();

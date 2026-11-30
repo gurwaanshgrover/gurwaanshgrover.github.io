@@ -43,7 +43,7 @@
   object-position: left bottom;
 }
 
-/* stars and the little astronauts drifting in the sky (js/cta.js) */
+/* twinkling stars in the sky (js/cta.js) */
 .cta-footer__field { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 .cta-footer > :not(canvas) { position: relative; }
