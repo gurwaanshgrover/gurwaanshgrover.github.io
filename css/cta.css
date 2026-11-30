@@ -43,7 +43,7 @@
   object-position: left bottom;
   /* the clouds drift sideways in slow motion; the travel stays inside the
      clean part of the photo, so its right edge never comes into view */
-  animation: cta-clouds 80s ease-in-out infinite alternate;
+  animation: cta-clouds 40s ease-in-out infinite alternate;
 }
 
 @keyframes cta-clouds {
