@@ -359,6 +359,7 @@ window.PROJECTS = [
   },
   enterprise({
     id: 'atlas-freight-intelligence',
+    cover: 'assets/projects/atlas-tile.svg',   // home tile only; the case study keeps its own images
     screen: 'assets/projects/atlas-screen.svg',
     title: 'Atlas Freight Intelligence',
     category: 'Enterprise AI · Analytics',
@@ -389,6 +390,7 @@ window.PROJECTS = [
   }),
   enterprise({
     id: 'value-navigator',
+    cover: 'assets/projects/value-tile.svg',   // home tile only; the case study keeps its own images
     screen: 'assets/projects/value-screen.svg',
     title: '360° Value Navigator',
     award: 'iF Design Award',
@@ -420,6 +422,7 @@ window.PROJECTS = [
   }),
   enterprise({
     id: 'torque-business-intelligence',
+    cover: 'assets/projects/torque-tile.svg',   // home tile only; the case study keeps its own images
     screen: 'assets/projects/torque-screen.svg',
     title: 'Torque Business Intelligence',
     category: 'Enterprise AI · Business intelligence',
