@@ -148,6 +148,9 @@
   transform: scale(1.03) translateX(calc(var(--rel) * -2%));
 }
 
+/* a zoomed crop: shows the one part of a screen the slide is about */
+.dk-media.is-crop img { object-fit: cover; object-position: var(--cx) var(--cy); transform: scale(var(--cz)); transform-origin: var(--cx) var(--cy); }
+
 /* ---------- d-hero ---------- */
 
 .dk-hero__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4cqw; }
@@ -194,6 +197,7 @@
 
 .dk-prob { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.7fr); gap: 5cqw; flex: 1; align-items: end; min-height: 0; }
 .dk-prob__words { margin: 0; padding: 0; list-style: none; }
+.dk-prob__media { height: 30cqh; margin-top: clamp(14px, 3cqh, 28px); }
 
 .dk-prob__words li {
   display: flex;
@@ -256,6 +260,8 @@
 }
 
 .dk-index li { padding-top: clamp(10px, 1.8cqh, 18px); border-top: 1px solid var(--dk-line); }
+.dk-index__media { aspect-ratio: 16 / 9; max-height: 30cqh; margin-bottom: clamp(10px, 2cqh, 18px); }
+.dk-index li:has(.dk-index__media) { padding-top: 0; border-top: 0; }
 .dk-index__n { display: block; margin-bottom: clamp(8px, 1.8cqh, 18px); font-size: calc(clamp(34px, min(5.6cqw, 11cqh), 92px) * var(--b-num)); transition: color .4s ease; }
 .dk-index li:hover .dk-index__n { color: var(--dk-hi); }
 .dk-index strong { display: block; margin-bottom: 6px; font-size: clamp(14px, 1.65cqw, 20px); line-height: 1.2; }
@@ -372,6 +378,9 @@
 .hz-panel.is-in .dk-flow::after { transform: none; }
 
 .dk-flow li { position: relative; }
+.dk-flow__media { flex: 1; min-height: 22cqh; max-height: 38cqh; margin-bottom: clamp(14px, 3.4cqh, 32px); }
+.d-flow.has-media .dk-head { margin-bottom: clamp(12px, 2.6cqh, 24px); }
+.d-flow.has-media .dk-flow { margin-top: 0; }
 
 .dk-flow__dot {
   position: relative;
@@ -479,6 +488,13 @@
 .dk-chips li:nth-child(3n + 1) { color: var(--dk-bg); background: var(--dk-hi); border-color: transparent; }
 .dk-chips li:hover { color: var(--dk-bg); background: var(--dk-ink); }
 .dk-chips__text { margin-top: clamp(16px, 4cqh, 40px); }
+.dk-chips__wrap { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1; min-height: 0; align-items: center; }
+.d-chips.has-media { justify-content: flex-start; }
+.d-chips.has-media .dk-chips__wrap { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 4cqw; align-items: stretch; }
+.d-chips.has-media .dk-chips__wrap > div { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.d-chips.has-media .dk-chips { max-width: 100%; }
+.d-chips.has-media .dk-chips li { font-size: clamp(14px, min(2.1cqw, 4.2cqh), 30px); }
+.dk-chips__media { height: 100%; }
 
 /* ---------- d-system ---------- */
 
@@ -519,6 +535,12 @@
 /* ---------- d-quote ---------- */
 
 .d-quote { justify-content: space-between; }
+.dk-quote__wrap { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1; min-height: 0; }
+.dk-quote__text { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.d-quote.has-media .dk-quote__wrap { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4cqw; }
+.d-quote.has-media .dk-quote { font-size: clamp(24px, min(4.2cqw, 9cqh), 68px); }
+.d-quote.has-media .dk-quote.is-serif { font-size: clamp(22px, min(3.6cqw, 8cqh), 58px); }
+.dk-quote__media { height: 100%; }
 .dk-quote { max-width: 19ch; margin: auto 0; font-size: clamp(28px, min(5.6cqw, 11cqh), 88px); line-height: 1; }
 /* an interview voice: light italic serif, sentence case */
 .dk-quote.is-serif { max-width: 24ch; font-family: var(--serif); font-size: clamp(28px, min(5cqw, 10cqh), 80px); font-style: italic; font-weight: 300; line-height: 1.04; letter-spacing: -.01em; text-transform: none; }
@@ -546,10 +568,13 @@
   .dk-head .dk-body { justify-self: start; }
   .is-flip .dk-screen__side { order: 0; }
   .dk-screen__media, .dk-stats__media { height: auto; aspect-ratio: 1.6; }
+  .d-stats.has-media { display: flex; flex-direction: column; gap: 18px; }
   .dk-ov__strip { height: auto; aspect-ratio: 2.2; }
   .dk-prob__words .dk-display { font-size: 40px; }
   .dk-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dk-team, .dk-ov__stats { grid-template-columns: minmax(0, 1fr); }
+  .d-quote.has-media .dk-quote__wrap, .d-chips.has-media .dk-chips__wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .dk-quote__media, .dk-chips__media, .dk-prob__media, .dk-flow__media { height: auto; max-height: none; aspect-ratio: 1.6; flex: none; }
   .dk-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dk-gallery .dk-media { aspect-ratio: .75; flex: none; }
   .dk-chart { height: 260px; }

@@ -192,4 +192,11 @@
 @media (max-width: 760px) {
   .crosshairs--cta { left: var(--gutter); right: var(--gutter); }
   .cta-footer__button { height: 60px; gap: 16px; font-size: 13px; }
+  /* phones: the kicker and title sit in the middle of the screen, the button stays at the bottom */
+  .cta-footer { padding-top: clamp(80px, 12vh, 110px); }
+  .cta-footer__kicker { max-width: 26ch; margin: auto auto clamp(20px, 4vh, 32px); line-height: 1.5; }
+  .cta-footer__title { width: 100%; }
+  .cta-footer__title a { width: 100%; }
+  .cta-footer__title span { text-align: center; }
+  .cta-footer__button { margin-top: auto; }
 }

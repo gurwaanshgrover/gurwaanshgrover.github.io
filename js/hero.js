@@ -141,12 +141,43 @@
     const hx = pivotX;
     const hy = h * 0.4;
 
-    const PER_PIXEL = 2;
-    const data = new Float32Array(count * PER_PIXEL * 10);
+    // Sharpen the face: local contrast (pixel minus its blurred neighbourhood), then
+    // stretch to the full range so glasses, eyes and beard read as real darks
+    const blur = new Float32Array(w * h);
+    const R = 3;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      let sum = 0;
+      let n = 0;
+      for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+        if (!at(x + dx, y + dy)) continue;
+        sum += lum[(y + dy) * w + x + dx];
+        n++;
+      }
+      blur[y * w + x] = n ? sum / n : lum[y * w + x];
+    }
+    const sharp = new Float32Array(w * h);
+    const kept = [];
+    for (let i = 0; i < w * h; i++) {
+      if (!keep[i]) continue;
+      sharp[i] = lum[i] + 1.3 * (lum[i] - blur[i]);
+      kept.push(sharp[i]);
+    }
+    kept.sort((a, b) => a - b);
+    const lo = kept[Math.floor(kept.length * 0.03)];
+    const hi = kept[Math.floor(kept.length * 0.97)];
+    const tone = (i) => clamp01((sharp[i] - lo) / Math.max(hi - lo, 1e-3));
+
+    // the head gets twice the stars, finer and tighter, so the face holds its shape
+    const headEnd = h * 0.44;
+    const reps = (y) => (y < headEnd ? 4 : 2);
+    let total = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (keep[y * w + x]) total += reps(y);
+    const data = new Float32Array(total * 10);
     let o = 0;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let rep = 0; rep < PER_PIXEL; rep++) {
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let rep = 0; rep < reps(y); rep++) {
       if (!keep[y * w + x]) continue;
-      const L = lum[y * w + x];
+      const L = tone(y * w + x);
+      const face = y < headEnd;
       const edge = !at(x + 2, y) || !at(x - 2, y) || !at(x, y + 2) || !at(x, y - 2);
       // rounded body: depth from how far the pixel is from the row's centre line
       const half = Math.max((rowMax[y] - rowMin[y]) / 2, 1);
@@ -166,9 +197,10 @@
       data[o++] = -ly;
       data[o++] = (Math.random() - 0.5) * 0.02;
 
-      const bright = sparkle ? 1 : edge ? 1 : 0.3 + 0.7 * Math.pow(L, 1.2);
+      // darks go properly dark in the face, so features read instead of washing out
+      const bright = sparkle ? 1 : edge ? 1 : face ? 0.06 + 0.94 * Math.pow(L, 1.5) : 0.3 + 0.7 * Math.pow(L, 1.2);
       data[o++] = bright * (0.15 + 0.85 * fade);
-      data[o++] = sparkle ? 3.6 : edge ? 2.6 : 1.7 + 1.4 * L;
+      data[o++] = sparkle ? 3.6 : edge ? (face ? 2 : 2.6) : face ? 1.2 + 1.2 * L : 1.7 + 1.4 * L;
       const dist = Math.hypot(x - hx, y - hy) / h;
       data[o++] = Math.min(0.45, dist * 0.55 + Math.random() * 0.1);
       data[o++] = sparkle ? 1 : edge ? 0.5 : L;
@@ -177,7 +209,7 @@
     figureBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, figureBuf);
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-    figureCount = count * PER_PIXEL;
+    figureCount = total;
     pointsReady = true;
   }
 

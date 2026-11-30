@@ -97,8 +97,11 @@
     // Poster-like frames in the project's brand. Each opens with a slim bar
     // (brand · section · case · slide) and has a tone: dark, light or accent.
     const display = (tag, text, attrs) => { const el = h(`${tag}.dk-display`, attrs); el.innerHTML = rich(text); return el; };
-    const media = (src, alt, cls = 'figure.dk-media', bg) => h(cls, { style: bg ? `--media:${bg}` : null },
-      h('img', { src, alt: alt || '', loading: 'lazy', decoding: 'async' }));
+    // crop {x, y, z}: zoom z× into the point x% y% of the image, to show the part a slide talks about
+    const media = (src, alt, cls = 'figure.dk-media', bg, crop) => h(`${cls}${crop ? '.is-crop' : ''}`, {
+      style: [bg && `--media:${bg}`, crop && `--cx:${crop.x}%;--cy:${crop.y}%;--cz:${crop.z || 1.6}`].filter(Boolean).join(';') || null,
+    }, h('img', { src, alt: alt || '', loading: 'lazy', decoding: 'async' }));
+    const pic = (o, cls) => o.src && media(o.src, o.alt, cls, o.bg, o.crop);
     const tags = (list) => h('ul.dk-tags', null, list.map((t) => h('li', null, t)));
     const initials = (name) => name.split(' ').map((w) => w[0]).slice(0, 2).join('');
 
@@ -143,13 +146,14 @@
               h('div', null,
                 s.kicker && h('p.dk-kicker', null, s.kicker),
                 s.heading && display('h2.dk-title', s.heading),
-                s.text && para('p.dk-body', s.text)),
+                s.text && para('p.dk-body', s.text),
+                pic(s, 'figure.dk-media.dk-prob__media')),
               h('ol.dk-prob__words', null, s.words.map((w, i) => h(`li${i === s.focus ? '.is-focus' : ''}`, null,
                 h('span.dk-display', null, w.w), w.note && h('small', null, w.note))))));
 
         case 'd-stats':
           return make(s.src ? '.has-media' : '',
-            s.src && media(s.src, s.alt, 'figure.dk-media.dk-stats__media', s.bg),
+            pic(s, 'figure.dk-media.dk-stats__media'),
             h('div.dk-stats__body', null,
               title(),
               s.text && para('p.dk-body', s.text),
@@ -163,6 +167,7 @@
             head(),
             h('ol.dk-index', { style: `--cols:${s.cols || Math.min(4, s.items.length)}` }, s.items.map((it, i) =>
               h('li', null,
+                pic(it, 'figure.dk-media.dk-index__media'),
                 h('span.dk-index__n.dk-display', null, it.n || pad(i + 1)),
                 h('strong', null, it.t),
                 it.d && para('p', it.d)))));
@@ -201,8 +206,9 @@
 
         // steps on a line that draws itself in
         case 'd-flow':
-          return make('',
+          return make(s.src ? '.has-media' : '',
             head(),
+            pic(s, 'figure.dk-media.dk-flow__media'),
             h('ol.dk-flow', { style: `--n:${s.steps.length}` }, s.steps.map((st, i) => h('li', null,
               h('span.dk-flow__dot', null, pad(i + 1)),
               h('strong', null, st.t),
@@ -245,22 +251,25 @@
                 s.text && para('p.dk-body', s.text),
                 s.notes && h('ol.dk-notes', null, s.notes.map((n, i) => h('li', null,
                   h('span', null, pad(i + 1)), para('p', n))))),
-              media(s.src, s.alt, `figure.dk-media.dk-screen__media${s.cover ? '.is-cover' : ''}`, s.bg)));
+              media(s.src, s.alt, `figure.dk-media.dk-screen__media${s.cover ? '.is-cover' : ''}`, s.bg, s.crop)));
 
         case 'd-gallery':
           return make('',
             head(),
             h('ul.dk-gallery', { style: `--n:${s.items.length}` }, s.items.map((it, i) => h('li', null,
-              media(it.src, it.alt, 'figure.dk-media', it.bg),
+              media(it.src, it.alt, 'figure.dk-media', it.bg, it.crop),
               h('p', null, h('span', null, pad(i + 1)), it.cap)))));
 
         // big pills: improvements, principles
         case 'd-chips':
-          return make('',
-            s.kicker && h('p.dk-kicker', null, s.kicker),
-            title(),
-            h('ul.dk-chips', null, s.items.map((t) => h('li', null, t))),
-            s.text && para('p.dk-body.dk-chips__text', s.text));
+          return make(s.src ? '.has-media' : '',
+            h('div.dk-chips__wrap', null,
+              h('div', null,
+                s.kicker && h('p.dk-kicker', null, s.kicker),
+                title(),
+                h('ul.dk-chips', null, s.items.map((t) => h('li', null, t))),
+                s.text && para('p.dk-body.dk-chips__text', s.text)),
+              pic(s, 'figure.dk-media.dk-chips__media')));
 
         // colour swatches, the display face and the parts it is built from
         case 'd-system':
@@ -278,10 +287,13 @@
 
         case 'd-quote':
         default:
-          return make('',
-            s.kicker && h('p.dk-kicker', null, s.kicker),
-            display(`p.dk-quote${s.serif ? '.is-serif' : ''}`, s.text),
-            s.by && h('p.dk-quote__by', null, s.by));
+          return make(s.src ? '.has-media' : '',
+            h('div.dk-quote__wrap', null,
+              h('div.dk-quote__text', null,
+                s.kicker && h('p.dk-kicker', null, s.kicker),
+                display(`p.dk-quote${s.serif ? '.is-serif' : ''}`, s.text),
+                s.by && h('p.dk-quote__by', null, s.by)),
+              pic(s, 'figure.dk-media.dk-quote__media')));
       }
     }
 
