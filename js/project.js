@@ -46,6 +46,22 @@
 
   document.title = `${p.title} — Gurwaansh Grover`;
   main.style.setProperty('--accent', p.accent || `hsl(${p.hue}, 70%, 62%)`);
+
+  // Each project's own identity: display face (loaded on demand) and colours
+  const brand = p.brand || {};
+  if (p.brand) {
+    if (brand.font) {
+      document.head.append(h('link', { rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=${brand.font}&display=swap` }));
+    }
+    main.classList.add('cs--brand');
+    const vars = {
+      '--b-font': brand.display, '--b-weight': brand.weight, '--b-stretch': brand.stretch,
+      '--b-case': brand.case, '--b-track': brand.track, '--b-num': brand.num,
+      '--b-dark': brand.dark, '--b-paper': brand.paper, '--b-ink': brand.ink,
+      '--b-on-accent': brand.onAccent, '--b-hi-light': brand.hiLight,
+    };
+    for (const [k, v] of Object.entries(vars)) if (v != null) main.style.setProperty(k, v);
+  }
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Title words slide up from a mask (shared by both layouts)
@@ -57,9 +73,11 @@
   // ---------- Long-form case study that scrolls sideways ----------
   // A tall section holds a sticky stage; vertical scroll slides the track of panels left.
   function renderHorizontal() {
+    // **strong** words take the accent; {{muted}} words fade back
     const rich = (text) => text
       .replace(/[&<>]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]))
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\{\{(.+?)\}\}/g, '<span class="mute">$1</span>');
     const para = (cls, text) => { const el = h(cls); el.innerHTML = rich(text); return el; };
     const label = (text) => h('span.hz-label', null, text);
     const next = list[(index + 1) % list.length];
@@ -75,7 +93,188 @@
     // ---------- Section types for data-driven case studies ----------
     // statement · cards · story · facts · research · problem · persona · split
     // tiers · rules · letters · blocks · image
+    // ---------- Deck slides (types starting with d-) ----------
+    // Poster-like frames in the project's brand. Each opens with a slim bar
+    // (brand · section · case · slide) and has a tone: dark, light or accent.
+    const display = (tag, text, attrs) => { const el = h(`${tag}.dk-display`, attrs); el.innerHTML = rich(text); return el; };
+    const media = (src, alt, cls = 'figure.dk-media', bg) => h(cls, { style: bg ? `--media:${bg}` : null },
+      h('img', { src, alt: alt || '', loading: 'lazy', decoding: 'async' }));
+    const tags = (list) => h('ul.dk-tags', null, list.map((t) => h('li', null, t)));
+    const initials = (name) => name.split(' ').map((w) => w[0]).slice(0, 2).join('');
+
+    function deck(s) {
+      const name = s.label || s.heading || s.type;
+      const bar = h('div.dk-bar', { 'aria-hidden': 'true' },
+        h('span.dk-bar__brand', null, brand.name || p.title),
+        h('span', null, s.label || ''),
+        h('span', null, `Case ${pad(index + 1)}`),
+        h('span.dk-bar__no', null, pad(panels.length + 1)));
+      const make = (extra, ...children) =>
+        panel(`dk.dk--${s.tone || 'dark'}.${s.type}${extra}.hz-frame`, name, bar, ...children);
+      const title = () => s.heading && display('h2.dk-title', s.heading);
+      const head = () => (s.heading || s.text) && h('div.dk-head', null,
+        title(), s.text && para('p.dk-body', s.text));
+
+      switch (s.type) {
+        // a huge wordmark bleeding off the bottom, three short columns above it
+        case 'd-hero':
+          return make('',
+            h('div.dk-hero__cols', null, s.cols.map((t) => para('p', t))),
+            s.tags && tags(s.tags),
+            h('p.dk-hero__word.dk-display', { 'data-fit': '', 'aria-hidden': 'true' }, s.word));
+
+        // meta on the left, a big title and the gist on the right, a strip of screens below
+        case 'd-overview':
+          return make('',
+            h('div.dk-ov', null,
+              h('dl.dk-ov__meta', null, s.meta.map(([k, v]) => h('div', null, h('dt', null, k), h('dd', null, v)))),
+              h('div', null,
+                display('h2.dk-ov__title', s.heading || 'Project overview'),
+                para('p.dk-ov__lead', s.lead),
+                s.text && para('p.dk-body', s.text))),
+            s.src && media(s.src, s.alt, 'figure.dk-media.dk-ov__strip', s.bg));
+
+        // a stack of big words, faded except the one that hurts most
+        case 'd-problem':
+          return make('',
+            h('div.dk-prob', null,
+              h('div', null,
+                s.kicker && h('p.dk-kicker', null, s.kicker),
+                s.heading && display('h2.dk-title', s.heading),
+                s.text && para('p.dk-body', s.text)),
+              h('ol.dk-prob__words', null, s.words.map((w, i) => h(`li${i === s.focus ? '.is-focus' : ''}`, null,
+                h('span.dk-display', null, w.w), w.note && h('small', null, w.note))))));
+
+        case 'd-stats':
+          return make(s.src ? '.has-media' : '',
+            s.src && media(s.src, s.alt, 'figure.dk-media.dk-stats__media', s.bg),
+            h('div.dk-stats__body', null,
+              title(),
+              s.text && para('p.dk-body', s.text),
+              h('ul.dk-stats', null, s.stats.map((st) => h('li', null,
+                h('span.dk-stats__n.dk-display', null, st.n, st.unit && h('sup', null, st.unit)),
+                para('span.dk-stats__l', st.l))))));
+
+        // numbered grid: features, principles, rules
+        case 'd-index':
+          return make('',
+            head(),
+            h('ol.dk-index', { style: `--cols:${s.cols || Math.min(4, s.items.length)}` }, s.items.map((it, i) =>
+              h('li', null,
+                h('span.dk-index__n.dk-display', null, it.n || pad(i + 1)),
+                h('strong', null, it.t),
+                it.d && para('p', it.d)))));
+
+        case 'd-users':
+          return make('',
+            head(),
+            h('ul.dk-users', null, s.people.map((u) => h('li', null,
+              h('span.dk-users__avatar', { 'aria-hidden': 'true' }, u.avatar || initials(u.name)),
+              h('strong', null, u.name),
+              u.role && h('small', null, u.role),
+              u.text && para('p', u.text),
+              u.needs && tags(u.needs)))));
+
+        // one person in depth: who they are, then what they need
+        case 'd-persona':
+          return make('',
+            h('div.dk-persona', null,
+              h('div.dk-persona__card', null,
+                h('span.dk-users__avatar', { 'aria-hidden': 'true' }, s.person.avatar || initials(s.person.name)),
+                display('h2.dk-title', s.person.name),
+                h('small', null, s.person.role),
+                para('p.dk-body', s.person.bio)),
+              h('div.dk-persona__groups', null, s.groups.map((g) => h('div', null,
+                h('p.dk-kicker', null, g.name),
+                h('ul', null, g.items.map((t) => h('li', null, t))))))));
+
+        // steps on a line that draws itself in
+        case 'd-flow':
+          return make('',
+            head(),
+            h('ol.dk-flow', { style: `--n:${s.steps.length}` }, s.steps.map((st, i) => h('li', null,
+              h('span.dk-flow__dot', null, pad(i + 1)),
+              h('strong', null, st.t),
+              st.d && para('p', st.d)))));
+
+        // bars, or a bridge (waterfall) when s.bridge is set; values above `floor` only
+        case 'd-chart': {
+          const floor = s.floor || 0;
+          let run = 0;
+          const rows = s.bars.map((b) => {
+            let lo = floor;
+            let hi = b.v;
+            if (s.bridge && !b.total) { lo = Math.min(run, run + b.v); hi = Math.max(run, run + b.v); run += b.v; }
+            else run = b.v;
+            return { ...b, lo, hi };
+          });
+          const top = s.max || Math.max(...rows.map((r) => r.hi));
+          const y = (v) => ((v - floor) / (top - floor)).toFixed(4);
+          return make(s.bridge ? '.is-bridge' : '',
+            h('div.dk-chartwrap', null,
+              h('div.dk-chartwrap__text', null, title(), s.text && para('p.dk-body', s.text),
+                s.note && h('p.dk-note', null, s.note)),
+              h('div.dk-chart', { role: 'img', 'aria-label': s.alt || s.heading },
+                rows.map((r, i) => h(`div.dk-chart__col${r.total ? '.is-total' : ''}${r.v < 0 ? '.is-neg' : ''}`,
+                  { style: `--b:${y(r.lo)};--h:${(y(r.hi) - y(r.lo)).toFixed(4)};--i:${i}` },
+                  h('div.dk-chart__area', null,
+                    h('span.dk-chart__bar'),
+                    h('b', null, r.show ?? `${s.bridge && !r.total && r.v > 0 ? '+' : ''}${r.v}${s.unit || ''}`)),
+                  h('small', null, r.label))))));
+        }
+
+        // a product screen with numbered call-outs beside it
+        case 'd-screen':
+          return make(s.flip ? '.is-flip' : '',
+            h('div.dk-screen', null,
+              h('div.dk-screen__side', null,
+                s.kicker && h('p.dk-kicker', null, s.kicker),
+                title(),
+                s.text && para('p.dk-body', s.text),
+                s.notes && h('ol.dk-notes', null, s.notes.map((n, i) => h('li', null,
+                  h('span', null, pad(i + 1)), para('p', n))))),
+              media(s.src, s.alt, `figure.dk-media.dk-screen__media${s.cover ? '.is-cover' : ''}`, s.bg)));
+
+        case 'd-gallery':
+          return make('',
+            head(),
+            h('ul.dk-gallery', { style: `--n:${s.items.length}` }, s.items.map((it, i) => h('li', null,
+              media(it.src, it.alt, 'figure.dk-media', it.bg),
+              h('p', null, h('span', null, pad(i + 1)), it.cap)))));
+
+        // big pills: improvements, principles
+        case 'd-chips':
+          return make('',
+            s.kicker && h('p.dk-kicker', null, s.kicker),
+            title(),
+            h('ul.dk-chips', null, s.items.map((t) => h('li', null, t))),
+            s.text && para('p.dk-body.dk-chips__text', s.text));
+
+        // colour swatches, the display face and the parts it is built from
+        case 'd-system':
+          return make('',
+            head(),
+            h('div.dk-sys', null,
+              h('ul.dk-sys__colors', null, s.colors.map((c2) => h('li', { style: `--c:${c2.hex};--on:${c2.on || '#fff'}` },
+                h('strong', null, c2.name), h('small', null, c2.hex.toUpperCase())))),
+              h('div.dk-sys__type', null,
+                h('span.dk-sys__aa.dk-display', { 'aria-hidden': 'true' }, 'Aa'),
+                h('p.dk-sys__alpha.dk-display', { 'aria-hidden': 'true' }, 'ABCDEFGHIJKLM nopqrstuvwxyz 0123456789'),
+                h('strong', null, brand.fontName || ''),
+                s.typeNote && h('small', null, s.typeNote))),
+            s.parts && h('div.dk-sys__parts', null, h('p.dk-kicker', null, 'Components'), tags(s.parts)));
+
+        case 'd-quote':
+        default:
+          return make('',
+            s.kicker && h('p.dk-kicker', null, s.kicker),
+            display('p.dk-quote', s.text),
+            s.by && h('p.dk-quote__by', null, s.by));
+      }
+    }
+
     function renderSection(s) {
+      if (s.type.startsWith('d-')) return deck(s);
       const name = s.label || s.heading || s.caption?.title || s.alt || s.type;
       const head = () => [s.label && label(s.label), s.heading && h('h2.hz-heading', null, s.heading)];
       switch (s.type) {
@@ -183,7 +382,8 @@
           p.links && h('div', null, label('Links'), h('ul', null, p.links.map((l) => h('li', null, h('a', { href: l.href, ...external }, l.label)))))),
         p.prototype && h('a.hz-launch', { href: p.prototype, ...external }, h('i', { 'aria-hidden': 'true' }), 'Open prototype')),
       p.images?.hero && h('figure.hz-media.hz-intro__media', null,
-        h('img', { src: p.images.hero, alt: p.images.heroAlt || `${p.title} home screen on a laptop`, decoding: 'async' })));
+        h('img', { src: p.images.hero, alt: p.images.heroAlt || `${p.title} home screen on a laptop`, decoding: 'async',
+          style: p.images.heroFit ? `object-fit:${p.images.heroFit}` : null })));
 
     if (p.sections) {
       // Data-driven: each entry in p.sections becomes one frame
@@ -296,7 +496,34 @@
     const mq = matchMedia('(max-width: 820px)');
     let max = 0;
     let x = 0;
+    // wordmarks fill their frame's width exactly
+    function fit() {
+      for (const el of track.querySelectorAll('[data-fit]')) {
+        el.style.fontSize = '100px';
+        const room = el.parentElement.clientWidth - parseFloat(getComputedStyle(el.parentElement).paddingLeft) * 2;
+        el.style.fontSize = `${(100 * room) / el.offsetWidth}px`;
+      }
+      // problem words share one size, small enough for the longest to fit beside its note
+      for (const list of track.querySelectorAll('.dk-prob__words')) {
+        const words = [...list.querySelectorAll('.dk-display')];
+        words.forEach((w) => { w.style.fontSize = ''; });
+        let px = parseFloat(getComputedStyle(words[0]).fontSize);
+        const tooWide = () => [...list.children].some((li) => li.scrollWidth > li.clientWidth + 1);
+        for (let i = 0; i < 14 && tooWide(); i++) {
+          px *= 0.92;
+          words.forEach((w) => { w.style.fontSize = `${px}px`; });
+        }
+      }
+      // a wide brand face can push a long title word past its column: step it down
+      titleEl.style.fontSize = '';
+      let size = parseFloat(getComputedStyle(titleEl).fontSize);
+      for (let i = 0; i < 12 && titleEl.scrollWidth > titleEl.clientWidth + 1; i++) {
+        size *= 0.92;
+        titleEl.style.fontSize = `${size}px`;
+      }
+    }
     function layout() {
+      fit();
       if (mq.matches) { section.style.height = ''; track.style.transform = ''; return; }
       max = Math.max(0, track.scrollWidth - window.innerWidth);
       section.style.height = `${max + window.innerHeight}px`;
@@ -326,6 +553,9 @@
     mq.addEventListener('change', layout);
     // images change the track width once they load
     track.querySelectorAll('img').forEach((img) => img.addEventListener('load', layout));
+    // the brand face arrives after first paint
+    document.fonts?.ready.then(layout);
+    document.fonts?.addEventListener('loadingdone', layout);
     layout();
     requestAnimationFrame(frame);
 

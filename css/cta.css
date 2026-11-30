@@ -36,11 +36,22 @@
   left: 0;
   bottom: 0;
   width: auto;
-  min-width: 112.5%;
+  min-width: 140%;
   max-width: none;
   height: 163.8%;
   object-fit: cover;
   object-position: left bottom;
+  /* the clouds drift sideways in slow motion; the travel stays inside the
+     clean part of the photo, so its right edge never comes into view */
+  animation: cta-clouds 80s ease-in-out infinite alternate;
+}
+
+@keyframes cta-clouds {
+  to { transform: translateX(-16%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-footer__clouds img { animation: none; }
 }
 
 /* twinkling stars in the sky (js/cta.js) */
