@@ -43,7 +43,7 @@
   background: var(--dk-bg);
 }
 
-.dk--dark   { --dk-bg: var(--b-dark);  --dk-ink: #fff;           --dk-hi: var(--accent); }
+.dk--dark   { --dk-bg: var(--b-dark);  --dk-ink: #fff;           --dk-hi: color-mix(in srgb, var(--accent) 86%, #fff); }
 .dk--light  { --dk-bg: var(--b-paper); --dk-ink: var(--b-ink);   --dk-hi: var(--b-hi-light); }
 /* the 'accent' tone is a soft tint of the brand, so colour stays calm; the brand hue marks highlights */
 .dk--accent { --dk-bg: var(--b-soft, var(--accent)); --dk-ink: var(--b-ink); --dk-hi: var(--b-hi-light); }
@@ -63,7 +63,7 @@
 .dk strong { font-weight: 600; color: var(--dk-ink); }
 .dk-display strong { font-weight: inherit; color: var(--dk-hi); }
 
-.dk .mute { color: color-mix(in srgb, var(--dk-ink) 28%, transparent); }
+.dk .mute { color: color-mix(in srgb, var(--dk-ink) 44%, transparent); }
 
 /* ---------- shared pieces ---------- */
 
@@ -210,7 +210,7 @@
   border-bottom: 1px solid var(--dk-line);
 }
 
-.dk-prob__words .dk-display { font-size: clamp(28px, min(6.4cqw, 11cqh), 96px); color: color-mix(in srgb, var(--dk-ink) 20%, transparent); }
+.dk-prob__words .dk-display { font-size: clamp(28px, min(6.4cqw, 11cqh), 96px); color: color-mix(in srgb, var(--dk-ink) 46%, transparent); }
 .dk-prob__words .is-focus .dk-display { color: var(--dk-ink); }
 
 .dk-prob__words .is-focus .dk-display::after {
@@ -545,7 +545,9 @@
 
 .dk-sys__colors li:first-child { grid-column: span 2; }
 .dk-sys__colors strong { color: inherit; font-size: clamp(12px, 1.4cqw, 16px); }
-.dk-sys__colors small { font-size: 11px; letter-spacing: .08em; opacity: .7; }
+.dk-sys__colors small { font-size: 11px; letter-spacing: .08em; }
+/* a swatch too mid-toned for white or ink text gets a faint backing behind its labels */
+.dk-sys__colors li.is-low > * { align-self: flex-start; padding: 1px 6px; border-radius: 6px; background: rgba(0, 0, 0, .2); }
 
 .dk-sys__type {
   display: flex;

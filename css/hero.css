@@ -152,7 +152,10 @@
   position: absolute;
   bottom: 28px;
   left: 50%;
-  margin-left: -11px;
+  display: flex;
+  justify-content: center;
+  min-width: 44px;      /* a comfortable target around the slim mouse icon */
+  margin-left: -22px;
 }
 
 .scroll-cue__track {

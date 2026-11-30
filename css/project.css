@@ -284,6 +284,9 @@
 
 .cs-footer__grid div { display: grid; gap: 10px; }
 .cs-footer__grid a { font-size: clamp(15px, 1.3vw, 19px); text-decoration: underline; text-decoration-color: var(--fg-faint); text-underline-offset: 5px; }
+/* links keep their look but get a hit area of at least 24px (WCAG 2.5.8) */
+.cs-footer__grid a,
+.cs-footer__thought > a { display: inline-block; min-height: 24px; padding: 4px 0; }
 .cs-footer__grid a:hover { text-decoration-color: var(--fg); }
 
 .cs-footer__thought {

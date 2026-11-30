@@ -37,14 +37,14 @@
   };
 
   if (!p) {
-    document.title = 'Project not found — Gurwaansh Grover';
+    document.title = 'Project not found · Gurwaansh Grover';
     main.append(h('section.cs-missing', null,
       h('p.cs-label', null, 'Lost in space'),
       h('a.cta', { href: 'index.html#projects' }, h('span.cta__label', null, 'Back to the workspace'))));
     return;
   }
 
-  document.title = `${p.title} — Gurwaansh Grover`;
+  document.title = `${p.title} · Gurwaansh Grover`;
   main.style.setProperty('--accent', p.accent || `hsl(${p.hue}, 70%, 62%)`);
 
   // Each project's own identity: display face (loaded on demand) and colours
@@ -103,6 +103,17 @@
     }, h('img', { src, alt: alt || '', loading: 'lazy', decoding: 'async' }));
     const pic = (o, cls) => o.src && media(o.src, o.alt, cls, o.bg, o.crop);
     const tags = (list) => h('ul.dk-tags', null, list.map((t) => h('li', null, t)));
+    // white or the brand ink, whichever reads better on a swatch (WCAG contrast)
+    const luminance = (hex) => {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const contrast = (a, b) => { const x = luminance(a), y = luminance(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const readableOn = (hex) => {
+      const ink = brand.ink || '#0b0b0d';
+      return contrast(hex, '#ffffff') >= contrast(hex, ink) ? '#ffffff' : ink;
+    };
     const initials = (name) => name.split(' ').map((w) => w[0]).slice(0, 2).join('');
 
     function deck(s) {
@@ -291,7 +302,7 @@
           return make('',
             head(),
             h('div.dk-sys', null,
-              h('ul.dk-sys__colors', null, s.colors.map((c2) => h('li', { style: `--c:${c2.hex};--on:${c2.on || '#fff'}` },
+              h('ul.dk-sys__colors', null, s.colors.map((c2) => h(`li${contrast(c2.hex, readableOn(c2.hex)) < 4.5 ? '.is-low' : ''}`, { style: `--c:${c2.hex};--on:${readableOn(c2.hex)}` },
                 h('strong', null, c2.name), h('small', null, c2.hex.toUpperCase())))),
               h('div.dk-sys__type', null,
                 h('span.dk-sys__aa.dk-display', { 'aria-hidden': 'true' }, 'Aa'),
