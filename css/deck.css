@@ -172,6 +172,24 @@
 .dk-ov__strip { flex: none; height: 30cqh; margin-top: clamp(12px, 3cqh, 28px); }
 .dk-ov__strip img { object-fit: cover; }
 
+/* overview stat cards (instead of a screen strip) */
+.dk-ov__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4cqw; margin: clamp(14px, 3cqh, 30px) 0 0; padding: 0; list-style: none; }
+
+.dk-ov__stats li {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(12px, 2.6cqh, 24px) clamp(14px, 1.8cqw, 24px);
+  border-radius: clamp(10px, 1.4cqw, 20px);
+  color: var(--dk-bg);
+  background: var(--dk-ink);
+}
+
+.dk-ov__stats b { font-family: var(--b-font); font-size: clamp(40px, min(6.4cqw, 13cqh), 110px); font-weight: var(--b-weight); line-height: .8; color: var(--accent); }
+.dk-ov__stats span { max-width: 20ch; font-size: clamp(11px, 1.2cqw, 13px); line-height: 1.4; text-align: right; opacity: .85; }
+
 /* ---------- d-problem ---------- */
 
 .dk-prob { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.7fr); gap: 5cqw; flex: 1; align-items: end; min-height: 0; }
@@ -296,6 +314,36 @@
 .dk-persona__groups ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .dk-persona__groups li { padding: 7px 13px; border-radius: 999px; font-size: clamp(12px, 1.3cqw, 14px); line-height: 1.3; background: var(--dk-tint); }
 
+/* ---------- d-team ---------- */
+
+.dk-team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 3cqw; margin: auto 0 0; padding: 0; list-style: none; }
+
+.dk-team li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 6px 14px;
+  padding: clamp(12px, 2.6cqh, 24px) 0;
+  border-top: 1px solid var(--dk-line);
+}
+
+.dk-team__av {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: max(42px, 8cqh);
+  height: max(42px, 8cqh);
+  border: 1px solid var(--dk-line);
+  border-radius: 50%;
+  font-family: var(--b-font);
+  font-size: max(16px, 3.2cqh);
+  font-weight: var(--b-weight);
+}
+
+.dk-team li.is-me .dk-team__av { border-color: transparent; color: var(--dk-bg); background: var(--dk-hi); }
+.dk-team strong { font-size: clamp(14px, 1.6cqw, 19px); line-height: 1.2; }
+.dk-team p { margin: 0; font-size: clamp(12px, 1.2cqw, 13.5px); line-height: 1.45; color: var(--dk-soft); }
+
 /* ---------- d-flow ---------- */
 
 .dk-flow {
@@ -344,6 +392,9 @@
 .dk-flow li:last-child .dk-flow__dot { color: var(--dk-bg); background: var(--dk-hi); }
 .dk-flow strong { display: block; margin-bottom: 6px; font-size: clamp(14px, 1.75cqw, 22px); line-height: 1.15; }
 .dk-flow p { margin: 0; font-size: clamp(12px, 1.25cqw, 14px); line-height: 1.5; color: var(--dk-soft); }
+.dk-flow .dk-tags { margin-top: 10px; gap: 6px; }
+.dk-flow .dk-tags li { padding: 4px 10px; font-size: 11px; }
+.dk-flow .dk-tags li:first-child { border-color: var(--dk-line); color: inherit; background: none; }
 
 /* ---------- d-chart ---------- */
 
@@ -469,6 +520,8 @@
 
 .d-quote { justify-content: space-between; }
 .dk-quote { max-width: 19ch; margin: auto 0; font-size: clamp(28px, min(5.6cqw, 11cqh), 88px); line-height: 1; }
+/* an interview voice: light italic serif, sentence case */
+.dk-quote.is-serif { max-width: 24ch; font-family: var(--serif); font-size: clamp(28px, min(5cqw, 10cqh), 80px); font-style: italic; font-weight: 300; line-height: 1.04; letter-spacing: -.01em; text-transform: none; }
 .dk-quote__by { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dk-mute); }
 
 /* ---------- Phones: frames grow to their content ---------- */
@@ -496,6 +549,7 @@
   .dk-ov__strip { height: auto; aspect-ratio: 2.2; }
   .dk-prob__words .dk-display { font-size: 40px; }
   .dk-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dk-team, .dk-ov__stats { grid-template-columns: minmax(0, 1fr); }
   .dk-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dk-gallery .dk-media { aspect-ratio: .75; flex: none; }
   .dk-chart { height: 260px; }

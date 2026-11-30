@@ -877,3 +877,6 @@
   .hz-research__meta { margin-top: 12px; }
   .hz-rules__big { font-size: clamp(44px, 11vh, 96px); }
 }
+
+/* a short note about the project (concept names, data) under the next-project link */
+.hz-next__fine { max-width: 52ch; margin-top: 40px; font-size: 12.5px; line-height: 1.6; color: rgba(255, 255, 255, .6); }

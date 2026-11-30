@@ -131,7 +131,9 @@
               h('div', null,
                 display('h2.dk-ov__title', s.heading || 'Project overview'),
                 para('p.dk-ov__lead', s.lead),
-                s.text && para('p.dk-body', s.text))),
+                s.text && para('p.dk-body', s.text),
+                // or a row of stat cards
+                s.strip && h('ul.dk-ov__stats', null, s.strip.map(([n, t]) => h('li', null, h('b', null, n), h('span', null, t)))))),
             s.src && media(s.src, s.alt, 'figure.dk-media.dk-ov__strip', s.bg));
 
         // a stack of big words, faded except the one that hurts most
@@ -175,6 +177,15 @@
               u.text && para('p', u.text),
               u.needs && tags(u.needs)))));
 
+        // the team: initials, role and what each owned; `me` marks the author
+        case 'd-team':
+          return make('',
+            head(),
+            h('ul.dk-team', null, s.people.map((m) => h(`li${m.me ? '.is-me' : ''}`, null,
+              h('span.dk-team__av', { 'aria-hidden': 'true' }, m.initials),
+              h('strong', null, m.role),
+              h('p', null, m.text)))));
+
         // one person in depth: who they are, then what they need
         case 'd-persona':
           return make('',
@@ -195,7 +206,8 @@
             h('ol.dk-flow', { style: `--n:${s.steps.length}` }, s.steps.map((st, i) => h('li', null,
               h('span.dk-flow__dot', null, pad(i + 1)),
               h('strong', null, st.t),
-              st.d && para('p', st.d)))));
+              st.d && para('p', st.d),
+              st.tags && tags(st.tags)))));
 
         // bars, or a bridge (waterfall) when s.bridge is set; values above `floor` only
         case 'd-chart': {
@@ -268,7 +280,7 @@
         default:
           return make('',
             s.kicker && h('p.dk-kicker', null, s.kicker),
-            display('p.dk-quote', s.text),
+            display(`p.dk-quote${s.serif ? '.is-serif' : ''}`, s.text),
             s.by && h('p.dk-quote__by', null, s.by));
       }
     }
@@ -466,7 +478,8 @@
       h('a.hz-next__link', { href: projectUrl(next) },
         h('span.hz-next__title', null, next.title),
         h('span.hz-next__arrow', { 'aria-hidden': 'true' }, '→')),
-      h('a.hz-next__all', { href: 'index.html#projects' }, 'All projects'));
+      h('a.hz-next__all', { href: 'index.html#projects' }, 'All projects'),
+      p.note && h('p.hz-next__fine', null, p.note));
 
     // The cover is a laptop on a flat colour: paint its frame that colour so the
     // whole image can show (object-fit: contain) without visible bars
@@ -501,7 +514,9 @@
       for (const el of track.querySelectorAll('[data-fit]')) {
         el.style.fontSize = '100px';
         const room = el.parentElement.clientWidth - parseFloat(getComputedStyle(el.parentElement).paddingLeft) * 2;
-        el.style.fontSize = `${(100 * room) / el.offsetWidth}px`;
+        // a tall, condensed face could outgrow the frame: keep it to ~60% of the height
+        const tall = el.parentElement.clientHeight * 0.6 / 0.9;
+        el.style.fontSize = `${Math.min((100 * room) / el.offsetWidth, tall || Infinity)}px`;
       }
       // problem words share one size, small enough for the longest to fit beside its note
       for (const list of track.querySelectorAll('.dk-prob__words')) {
