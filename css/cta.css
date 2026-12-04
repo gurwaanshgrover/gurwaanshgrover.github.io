@@ -72,15 +72,9 @@
 
 .cta-footer__title a { display: inline-flex; flex-direction: column; align-items: center; }
 
-/* each line underlined with a bar that draws in on hover */
-.cta-footer__title span {
-  padding-bottom: .06em;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% .06em no-repeat;
-  transition: background-size .6s var(--ease-out);
-}
-
-.cta-footer__title a:hover span { background-size: 0 .06em; background-position: 100% 100%; }
-.cta-footer__title a:hover span + span { transition-delay: .08s; }
+/* hover: the lines glow softly */
+.cta-footer__title span { padding-bottom: .06em; transition: text-shadow .6s ease; }
+.cta-footer__title a:hover span { text-shadow: 0 0 30px rgba(170, 195, 255, .55); }
 
 .cta-footer__button {
   display: inline-flex;

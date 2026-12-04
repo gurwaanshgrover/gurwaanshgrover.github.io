@@ -882,3 +882,146 @@
 
 /* a short note about the project (concept names, data) under the next-project link */
 .hz-next__fine { max-width: 52ch; margin-top: 40px; font-size: 12.5px; line-height: 1.6; color: rgba(255, 255, 255, .6); }
+
+/* ---------- Interactions that explain the work (js/project.js) ---------- */
+
+/* screens tilt a touch toward the pointer and open full size on click */
+.is-zoomable { position: relative; cursor: zoom-in; }
+.is-zoomable img { transition: transform .8s var(--ease-out); }
+.is-zoomable:hover img {
+  transform: perspective(1200px) rotateY(calc(var(--tx, 0) * 4deg)) rotateX(calc(var(--ty, 0) * -4deg)) scale(1.03);
+}
+
+.is-zoomable::after {
+  content: "⤢  Zoom";
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--fg);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .3s ease, transform .4s var(--ease-out);
+  pointer-events: none;
+}
+
+.is-zoomable:hover::after,
+.is-zoomable:focus-visible::after { opacity: 1; transform: none; }
+.is-zoomable:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+
+.cs-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 5vw, 70px);
+  background: rgba(0, 0, 0, .88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  cursor: zoom-out;
+  transition: opacity .35s ease;
+}
+
+.cs-zoom.is-open { opacity: 1; }
+
+.cs-zoom__fig { display: grid; gap: 16px; max-width: 100%; max-height: 100%; margin: 0; }
+
+.cs-zoom__fig img {
+  max-width: min(1500px, 100%);
+  max-height: 80vh;
+  border-radius: 14px;
+  object-fit: contain;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, .6);
+  transform: scale(.94);
+  transition: transform .5s var(--ease-out);
+  cursor: default;
+}
+
+.cs-zoom.is-open .cs-zoom__fig img { transform: none; }
+
+.cs-zoom__fig figcaption { max-width: 70ch; font-size: 14px; font-weight: 300; line-height: 1.5; color: rgba(255, 255, 255, .78); }
+
+.cs-zoom__close {
+  position: absolute;
+  top: 24px;
+  right: var(--gutter);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--bg);
+  background: #e9ebf2;
+}
+
+.cs-zoom__close:hover { background: #e6e8fb; }
+
+/* problem words: the one you point at comes forward */
+.dk-prob__words li { cursor: default; transition: padding .4s var(--ease-out); }
+.dk-prob__words li.is-focus { padding-left: 1cqw; }
+.dk-prob__words .dk-display { transition: color .4s ease; }
+.dk-prob__words small { transition: color .4s ease; }
+.dk-prob__words .is-focus small { color: var(--dk-ink); }
+
+/* steps, numbered items and pills answer the pointer */
+.dk-flow li,
+.dk-index li { transition: transform .5s var(--ease-out); }
+.dk-flow li:hover,
+.dk-index li:hover { transform: translateY(-6px); }
+.dk-flow li:hover .dk-flow__dot { color: var(--dk-bg); background: var(--dk-hi); }
+.dk-flow__dot { transition: color .3s ease, background .3s ease; }
+
+/* the steps light one after another when their slide arrives */
+.hz-panel.is-in .dk-flow li { animation: dk-step .7s var(--ease-out) both; }
+.hz-panel.is-in .dk-flow li:nth-child(2) { animation-delay: .15s; }
+.hz-panel.is-in .dk-flow li:nth-child(3) { animation-delay: .3s; }
+.hz-panel.is-in .dk-flow li:nth-child(4) { animation-delay: .45s; }
+.hz-panel.is-in .dk-flow li:nth-child(5) { animation-delay: .6s; }
+.hz-panel.is-in .dk-flow li:nth-child(6) { animation-delay: .75s; }
+
+@keyframes dk-step {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.cs-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 70px;
+  z-index: 60;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--fg);
+  background: rgba(20, 21, 28, .8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+  transform: translateX(-50%);
+  transition: opacity .6s ease, transform .6s var(--ease-out);
+  pointer-events: none;
+}
+
+.cs-hint.is-gone { opacity: 0; transform: translate(-50%, 10px); }
+
+@media (max-width: 820px) {
+  .cs-hint { display: none; }
+  .is-zoomable::after { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-zoomable:hover img { transform: none; }
+  .hz-panel.is-in .dk-flow li { animation: none; }
+}

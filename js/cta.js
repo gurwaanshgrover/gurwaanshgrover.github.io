@@ -1,6 +1,8 @@
 /* "Let's work together!" footer
  * 1. Faint twinkling stars above the clouds that sway gently with the pointer.
  * 2. "Download my resume" launches a small rocket when clicked.
+ * 3. Holding the pointer down on the footer speeds the clouds up 3×; letting go
+ *    eases them back to their normal drift.
  */
 (() => {
   const footer = document.querySelector('.cta-footer');
@@ -34,10 +36,25 @@
     });
   }
 
+  // ---------- 3 · Press and hold: the clouds rush past ----------
+  const clouds = footer?.querySelector('.cta-footer__clouds');
+  const cloudImg = clouds?.querySelector('img');
+  if (cloudImg && !reduceMotion) {
+    const rate = (r) => {
+      for (const a of cloudImg.getAnimations()) {
+        if (a.updatePlaybackRate) a.updatePlaybackRate(r); else a.playbackRate = r;
+      }
+    };
+    footer.addEventListener('pointerdown', (e) => { if (e.button === 0) { rate(3); footer.classList.add('is-rushing'); } });
+    const release = () => { rate(1); footer.classList.remove('is-rushing'); };
+    addEventListener('pointerup', release);
+    addEventListener('pointercancel', release);
+    addEventListener('blur', release);
+  }
+
   // ---------- 1 · Stars in the sky ----------
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  const clouds = footer.querySelector('.cta-footer__clouds');
 
   let W = 0;
   let H = 0;

@@ -262,23 +262,53 @@
   }
 
   // ---------- Statement: split into words for the scroll animation ----------
+  // The statement is set in three fixed lines (.hero__line); each keeps its words
   const words = [];
   {
-    const text = statement.textContent.trim();
+    const text = statement.textContent.trim().replace(/\s+/g, ' ');
+    const lines = [...statement.querySelectorAll('.hero__line')].map((l) => l.textContent.trim());
     statement.setAttribute('aria-label', text);
     statement.textContent = '';
-    text.split(/\s+/).forEach((w, i) => {
-      const outer = document.createElement('span');
-      outer.className = 'word';
-      outer.setAttribute('aria-hidden', 'true');
-      const inner = document.createElement('span');
-      inner.className = 'word__inner';
-      inner.style.setProperty('--i', i);
-      inner.textContent = w;
-      outer.appendChild(inner);
-      statement.append(outer, ' ');
-      words.push({ el: outer, dx: 0, dy: 0, fadeAt: 0.15 + Math.random() * 0.35 });
+    let i = 0;
+    (lines.length ? lines : [text]).forEach((line) => {
+      const row = document.createElement('span');
+      row.className = 'hero__line';
+      row.setAttribute('aria-hidden', 'true');
+      line.split(/\s+/).forEach((w) => {
+        const outer = document.createElement('span');
+        outer.className = 'word';
+        const inner = document.createElement('span');
+        inner.className = 'word__inner';
+        inner.style.setProperty('--i', i++);
+        inner.textContent = w;
+        outer.appendChild(inner);
+        row.append(outer, ' ');
+        words.push({ el: outer, inner, dx: 0, dy: 0, hot: 0, fadeAt: 0.15 + Math.random() * 0.35 });
+      });
+      statement.append(row);
     });
+  }
+
+  // ---------- Statement: words near the pointer turn bold, shimmer and glow ----------
+  const pointer = { x: -1e4, y: -1e4 };
+  addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { pointer.x = pointer.y = -1e4; });
+  function heatWords(dt, active) {
+    const k = 1 - Math.exp(-dt * 7);
+    const reach = Math.max(140, Math.min(W, H) * 0.2);
+    for (const w of words) {
+      let target = 0;
+      if (active) {
+        const r = w.el.getBoundingClientRect();
+        const d = Math.hypot(pointer.x - (r.left + r.width / 2), (pointer.y - (r.top + r.height / 2)) * 1.6);
+        target = 1 - smooth(reach * 0.25, reach, d);
+      }
+      const hot = w.hot + (target - w.hot) * k;
+      if (Math.abs(hot - w.hot) < 1e-4 && hot === target) continue;
+      w.hot = Math.abs(hot - target) < 0.002 ? target : hot;
+      w.inner.style.setProperty('--hot', w.hot.toFixed(3));
+      w.inner.classList.toggle('is-hot', w.hot > 0.02);
+    }
   }
 
   // Each word's offset from the statement's centre (untransformed layout)
@@ -418,6 +448,7 @@
         statement.style.opacity = '';
         lastScroll = -1;
       }
+      heatWords(dt, introDone && p < 0.12);
       let light = 1;
       if (introDone) {
         // The statement and the moving background fade early so the figure has the stage

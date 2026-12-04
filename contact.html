@@ -7,10 +7,10 @@
   <meta name="description" content="Get in touch with Gurwaansh Grover, interaction designer: email, phone and LinkedIn.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261130222922">
-  <link rel="stylesheet" href="css/contact.css?v=20261130222922">
-  <link rel="stylesheet" href="css/type.css?v=20261130222922">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200..700;1,300..400&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap">
+  <link rel="stylesheet" href="css/base.css?v=20261204203000">
+  <link rel="stylesheet" href="css/contact.css?v=20261204203000">
+  <link rel="stylesheet" href="css/type.css?v=20261204203000">
 </head>
 <body class="is-loaded">
   <canvas id="space" class="space" aria-hidden="true"></canvas>
@@ -80,19 +80,52 @@
     <section class="ct-links" aria-labelledby="ct-links-title">
       <h2 class="ct-links__title" id="ct-links-title"><span>Get in touch</span></h2>
       <div class="ct-intro">
-        <p class="ct-intro__lead">Got a product that needs to <em>make more sense</em>, or an idea still sitting on the launchpad? I design interfaces people understand the first time, from enterprise dashboards that tame complex data to playful mobile experiences. Tell me where you're headed and let's chart the route together.</p>
-        <dl class="ct-intro__facts">
-          <div><dt>Status</dt><dd><i class="ct-live" aria-hidden="true"></i>Available for new missions</dd></div>
-          <div><dt>Response time</dt><dd>Within 24 hours</dd></div>
-          <div><dt>Base</dt><dd>India · working worldwide</dd></div>
-          <div><dt>Speciality</dt><dd>Interaction, UX/UI &amp; product design</dd></div>
-        </dl>
+        <p class="ct-intro__lead">Got a product that needs to <em>make more sense</em>? Tell me where you're headed and let's chart the route together.</p>
+        <!-- quick facts as the site's pills -->
+        <ul class="ct-chips" aria-label="At a glance">
+          <li class="ct-chip ct-chip--live"><i class="ct-live" aria-hidden="true"></i>Available for new missions</li>
+          <li class="ct-chip">Replies within 24 hours</li>
+          <li class="ct-chip">India · working worldwide</li>
+          <li class="ct-chip">Interaction, UX/UI &amp; product</li>
+        </ul>
       </div>
-      <ul class="ct-rows">
-        <li><a class="ct-row" href="mailto:groverkhush.2002@gmail.com"><span class="ct-row__label">Email</span><span class="ct-row__value">groverkhush.2002@gmail.com</span><svg class="ct-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
-        <li><a class="ct-row" href="tel:+918307647284"><span class="ct-row__label">Phone</span><span class="ct-row__value">+91 830764 7284</span><svg class="ct-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
-        <li><a class="ct-row" href="https://www.linkedin.com/in/gurwaanshgrover" target="_blank" rel="noopener"><span class="ct-row__label">LinkedIn</span><span class="ct-row__value">in/gurwaanshgrover</span><svg class="ct-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>
-        <li><a class="ct-row" href="assets/Gurwaansh_Grover_CV.pdf" download><span class="ct-row__label">Resume</span><span class="ct-row__value">Download CV</span><svg class="ct-row__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a></li>
+
+      <!-- the channels: cards that follow the pointer with a soft light (js/contact.js) -->
+      <ul class="ct-cards">
+        <li class="ct-card" style="--c:#8fb0ff">
+          <a class="ct-card__link" href="mailto:groverkhush.2002@gmail.com">
+            <span class="ct-card__label"><i aria-hidden="true"></i>Email</span>
+            <span class="ct-card__value">groverkhush.2002<wbr>@gmail.com</span>
+            <span class="ct-card__note">Best for briefs and roles</span>
+          </a>
+          <button class="ct-card__copy" type="button" data-copy="groverkhush.2002@gmail.com">Copy</button>
+          <span class="ct-card__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
+        </li>
+        <li class="ct-card" style="--c:#5cf0a1">
+          <a class="ct-card__link" href="tel:+918307647284">
+            <span class="ct-card__label"><i aria-hidden="true"></i>Phone</span>
+            <span class="ct-card__value">+91 830764 7284</span>
+            <span class="ct-card__note">Calls, India time (IST)</span>
+          </a>
+          <button class="ct-card__copy" type="button" data-copy="+91 8307647284">Copy</button>
+          <span class="ct-card__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
+        </li>
+        <li class="ct-card" style="--c:#3d5afe">
+          <a class="ct-card__link" href="https://www.linkedin.com/in/gurwaanshgrover" target="_blank" rel="noopener">
+            <span class="ct-card__label"><i aria-hidden="true"></i>LinkedIn</span>
+            <span class="ct-card__value">in/gurwaanshgrover</span>
+            <span class="ct-card__note">Work history and updates</span>
+          </a>
+          <span class="ct-card__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
+        </li>
+        <li class="ct-card" style="--c:#c9b8ff">
+          <a class="ct-card__link" href="assets/Gurwaansh_Grover_CV.pdf" download>
+            <span class="ct-card__label"><i aria-hidden="true"></i>Resume</span>
+            <span class="ct-card__value">Download CV</span>
+            <span class="ct-card__note">PDF, ready to share</span>
+          </a>
+          <span class="ct-card__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></span>
+        </li>
       </ul>
       <footer class="ct-links__foot">
         <span>gurwaanshgrover.github.io</span>
@@ -102,12 +135,12 @@
     </section>
   </main>
 
-  <script src="js/space.js?v=20261130222922"></script>
-  <script src="js/contact.js?v=20261130222922"></script>
-  <script src="js/transitions.js?v=20261130222922"></script>
-  <script src="js/nav.js?v=20261130222922"></script>
-  <script src="js/sound.js?v=20261130222922"></script>
-  <script src="js/aura.js?v=20261130222922"></script>
-  <script src="js/cursor.js?v=20261130222922"></script>
+  <script src="js/space.js?v=20261204203000"></script>
+  <script src="js/contact.js?v=20261204203000"></script>
+  <script src="js/transitions.js?v=20261204203000"></script>
+  <script src="js/nav.js?v=20261204203000"></script>
+  <script src="js/sound.js?v=20261204203000"></script>
+  <script src="js/aura.js?v=20261204203000"></script>
+  <script src="js/cursor.js?v=20261204203000"></script>
 </body>
 </html>

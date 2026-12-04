@@ -61,7 +61,7 @@ main { position: relative; z-index: 10; }
   left: var(--x);
   top: var(--y);
   transform: translate(-50%, -50%) translate(calc(var(--mx) * 18px), calc(var(--my) * 12px));
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1;
   letter-spacing: .3em;
   text-transform: uppercase;

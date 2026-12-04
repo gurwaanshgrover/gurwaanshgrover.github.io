@@ -60,26 +60,48 @@
   position: absolute;
   top: 46%;
   left: 50%;
-  width: min(1180px, calc(100% - 2 * var(--gutter)));
+  width: calc(100% - 2 * var(--gutter));
   margin: 0;
   transform: translate(-50%, -50%);
   transform-origin: 50% 50%;
-  font-size: clamp(26px, 3.7vw, 64px);
+  font-size: clamp(15px, 3.9vw, 70px);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.12;
   letter-spacing: -.01em;
   text-align: center;
   text-transform: uppercase;
-  text-wrap: balance;
   text-shadow: 0 0 40px rgba(0, 0, 0, .8);
   pointer-events: none;
   will-change: transform, filter;
 }
 
+/* exactly three lines, never re-wrapped */
+.hero__line { display: block; white-space: nowrap; }
+
 /* Words are split by hero.js: each one is moved and faded by the scroll. The whole
    statement's entrance (in large and blurred, settling to size) is driven by hero.js too. */
 .word { display: inline-block; will-change: transform, opacity; }
-.word__inner { display: inline-block; }
+.word__inner { --hot: 0; display: inline-block; }
+
+/* near the pointer (--hot 0 → 1): the word thickens, a pale-blue shimmer
+   sweeps across it and it gives off a soft glow */
+.word__inner.is-hot {
+  font-weight: calc(300 + var(--hot) * 350);
+  color: transparent;
+  background: linear-gradient(100deg,
+    #fff 30%, color-mix(in srgb, #9fbcff calc(var(--hot) * 100%), #fff) 46%,
+    #fff 50%, color-mix(in srgb, #c9b8ff calc(var(--hot) * 100%), #fff) 56%, #fff 72%) 0 0 / 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 0 calc(var(--hot) * 16px) rgba(143, 176, 255, calc(var(--hot) * .85)));
+  animation: word-shimmer 1.8s linear infinite;
+}
+
+@keyframes word-shimmer {
+  from { background-position: 100% 0; }
+  to   { background-position: -60% 0; }
+}
 
 /* ---------- Resume CTA (in the nav) ---------- */
 
@@ -184,7 +206,7 @@
 
 @media (max-width: 720px) {
   /* below the face, over the shoulders, so the portrait reads first */
-  .hero__statement { top: 80%; font-size: clamp(19px, 5.6vw, 26px); }
+  .hero__statement { top: 80%; font-size: clamp(13px, 4.3vw, 26px); }
   .cta { padding: 9px; }
   .cta__label { display: none; }
 }

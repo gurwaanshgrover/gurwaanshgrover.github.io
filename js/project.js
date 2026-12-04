@@ -614,9 +614,95 @@
 
     // Panels reveal as they slide into view (or scroll up on phones)
     const hio = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); hio.unobserve(e.target); }
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); countStats(e.target); hio.unobserve(e.target); }
     }, { threshold: 0.15 });
     panels.forEach((el) => hio.observe(el));
+
+    // ---------- Interactions that explain the work ----------
+    // 1 · Big numbers count up when their slide arrives
+    function countStats(el) {
+      if (reduceMotion) return;
+      for (const n of el.querySelectorAll('.dk-stats__n')) {
+        const node = [...n.childNodes].find((c) => c.nodeType === 3 && /\d/.test(c.textContent));
+        const m = node?.textContent.match(/^(\D*)([\d.,]+)(.*)$/);
+        if (!m) continue;
+        const end = parseFloat(m[2].replace(/,/g, ''));
+        const decimals = (m[2].split('.')[1] || '').length;
+        const start = performance.now();
+        const tick = (now) => {
+          const t = Math.min(1, (now - start) / 1400);
+          const v = end * (1 - Math.pow(1 - t, 3));
+          node.textContent = m[1] + v.toLocaleString('en', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + m[3];
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }
+
+    // 2 · The problem words: point at one to bring it forward with its note
+    for (const list of track.querySelectorAll('.dk-prob__words')) {
+      const items = [...list.children];
+      const base = items.findIndex((li) => li.classList.contains('is-focus'));
+      const focus = (k) => items.forEach((li, j) => li.classList.toggle('is-focus', j === k));
+      items.forEach((li, k) => li.addEventListener('pointerenter', () => focus(k)));
+      list.addEventListener('pointerleave', () => focus(base));
+    }
+
+    // 3 · Any screen opens full size, with what it shows written beneath it
+    const box = h('div.cs-zoom', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Screen, full size', hidden: '' },
+      h('button.cs-zoom__close', { type: 'button', 'aria-label': 'Close' }, '×'),
+      h('figure.cs-zoom__fig', null, h('img', { alt: '' }), h('figcaption')));
+    document.body.append(box);
+    const boxImg = box.querySelector('img');
+    const boxCap = box.querySelector('figcaption');
+    let lastFocus = null;
+    const closeBox = () => {
+      box.classList.remove('is-open');
+      setTimeout(() => { box.hidden = true; }, 350);
+      lastFocus?.focus();
+    };
+    box.addEventListener('click', (e) => { if (e.target !== boxImg) closeBox(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) closeBox(); });
+    for (const fig of track.querySelectorAll('.dk-media, .hz-media')) {
+      const img = fig.querySelector('img');
+      if (!img) continue;
+      fig.classList.add('is-zoomable');
+      fig.tabIndex = 0;
+      fig.setAttribute('role', 'button');
+      fig.setAttribute('aria-label', `View full size: ${img.alt || 'screen'}`);
+      const show = () => {
+        lastFocus = fig;
+        boxImg.src = img.currentSrc || img.src;
+        boxImg.alt = img.alt;
+        boxCap.textContent = img.alt;
+        box.hidden = false;
+        requestAnimationFrame(() => box.classList.add('is-open'));
+        box.querySelector('.cs-zoom__close').focus();
+      };
+      fig.addEventListener('click', show);
+      fig.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+      // a gentle tilt toward the pointer
+      fig.addEventListener('pointermove', (e) => {
+        const r = fig.getBoundingClientRect();
+        fig.style.setProperty('--tx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        fig.style.setProperty('--ty', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      });
+      fig.addEventListener('pointerleave', () => { fig.style.setProperty('--tx', 0); fig.style.setProperty('--ty', 0); });
+    }
+
+    // 4 · Arrow keys step from slide to slide
+    addEventListener('keydown', (e) => {
+      if (!box.hidden || mq.matches || !/^Arrow(Left|Right)$/.test(e.key)) return;
+      if (e.target.closest('input, textarea')) return;
+      e.preventDefault();
+      const step = window.innerWidth * (e.key === 'ArrowRight' ? 1 : -1);
+      window.scrollBy({ top: step * 0.9, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+
+    // 5 · A first-time hint that fades once you start moving
+    const hint = h('p.cs-hint', { 'aria-hidden': 'true' }, 'Scroll to travel · click any screen to zoom · ← → keys');
+    section.append(hint);
+    addEventListener('scroll', () => { if (scrollY > 200) hint.classList.add('is-gone'); }, { passive: true });
   }
 
   if (p.layout === 'horizontal') {
