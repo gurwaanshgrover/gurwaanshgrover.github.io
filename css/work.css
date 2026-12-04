@@ -227,7 +227,7 @@
   align-items: center;
   gap: 10px;
   margin: 0 0 10px;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--fg-dim);
@@ -245,16 +245,16 @@
 
 .orbit__title {
   margin: 0;
-  font-size: clamp(30px, 4vw, 64px);
+  font-size: clamp(26px, 2.8vw, 44px);
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.1;
   letter-spacing: -.03em;
 }
 
 .orbit__line {
   max-width: 52ch;
   margin: 12px 0 0;
-  font-size: clamp(14px, 1.05vw, 16px);
+  font-size: 16px;
   font-weight: 300;
   line-height: 1.55;
   color: rgba(255, 255, 255, .74);

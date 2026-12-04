@@ -534,7 +534,7 @@
   position: absolute;
   top: clamp(14px, 6cqw, 26px);
   left: clamp(14px, 6cqw, 26px);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: .16em;
   color: var(--fg-dim);
@@ -545,7 +545,7 @@
   position: absolute;
   left: 50%;
   bottom: clamp(20px, 4vh, 32px);
-  font-size: clamp(14px, 1.3vw, 20px);
+  font-size: clamp(13px, 1.05vw, 16px);
   font-weight: 500;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -572,19 +572,19 @@
 
 .cap__title {
   margin: 0;
-  font-size: clamp(26px, 8cqw, 64px);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -.02em;
+  font-size: clamp(22px, 5cqw, 38px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.01em;
 }
 
 .cap__line {
   max-width: 34ch;
   margin: .7em 0 0;
-  font-size: clamp(14px, 2.4cqw, 18px);
-  font-weight: 300;
+  font-size: 16px;
+  font-weight: 400;
   line-height: 1.5;
-  color: rgba(255, 255, 255, .82);
+  color: rgba(255, 255, 255, .86);
 }
 
 .cap__steps {
@@ -601,11 +601,11 @@
   display: flex;
   align-items: baseline;
   gap: 10px;
-  font-size: clamp(13px, 2cqw, 16px);
+  font-size: 15px;
   letter-spacing: .02em;
 }
 
-.cap__steps b { font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--nebula); }
+.cap__steps b { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--nebula); }
 
 /* the steps arrive one after another */
 .cap.is-open .cap__steps li { animation: cap-step .6s var(--ease-out) both; }
@@ -651,7 +651,7 @@
   .cap__no { top: 50%; margin-top: -7px; }
   .cap.is-open .cap__no { top: 18px; margin-top: 0; }
   .cap__name { left: 56px; bottom: 50%; writing-mode: horizontal-tb; transform: translateY(50%); }
-  .cap__title { font-size: clamp(26px, 7cqw, 40px); }
+  .cap__title { font-size: clamp(22px, 6cqw, 30px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

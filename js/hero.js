@@ -289,6 +289,10 @@
     });
   }
 
+  // the number of case studies, straight from js/projects.js
+  const count = hero.querySelector('[data-project-count]');
+  if (count && window.PROJECTS) count.textContent = window.PROJECTS.length;
+
   // ---------- Statement: words near the pointer turn bold, shimmer and glow ----------
   const pointer = { x: -1e4, y: -1e4 };
   addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
@@ -449,6 +453,8 @@
         lastScroll = -1;
       }
       heatWords(dt, introDone && p < 0.12);
+      // the corner facts leave as soon as the scroll starts
+      hero.style.setProperty('--away', Math.min(1, p * 5).toFixed(3));
       let light = 1;
       if (introDone) {
         // The statement and the moving background fade early so the figure has the stage

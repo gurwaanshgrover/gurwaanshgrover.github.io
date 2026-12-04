@@ -86,7 +86,7 @@
     o.fillStyle = '#fff';
     o.textAlign = 'center';
     o.textBaseline = 'middle';
-    o.font = `600 ${f.h}px Barlow, system-ui, sans-serif`;
+    o.font = `600 ${f.h}px Montserrat, system-ui, sans-serif`;
     o.fillText(text, ow / 2, oh / 2);
     const data = o.getImageData(0, 0, ow, oh).data;
     const step = mobile() ? 4 : 5;

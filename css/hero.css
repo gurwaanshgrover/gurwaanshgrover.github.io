@@ -58,13 +58,13 @@
 
 .hero__statement {
   position: absolute;
-  top: 46%;
+  top: 76%;
   left: 50%;
   width: calc(100% - 2 * var(--gutter));
   margin: 0;
   transform: translate(-50%, -50%);
   transform-origin: 50% 50%;
-  font-size: clamp(15px, 3.9vw, 70px);
+  font-size: clamp(26px, 4.2vw, 68px);
   font-weight: 400;
   line-height: 1.12;
   letter-spacing: -.01em;
@@ -75,7 +75,7 @@
   will-change: transform, filter;
 }
 
-/* exactly three lines, never re-wrapped */
+/* set line by line, never re-wrapped */
 .hero__line { display: block; white-space: nowrap; }
 
 /* Words are split by hero.js: each one is moved and faded by the scroll. The whole
@@ -86,7 +86,7 @@
 /* near the pointer (--hot 0 → 1): the word thickens, a pale-blue shimmer
    sweeps across it and it gives off a soft glow */
 .word__inner.is-hot {
-  font-weight: calc(400 + var(--hot) * 300);
+  font-weight: calc(300 + var(--hot) * 350);
   color: transparent;
   background: linear-gradient(100deg,
     #fff 30%, color-mix(in srgb, #9fbcff calc(var(--hot) * 100%), #fff) 46%,
@@ -102,6 +102,50 @@
   from { background-position: 100% 0; }
   to   { background-position: -60% 0; }
 }
+
+/* ---------- The facts in the corners ---------- */
+
+.hero__meta {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(26px, 5vh, 44px);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  opacity: calc(1 - var(--away, 0));
+  pointer-events: none;
+}
+
+.hero__who { display: grid; gap: 6px; margin: 0; }
+.hero__who b { font-size: 15px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.hero__who span { font-size: 13px; letter-spacing: .04em; color: var(--fg-dim); }
+
+.hero__facts {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  letter-spacing: .04em;
+  color: var(--fg-dim);
+}
+
+.hero__facts li { display: flex; align-items: center; gap: 8px; }
+
+.hero__live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5cf0a1;
+  box-shadow: 0 0 0 0 rgba(92, 240, 161, .6);
+  animation: hero-live 2s ease-out infinite;
+}
+
+@keyframes hero-live { to { box-shadow: 0 0 0 9px rgba(92, 240, 161, 0); } }
 
 /* ---------- Resume CTA (in the nav) ---------- */
 
@@ -206,7 +250,10 @@
 
 @media (max-width: 720px) {
   /* below the face, over the shoulders, so the portrait reads first */
-  .hero__statement { top: 80%; font-size: clamp(13px, 4.3vw, 26px); }
+  .hero__statement { top: 74%; font-size: clamp(20px, 6.4vw, 30px); }
+  .hero__meta { bottom: 84px; }
+  .hero__facts { display: none; }
+  .hero__who { width: 100%; justify-items: center; text-align: center; }
   .cta { padding: 9px; }
   .cta__label { display: none; }
 }
