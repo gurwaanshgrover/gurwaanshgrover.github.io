@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200..700;1,300..400&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261205002500">
-  <link rel="stylesheet" href="css/loader.css?v=20261205002500">
-  <link rel="stylesheet" href="css/hero.css?v=20261205002500">
-  <link rel="stylesheet" href="css/work.css?v=20261205002500">
-  <link rel="stylesheet" href="css/about.css?v=20261205002500">
-  <link rel="stylesheet" href="css/cta.css?v=20261205002500">
-  <link rel="stylesheet" href="css/type.css?v=20261205002500">
+  <link rel="stylesheet" href="css/base.css?v=20261205004000">
+  <link rel="stylesheet" href="css/loader.css?v=20261205004000">
+  <link rel="stylesheet" href="css/hero.css?v=20261205004000">
+  <link rel="stylesheet" href="css/work.css?v=20261205004000">
+  <link rel="stylesheet" href="css/about.css?v=20261205004000">
+  <link rel="stylesheet" href="css/cta.css?v=20261205004000">
+  <link rel="stylesheet" href="css/type.css?v=20261205004000">
 </head>
 <body>
 
@@ -84,28 +84,8 @@
         <h2 class="work__title" id="work-title">Featured Work</h2>
         <p class="work__intro">A selection of enterprise AI platforms, product and service design stories, built to make complex things make sense.</p>
       </header>
-      <!-- The projects as tiles round a ring that turns with the scroll; the tile at the
-           top is described in the middle. A tile opens through a zooming mask (js/work.js) -->
-      <div class="orbit">
-        <div class="orbit__stage">
-          <div class="orbit__wheel">
-            <ul class="orbit__ring"></ul>
-            <div class="orbit__info" aria-live="polite">
-              <p class="orbit__tags"></p>
-              <h3 class="orbit__title"></h3>
-              <a class="orbit__open" href="#">
-                <span>View case study</span>
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
-              </a>
-            </div>
-          </div>
-          <div class="orbit__nav">
-            <button class="orbit__btn" type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
-            <p class="orbit__hint">Scroll to spin</p>
-            <button class="orbit__btn" type="button" data-step="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
-          </div>
-        </div>
-      </div>
+      <!-- Cards are rendered from js/projects.js by js/work.js -->
+      <ul class="work__grid"></ul>
     </section>
 
     <!-- ===================== About: manifesto ===================== -->
@@ -427,20 +407,20 @@
     <p class="loader__caption">Loading</p>
   </div>
 
-  <script src="js/projects.js?v=20261205002500"></script>
-  <script src="js/space.js?v=20261205002500"></script>
-  <script src="js/loader.js?v=20261205002500"></script>
-  <script src="js/portrait.js?v=20261205002500"></script>
-  <script src="js/portrait-mask.js?v=20261205002500"></script>
-  <script src="js/hero.js?v=20261205002500"></script>
-  <script src="js/work.js?v=20261205002500"></script>
-  <script src="js/about.js?v=20261205002500"></script>
-  <script src="js/constellation.js?v=20261205002500"></script>
-  <script src="js/cta.js?v=20261205002500"></script>
-  <script src="js/transitions.js?v=20261205002500"></script>
-  <script src="js/nav.js?v=20261205002500"></script>
-  <script src="js/sound.js?v=20261205002500"></script>
-  <script src="js/aura.js?v=20261205002500"></script>
-  <script src="js/cursor.js?v=20261205002500"></script>
+  <script src="js/projects.js?v=20261205004000"></script>
+  <script src="js/space.js?v=20261205004000"></script>
+  <script src="js/loader.js?v=20261205004000"></script>
+  <script src="js/portrait.js?v=20261205004000"></script>
+  <script src="js/portrait-mask.js?v=20261205004000"></script>
+  <script src="js/hero.js?v=20261205004000"></script>
+  <script src="js/work.js?v=20261205004000"></script>
+  <script src="js/about.js?v=20261205004000"></script>
+  <script src="js/constellation.js?v=20261205004000"></script>
+  <script src="js/cta.js?v=20261205004000"></script>
+  <script src="js/transitions.js?v=20261205004000"></script>
+  <script src="js/nav.js?v=20261205004000"></script>
+  <script src="js/sound.js?v=20261205004000"></script>
+  <script src="js/aura.js?v=20261205004000"></script>
+  <script src="js/cursor.js?v=20261205004000"></script>
 </body>
 </html>
