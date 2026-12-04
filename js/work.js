@@ -59,7 +59,23 @@
     const bg = !p.cover && p.card?.bg ? p.card.bg : '#0d0d10';
     const face = document.createElement('span');
     face.className = 'orbit__face';
-    face.style.background = src ? `center / cover no-repeat url("${src}"), ${bg}` : bg;
+    // the cover is scaled to fit its laptop inside the circle; the rest of the
+    // circle takes the cover's own background colour (read from its corner)
+    face.style.background = src ? `center / 104% auto no-repeat url("${src}"), ${bg}` : bg;
+    if (src) {
+      const probe = new Image();
+      probe.onload = () => {
+        try {
+          const cv = document.createElement('canvas');
+          cv.width = cv.height = 1;
+          const cx = cv.getContext('2d');
+          cx.drawImage(probe, 0, 0, probe.naturalWidth || 1600, probe.naturalHeight || 1000, -2, -2, 160, 100);
+          const [r, g, b] = cx.getImageData(0, 0, 1, 1).data;
+          face.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+        } catch (e) { /* the default dark stays */ }
+      };
+      probe.src = src;
+    }
     a.appendChild(face);
     li.appendChild(a);
     ring.appendChild(li);
@@ -83,7 +99,7 @@
   // R: the ring's radius; the camera (perspective P) sits behind its centre by BACK·R,
   // so the middle card is far enough to be whole and its neighbours curve in beside it
   const BACK = 0.6;
-  const ASPECT = 1.6;      // tile width / height: the covers' own shape, so laptops show whole
+  const ASPECT = 1;        // round tiles
   let R = 1000;
   let P = 600;
   let W = 0;
@@ -96,7 +112,7 @@
     P = W * (mobile ? 1.25 : 0.65);
     // the tiles all but fill the ring, leaving a thin gap; as tall as the band
     // allows (the side tiles, about 1.23R away, are the tallest)
-    const cw = Math.min(R * 0.84, (view.clientHeight * 0.95 * ASPECT * 1.23 * R) / P);
+    const cw = Math.min(R * 0.8, (view.clientHeight * 0.82 * ASPECT * 1.23 * R) / P);
     view.style.perspective = `${P}px`;
     ring.style.setProperty('--cw', `${cw}px`);
     ring.style.setProperty('--ch', `${cw / ASPECT}px`);

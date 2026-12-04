@@ -1,26 +1,35 @@
 /* ---------- Typography (loaded last on every page) ----------
- * Poster style: thin, wide geometric capitals for display (Montserrat Light),
- * a swash script for accent words (Pinyon Script) and a light italic serif
- * for asides and quotes (Cormorant Garamond).
+ * Mission-control clean, in the spirit of SpaceX: one DIN-style face (Barlow)
+ * throughout. Headings are bold capitals at moderate sizes with a little
+ * tracking; labels are small, medium-weight capitals; body copy is plain and
+ * calm at 16px. A swash script (Pinyon Script) and a light italic serif
+ * (Cormorant Garamond) stay for the odd accent word and quote.
  */
 
 :root {
-  --font: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Montserrat", system-ui, sans-serif;
+  --font: "Barlow", "D-DIN", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Barlow", "Helvetica Neue", Arial, sans-serif;
   --script: "Pinyon Script", "Snell Roundhand", cursive;
   --serif: "Cormorant Garamond", Georgia, serif;
 }
 
-body { font-weight: 400; }
+body { font-weight: 400; letter-spacing: .01em; }
 
-/* small labels: the poster's tiny, airy captions */
+/* small labels: medium-weight capitals, tracked out */
 [class*="__label"],
 [class*="__kicker"],
+[class*="__intro"],
+[class*="__tags"],
+[class*="__dates"],
+[class*="__hint"],
 .hz-details dt,
 .stats dt,
-.cs-meta dt { letter-spacing: .16em; }
+.cs-meta dt {
+  font-weight: 500;
+  letter-spacing: .12em;
+}
 
-/* ---------- Display: thin wide capitals ---------- */
+/* ---------- Display: bold capitals ---------- */
 
 .hero__statement,
 .manifesto__title,
@@ -34,29 +43,78 @@ body { font-weight: 400; }
 .hz-heading,
 .hz-next__title,
 .xp__title,
+.caps__title,
+.awards__title,
 .ab-hero__word,
 .ab-scene__left,
 .ab-scene__right {
-  font-weight: 300;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
-.hero__statement { font-weight: 300; letter-spacing: .01em; }
+/* the hero statement stays lighter, so the words that turn bold under the pointer stand out */
+.hero__statement { font-weight: 400; letter-spacing: .02em; }
+
+/* section titles: bold, moderate, no longer page-filling */
 .manifesto__title,
 .work__title,
-.ab-expertise__title { font-size: clamp(44px, 8.2vw, 148px); letter-spacing: -.03em; }
-.cs-hero__title { font-size: clamp(38px, 7vw, 116px); letter-spacing: -.025em; }
-.hz-heading { font-size: clamp(28px, 3.1vw, 56px); letter-spacing: -.015em; }
-.cta-footer__title { font-size: clamp(44px, 7.6vw, 138px); letter-spacing: -.03em; }
-.ct-links__title { font-weight: 300; }
-/* the roles beside the helmet: a little heavier so they hold their own over the photo */
+.xp__title,
+.ab-expertise__title {
+  font-size: clamp(40px, 5.2vw, 80px);
+  line-height: 1;
+  letter-spacing: .01em;
+}
+
+.caps__title,
+.awards__title { font-size: clamp(34px, 4.2vw, 64px); line-height: 1; letter-spacing: .01em; }
+.cs-hero__title { font-size: clamp(36px, 5.4vw, 84px); letter-spacing: .01em; }
+.hz-heading { font-size: clamp(26px, 2.8vw, 48px); letter-spacing: .01em; }
+.cta-footer__title { font-size: clamp(44px, 7vw, 120px); line-height: 1; letter-spacing: .01em; }
 .ab-hero__word { font-weight: 600; text-shadow: 0 0 24px rgba(0, 0, 0, .6); }
+
+/* the section intros beside a title: small tracked capitals */
+.work__intro,
+.xp__intro { font-size: 13px; line-height: 1.6; }
+
+/* titles of items inside sections */
+.orbit__title,
+.xp-item__company,
+.cap__title,
+.ct-card__value,
+.orbit-zoom__title {
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+.orbit__title,
+.cap__title { text-transform: uppercase; }
+.orbit__title { font-size: clamp(28px, 3.2vw, 48px); }
+.xp-item__company { font-size: clamp(28px, 3.6vw, 56px); }
+
+/* body copy: plain and readable */
+.manifesto__lead { font-size: clamp(18px, 1.6vw, 24px); font-weight: 400; line-height: 1.45; }
+.manifesto__text,
+.orbit__line,
+.cap__line,
+.ct-intro__lead,
+.xp-item__points { font-size: 16px; font-weight: 400; line-height: 1.6; }
+
+/* buttons and pills: small bold capitals */
+.nav__pill,
+.nav__round,
+.orbit__open,
+.cta-footer__button,
+.ct-chip,
+.ct-card__copy { font-weight: 600; letter-spacing: .1em; }
+
+.menu__link { font-weight: 600; letter-spacing: .04em; }
 
 /* ---------- Accents: a swash script set into the capitals ---------- */
 
 .ab-scene em,
 .ct-view__title em,
-.cta-footer__title span + span {
+.cta-footer__title span + span,
+.caps__title em {
   font-family: var(--script);
   font-style: normal;
   font-weight: 400;

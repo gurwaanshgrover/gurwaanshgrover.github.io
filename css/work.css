@@ -126,20 +126,20 @@
 .orbit__face {
   position: absolute;
   inset: 0;
-  border-radius: 8px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, .6);
+  border-radius: 50%;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .08);
   filter: brightness(calc(var(--lit, 1) * var(--boost, 1))) blur(var(--blur, 0px));
   transition: filter .5s ease;
 }
 
-/* pointing at the middle card lifts it toward you */
-.orbit__card.is-focus.is-hover .orbit__body { --boost: 1.1; transform: translateZ(60px); }
+/* pointing at any tile makes it grow toward you */
+.orbit__card.is-hover .orbit__body { --boost: 1.12; transform: translateZ(50px) scale(1.1); }
 .orbit__card.is-picked .orbit__body { --boost: 1.3; animation: orbit-pick .45s var(--ease-out) forwards; }
 
 @keyframes orbit-pick {
-  0%   { transform: translateZ(60px); }
-  40%  { transform: translateZ(20px); }
-  100% { transform: translateZ(140px); }
+  0%   { transform: translateZ(50px) scale(1.1); }
+  40%  { transform: translateZ(20px) scale(1.02); }
+  100% { transform: translateZ(140px) scale(1.16); }
 }
 
 .orbit__ripple {
@@ -345,7 +345,7 @@
   .orbit__line { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .orbit__open { height: 44px; padding: 0 18px; font-size: 12px; }
   .orbit__btn { width: 42px; height: 42px; }
-  .orbit__hint { font-size: 10px; letter-spacing: .1em; }
+  .orbit__hint { max-width: calc(100% - 2 * var(--gutter)); font-size: 10px; letter-spacing: .1em; line-height: 1.6; text-align: center; white-space: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {

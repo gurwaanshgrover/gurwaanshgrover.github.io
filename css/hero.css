@@ -86,7 +86,7 @@
 /* near the pointer (--hot 0 → 1): the word thickens, a pale-blue shimmer
    sweeps across it and it gives off a soft glow */
 .word__inner.is-hot {
-  font-weight: calc(300 + var(--hot) * 350);
+  font-weight: calc(400 + var(--hot) * 300);
   color: transparent;
   background: linear-gradient(100deg,
     #fff 30%, color-mix(in srgb, #9fbcff calc(var(--hot) * 100%), #fff) 46%,
