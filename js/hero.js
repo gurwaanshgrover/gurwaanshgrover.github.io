@@ -494,7 +494,8 @@
 
   let last = performance.now();
   function frame(now) {
-    const dt = Math.min((now - last) / 1000, 0.05);
+    // slowed while the visitor holds the pointer down (js/slowmo.js)
+    const dt = Math.min((now - last) / 1000, 0.05) * (window.GGTime?.scale ?? 1);
     last = now;
     time += dt;
 

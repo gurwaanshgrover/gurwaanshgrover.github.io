@@ -9,6 +9,9 @@
  * header's sound button stops and restarts it, and "off" is remembered.
  * While it's on, every click also makes a soft droplet note, and tiles
  * and buttons answer the mouse with a quieter one.
+ * Slow motion (js/slowmo.js calls GGSound.slow): a tape slowdown, where the
+ * sound muffles and washes into the reverb, and the notes still to come play
+ * at half tempo and a little lower.
  */
 (() => {
   const button = document.querySelector('[data-sound-toggle]');
@@ -19,10 +22,12 @@
 
   const KEY = 'gg-sound';
   const VOLUME = 0.42;
-  const BEAT = 60 / 70;             // seconds per beat: slow, like a clock in an empty hall
-  const BAR = BEAT * 4;
+  const BASE_BEAT = 60 / 70;        // seconds per beat: slow, like a clock in an empty hall
+  let BEAT = BASE_BEAT;
+  let BAR = BEAT * 4;
+  let pitch = 1;                    // lowered in slow motion
   const JOURNEY = 32;               // bars before it loops
-  const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
+  const midi = (n) => 440 * Math.pow(2, (n - 69) / 12) * pitch;
   const ramp = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
 
   // A minor: Am · F · C · Em (i · VI · III · v), two bars each.
@@ -35,7 +40,7 @@
   ];
   const ARP_ORDER = [0, 2, 1, 2, 0, 2, 1, 2];   // one bar of eighths: a patient, rocking figure
 
-  let ctx, master, wet, delay, taps, pads, playing = false, timer = 0, nextBar = 0, bar = 0;
+  let ctx, master, wet, delay, taps, pads, tape, playing = false, timer = 0, nextBar = 0, bar = 0;
 
   const store = (v) => { try { localStorage.setItem(KEY, v); } catch {} };
   const stored = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
@@ -58,7 +63,12 @@
     comp.ratio.value = 3;
     master = ctx.createGain();
     master.gain.value = 0;
-    master.connect(comp).connect(ctx.destination);
+    // the "tape": wide open normally, closing down in slow motion
+    tape = ctx.createBiquadFilter();
+    tape.type = 'lowpass';
+    tape.frequency.value = 18000;
+    tape.Q.value = 0.7;
+    master.connect(tape).connect(comp).connect(ctx.destination);
 
     // click taps skip the music's fade so they're heard straight away
     taps = ctx.createGain();
@@ -392,6 +402,20 @@
     build();
     ctx.resume().then(() => { if (ctx.state === 'running' && !playing) resume(); }).catch(() => {});
   }
+
+  // Slow motion, 0 (normal) → 1 (fully slowed)
+  let slowAmount = 0;
+  function slow(amount) {
+    slowAmount = amount;
+    BEAT = BASE_BEAT * (1 + amount);
+    BAR = BEAT * 4;
+    pitch = Math.pow(2, (-2 * amount) / 12);          // up to two semitones down
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    tape.frequency.setTargetAtTime(18000 * Math.pow(600 / 18000, amount), t, 0.08);
+    wet.gain.setTargetAtTime(0.55 + 0.45 * amount, t, 0.1);
+  }
+  window.GGSound = { slow, get slowAmount() { return slowAmount; } };
 
   // Every click (or keyboard activation) taps while sound is on
   addEventListener('click', tap, true);
