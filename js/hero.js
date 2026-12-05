@@ -338,7 +338,7 @@
         inner.textContent = w;
         outer.appendChild(inner);
         row.append(outer, ' ');
-        words.push({ el: outer, inner, dx: 0, dy: 0, hot: 0, fadeAt: 0.15 + Math.random() * 0.35 });
+        words.push({ el: outer, inner, dx: 0, dy: 0, hot: 0 });
       });
       statement.append(row);
     });
@@ -384,17 +384,41 @@
   // Scroll progress through the tall hero: words drift apart (more horizontally,
   // like spacing opening up), the block zooms toward the viewer, and words fade one by one
   let lastScroll = -1;
+  // Scrolling away: the words carry on round the same circle they came in on,
+  // through its second half, drifting outward and fading; crisp throughout
   function scrollStatement(p) {
     if (p === lastScroll) return;
     lastScroll = p;
-    const e = p * p * (3 - 2 * p);
-    statement.style.transform = `translate(-50%, -50%) scale(${1 + e * 1.6})`;
-    statement.style.filter = e > 0.01 ? `blur(${e * 6}px)` : '';
-    for (const w of words) {
-      const o = 1 - smooth(w.fadeAt, w.fadeAt + 0.35, p);
-      w.el.style.transform = e > 0 ? `translate(${w.dx * e * 0.9}px, ${w.dy * e * 0.25}px)` : '';
-      w.el.style.opacity = o;
+    statement.style.transform = 'translate(-50%, -50%)';
+    statement.style.filter = '';
+    if (p <= 0) {
+      for (const w of words) { w.el.style.transform = ''; w.el.style.opacity = ''; }
+      return;
     }
+    const c = arcCentres();
+    words.forEach((w, i) => {
+      const local = clamp01((p - (i / words.length) * 0.4) / 0.6);
+      const e = local * local;
+      placeOnArc(w, c, e * Math.PI, 1 + 0.35 * e);
+      w.el.style.opacity = (1 - smooth(0.45, 1, local)).toFixed(3);
+    });
+  }
+
+  // the statement's centre and the vortex's, in the same (viewport) frame
+  function arcCentres() {
+    const b = statement.getBoundingClientRect();
+    const st = stage.getBoundingClientRect();
+    return { sx: b.left + b.width / 2, sy: b.top + b.height / 2, cx: st.left + W / 2, cy: st.top + H * 0.46 };
+  }
+
+  // a word turned `turn` radians round the vortex's centre from its place,
+  // `spread` times further out
+  function placeOnArc(w, { sx, sy, cx, cy }, turn, spread) {
+    const px = sx + w.dx - cx;
+    const py = sy + w.dy - cy;
+    const r = Math.hypot(px, py) * spread;
+    const a = Math.atan2(py, px) + turn;
+    w.el.style.transform = `translate(${(cx + Math.cos(a) * r - (sx + w.dx)).toFixed(1)}px, ${(cy + Math.sin(a) * r - (sy + w.dy)).toFixed(1)}px)`;
   }
 
   // Intro, after the figure has formed: each word swings in along half a turn
@@ -405,22 +429,11 @@
     statement.style.transform = 'translate(-50%, -50%)';
     statement.style.filter = '';
     statement.style.opacity = '';
-    if (!introFrom) {
-      // the statement's centre and the vortex's, in the same (viewport) frame
-      const b = statement.getBoundingClientRect();
-      const st = stage.getBoundingClientRect();
-      introFrom = { sx: b.left + b.width / 2, sy: b.top + b.height / 2, cx: st.left + W / 2, cy: st.top + H * 0.46 };
-    }
-    const { sx, sy, cx, cy } = introFrom;
+    if (!introFrom) introFrom = arcCentres();
     words.forEach((w, i) => {
       const local = clamp01((t - (i / words.length) * 0.45) / 0.55);
       const e = 1 - Math.pow(1 - local, 3);
-      const px = sx + w.dx - cx;
-      const py = sy + w.dy - cy;
-      const r = Math.hypot(px, py);
-      const a = Math.atan2(py, px) - (1 - e) * Math.PI;
-      const rr = r * (1 + 0.35 * (1 - e));
-      w.el.style.transform = `translate(${(cx + Math.cos(a) * rr - (sx + w.dx)).toFixed(1)}px, ${(cy + Math.sin(a) * rr - (sy + w.dy)).toFixed(1)}px)`;
+      placeOnArc(w, introFrom, -(1 - e) * Math.PI, 1 + 0.35 * (1 - e));
       w.el.style.opacity = Math.min(1, local * 2.5).toFixed(3);
     });
   }
