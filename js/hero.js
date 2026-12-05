@@ -65,7 +65,7 @@
     attribute vec4 aData;  // brightness, size, delay, tint
     attribute vec3 aColor; // the particle's colour in the finished figure
     uniform vec2 uRes, uOrigin, uRot, uMouse;
-    uniform float uPush, uReach;
+    uniform float uPush, uReach, uCover;
     uniform vec3 uLogo;    // logo → figure units: offset xy, scale z
     uniform float uScale, uTime, uAssemble, uDpr, uFade;
     varying vec3 vColor;
@@ -96,7 +96,7 @@
       vec2 dir = normalize(away + vec2(sin(aData.w * 91.0), cos(aData.z * 77.0)) * uReach * 0.35);
       scr += dir * near * uReach * (0.25 + 0.6 * fract(aData.w * 13.0 + aData.z * 7.0));
       gl_Position = clip(scr);
-      gl_PointSize = mix(2.2, aData.y, k) * uDpr * f * (1.0 + near * 1.2);
+      gl_PointSize = mix(2.2, aData.y * uCover, k) * uDpr * f * (1.0 + near * 1.2);
       float twinkle = 0.9 + 0.1 * sin(uTime * 2.0 + aData.z * 90.0 + aData.w * 20.0);
       vAlpha = mix(0.75, aData.x * twinkle, k) * uFade * (1.0 - near * 0.25);
       // the scattered ones catch a little starlight
@@ -115,6 +115,7 @@
   // ---------- Portrait → star cloud ----------
   let figureBuf = null;
   let figureCount = 0;
+  let figureRows = 400;   // the photo's height in pixels: one row of particles each
   let pointsReady = false;
 
   // A random point inside the GG mark, in the loader's SVG units (y down, centred).
@@ -193,6 +194,26 @@
       reps[i] = Math.random() < faceOf(y) ? 2 : 1;
       total += reps[i];
     }
+    // the body's roundness comes from each row's width; smoothed over neighbouring
+    // rows so the surface has no steps (a step would open a seam as the figure turns)
+    const sHalf = new Float32Array(h);
+    const sMid = new Float32Array(h);
+    {
+      const R2 = Math.round(h * 0.06);
+      for (let y = 0; y < h; y++) {
+        let hs = 0, ms = 0, n = 0;
+        for (let k = -R2; k <= R2; k++) {
+          const yy = y + k;
+          if (yy < 0 || yy >= h || rowMax[yy] < rowMin[yy]) continue;
+          hs += (rowMax[yy] - rowMin[yy]) / 2;
+          ms += (rowMax[yy] + rowMin[yy]) / 2;
+          n++;
+        }
+        sHalf[y] = n ? Math.max(hs / n, 1) : 1;
+        sMid[y] = n ? ms / n : w / 2;
+      }
+    }
+
     // brightness becomes an electric-blue ramp: navy shadows (still visible on
     // black), vivid blue mid-tones, icy white-blue highlights; a pale rim on the outline
     const RAMP = [
@@ -223,8 +244,8 @@
       const side = smooth(0, 0.12, x / w) * smooth(0, 0.12, 1 - x / w);
       const edge = !at(x + 2, y) || !at(x - 2, y) || !at(x, y + 2) || !at(x, y - 2);
       // rounded body: depth from how far the pixel is from the row's centre line
-      const half = Math.max((rowMax[y] - rowMin[y]) / 2, 1);
-      const u = (x - (rowMax[y] + rowMin[y]) / 2) / half;
+      const half = sHalf[y];
+      const u = (x - sMid[y]) / half;
       const depth = Math.sqrt(Math.max(0, 1 - u * u)) * (half / h) * 0.8;
       // lower body and the cut-off sides dissolve into dust
       const fade = (1 - smooth(0.62, 0.92, y / h)) * (0.25 + 0.75 * side);
@@ -259,6 +280,7 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, figureBuf);
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
     figureCount = total;
+    figureRows = h;
     pointsReady = true;
   }
 
@@ -505,7 +527,9 @@
         gl.uniform1f(u.uFade, fade);
         gl.uniform2f(u.uMouse, mouse.x * dpr, mouse.y * dpr);
         gl.uniform1f(u.uPush, mouse.push);
-        gl.uniform1f(u.uReach, Math.max(60, figH * 0.1) * dpr);
+        // on a big screen each photo row spans more pixels: grow the particles to keep it solid
+        gl.uniform1f(u.uCover, Math.max(1, (figH / figureRows) / 1.15));
+        gl.uniform1f(u.uReach, Math.max(36, figH * 0.06) * dpr);   // the scatter's reach (60% of the first version)
         gl.drawArrays(gl.POINTS, 0, figureCount);
       }
 
