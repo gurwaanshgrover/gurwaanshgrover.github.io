@@ -30,9 +30,9 @@
   content: "";
   position: absolute;
   left: 50%;
-  top: 53%;
-  width: calc(var(--fig-h) * 1.2);
-  height: calc(var(--fig-h) * 1.2);
+  top: 37%;
+  width: calc(var(--fig-h) * 1.7);
+  height: calc(var(--fig-h) * 1.4);
   transform: translate(-50%, -50%);
   background: radial-gradient(closest-side, rgba(0, 0, 0, .8), rgba(0, 0, 0, 0));
   pointer-events: none;
@@ -83,18 +83,18 @@
 .word { display: inline-block; will-change: transform, opacity; }
 .word__inner { --hot: 0; display: inline-block; }
 
-/* near the pointer (--hot 0 → 1): the word thickens, a pale-blue shimmer
-   sweeps across it and it gives off a soft glow */
+/* near the pointer (--hot 0 → 1): the word thickens, an electric-blue shimmer
+   sweeps across it and it glows blue */
 .word__inner.is-hot {
   font-weight: calc(300 + var(--hot) * 350);
   color: transparent;
   background: linear-gradient(100deg,
-    #fff 30%, color-mix(in srgb, #9fbcff calc(var(--hot) * 100%), #fff) 46%,
-    #fff 50%, color-mix(in srgb, #c9b8ff calc(var(--hot) * 100%), #fff) 56%, #fff 72%) 0 0 / 260% 100%;
+    #fff 28%, color-mix(in srgb, #3d8bff calc(var(--hot) * 100%), #fff) 44%,
+    color-mix(in srgb, #bfe0ff calc(var(--hot) * 100%), #fff) 50%, color-mix(in srgb, #2f6bff calc(var(--hot) * 100%), #fff) 57%, #fff 74%) 0 0 / 260% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   text-shadow: none;
-  filter: drop-shadow(0 0 calc(var(--hot) * 16px) rgba(143, 176, 255, calc(var(--hot) * .85)));
+  filter: drop-shadow(0 0 calc(var(--hot) * 18px) rgba(47, 120, 255, calc(var(--hot) * .9)));
   animation: word-shimmer 1.8s linear infinite;
 }
 

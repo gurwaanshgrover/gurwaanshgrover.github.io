@@ -4,7 +4,6 @@
  *    It plays along: drag to look around, tap (or Enter) to send a signal,
  *    which ripples out from the tap and copies the email address.
  * 2. The "Get in touch" title is fitted to the full width of the page.
- * 3. The contact cards: a light that follows the pointer, and Copy buttons.
  */
 (() => {
   if (window.Space) Space.set({ bright: 0.45, speed: 0.25, zoom: 1.5, hole: 260 }, true);
@@ -84,33 +83,6 @@
       toastTimer = setTimeout(() => port.classList.remove('is-transmitting'), 2600);
     }
   }
-
-  // ---------- Get in touch: cards ----------
-  const cards = [...document.querySelectorAll('.ct-card')];
-  for (const card of cards) {
-    // a soft light follows the pointer across the card
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  }
-  // Copy: puts the address on the clipboard and says so for a moment
-  for (const btn of document.querySelectorAll('[data-copy]')) {
-    btn.addEventListener('click', async () => {
-      let ok = false;
-      try { await navigator.clipboard.writeText(btn.dataset.copy); ok = true; } catch {}
-      btn.textContent = ok ? 'Copied ✦' : btn.dataset.copy;
-      btn.classList.toggle('is-done', ok);
-      clearTimeout(btn.timer);
-      btn.timer = setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('is-done'); }, 1800);
-    });
-  }
-  // the cards rise in as they come into view
-  const cio = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); cio.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -10% 0px' });
-  cards.forEach((c) => cio.observe(c));
 
   // ---------- Full-width title ----------
   const title = document.querySelector('.ct-links__title');

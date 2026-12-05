@@ -1,8 +1,9 @@
 /* Hero: the portrait rebuilt as a dense 3D cloud of coloured particles, centred on screen.
  * - When the loader ends, its GG mark is swapped for stars in the same shape,
  *   which then burst apart and fly into the figure.
- * - The photo is black and white, so each particle takes a warm, fair skin-tone
- *   colour from its brightness; dense and fine, the figure reads like a photo.
+ * - Head and shoulders only, set high so it never sits behind the statement.
+ * - Each particle takes an electric-blue tone from the photo's brightness (navy
+ *   shadows, vivid blue mid-tones, icy highlights), dense enough to read as a photo.
  * - The figure turns with the mouse; near the pointer its particles scatter,
  *   showing what it is made of, and settle back when the pointer moves on.
  * - Scrolling dissolves the statement, then the figure drifts toward the viewer
@@ -22,7 +23,7 @@
   // studio background is keyed out (and `oval` clips to the photo's frame).
   // A head-and-shoulders cut-out (transparent PNG), centred and facing the viewer
   const PORTRAIT = {
-    src: 'assets/portrait-face.png',
+    src: 'assets/portrait-face.png?v=3',   // versioned: the file has been replaced before
     oval: null,
   };
 
@@ -183,7 +184,7 @@
 
     // the head gets twice the stars, finer and brighter, so the face holds its shape;
     // the chest blends in gradually (no seam), and the photo's side edges dissolve
-    const faceOf = (y) => 1 - smooth(0.46, 0.64, y / h);
+    const faceOf = (y) => 1 - smooth(0.62, 0.8, y / h);
     const reps = new Uint8Array(w * h);
     let total = 0;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
@@ -192,16 +193,15 @@
       reps[i] = Math.random() < faceOf(y) ? 2 : 1;
       total += reps[i];
     }
-    // the photo is black and white: brightness becomes a warm, fair skin-tone ramp
-    // (espresso shadows, warm tan mid-tones, fair peach highlights, cream on the
-    // lightest knit), with a faint blue rim of starlight on the outline
+    // brightness becomes an electric-blue ramp: navy shadows (still visible on
+    // black), vivid blue mid-tones, icy white-blue highlights; a pale rim on the outline
     const RAMP = [
-      [0.00, [0.06, 0.04, 0.035]],
-      [0.18, [0.30, 0.19, 0.14]],
-      [0.38, [0.80, 0.58, 0.46]],
-      [0.58, [0.98, 0.80, 0.68]],
-      [0.80, [1.00, 0.88, 0.79]],
-      [1.00, [1.00, 0.97, 0.92]],
+      [0.00, [0.03, 0.06, 0.22]],
+      [0.20, [0.07, 0.16, 0.55]],
+      [0.42, [0.16, 0.40, 1.00]],
+      [0.64, [0.36, 0.60, 1.00]],
+      [0.84, [0.56, 0.76, 1.00]],
+      [1.00, [0.80, 0.90, 1.00]],
     ];
     const tint = (L) => {
       for (let r = 1; r < RAMP.length; r++) {
@@ -227,7 +227,7 @@
       const u = (x - (rowMax[y] + rowMin[y]) / 2) / half;
       const depth = Math.sqrt(Math.max(0, 1 - u * u)) * (half / h) * 0.8;
       // lower body and the cut-off sides dissolve into dust
-      const fade = (1 - smooth(0.66, 1, y / h)) * (0.25 + 0.75 * side);
+      const fade = (1 - smooth(0.62, 0.92, y / h)) * (0.25 + 0.75 * side);
       const scatter = 1 - fade;
       const sparkle = Math.random() < 0.006;
 
@@ -278,9 +278,10 @@
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     const mobile = W < 720;
-    figH = mobile ? Math.min(H * 0.62, W * 1.2) : Math.min(H * 0.8, W * 0.7);
+    // head and shoulders in the upper part of the stage, clear of the statement below
+    figH = mobile ? Math.min(H * 0.4, W * 0.62) : Math.min(H * 0.54, W * 0.5);
     origin.x = W / 2;
-    origin.y = H * (mobile ? 0.47 : 0.53);
+    origin.y = H * (mobile ? 0.36 : 0.37);
     hero.style.setProperty('--fig-h', figH + 'px');
 
     // Where the loader's logo sits (same sizing rule as .loader__mark, centred on screen)
@@ -373,11 +374,32 @@
     }
   }
 
-  // Intro, after the figure has formed: the statement arrives huge and out of
-  // focus, then eases down to its size and sharpens (e: 0 → 1)
-  function introStatement(e) {
-    statement.style.transform = `translate(-50%, -50%) scale(${(2.8 - 1.8 * e).toFixed(4)})`;
-    statement.style.filter = e < 0.999 ? `blur(${((1 - e) * 22).toFixed(2)}px)` : '';
+  // Intro, after the figure has formed: each word swings in along half a turn
+  // round the vortex's centre, with the spin of the stars, and stops crisp in
+  // its place; one after another, left to right (t: 0 → 1)
+  let introFrom = null;
+  function introStatement(t) {
+    statement.style.transform = 'translate(-50%, -50%)';
+    statement.style.filter = '';
+    statement.style.opacity = '';
+    if (!introFrom) {
+      // the statement's centre and the vortex's, in the same (viewport) frame
+      const b = statement.getBoundingClientRect();
+      const st = stage.getBoundingClientRect();
+      introFrom = { sx: b.left + b.width / 2, sy: b.top + b.height / 2, cx: st.left + W / 2, cy: st.top + H * 0.46 };
+    }
+    const { sx, sy, cx, cy } = introFrom;
+    words.forEach((w, i) => {
+      const local = clamp01((t - (i / words.length) * 0.45) / 0.55);
+      const e = 1 - Math.pow(1 - local, 3);
+      const px = sx + w.dx - cx;
+      const py = sy + w.dy - cy;
+      const r = Math.hypot(px, py);
+      const a = Math.atan2(py, px) - (1 - e) * Math.PI;
+      const rr = r * (1 + 0.35 * (1 - e));
+      w.el.style.transform = `translate(${(cx + Math.cos(a) * rr - (sx + w.dx)).toFixed(1)}px, ${(cy + Math.sin(a) * rr - (sy + w.dy)).toFixed(1)}px)`;
+      w.el.style.opacity = Math.min(1, local * 2.5).toFixed(3);
+    });
   }
 
   // the pointer, relative to the stage: its scatter fades in while it moves over
@@ -507,8 +529,8 @@
         const t = introAt === null ? 0 : clamp01((time - introAt) / INTRO_TIME);
         // ease in and out: it lingers large and soft, then glides down and sharpens
         light = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        statement.style.opacity = Math.min(1, t * 3).toFixed(3);
-        introStatement(light);
+        if (introAt === null) statement.style.opacity = '0';
+        else introStatement(t);
       }
       Space.set({ bright: 0.45 * light * (1 - smooth(0, 0.4, p)) });
     }
