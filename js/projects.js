@@ -46,7 +46,7 @@ window.PROJECTS = [
     team: 'Team of 8',
     intro: ['Finance, network and workforce data in one place, with plain-language answers that show the drivers behind every number.'],
     focus: ['Executive dashboards', 'AI-assisted workflows', 'Data visualisation', 'Component library'],
-    images: { hero: 'assets/projects/atlas-hero.svg', heroBg: '#0b0b0d', heroFit: 'cover' },
+    images: { hero: 'assets/projects/atlas-hero.svg', heroBg: '#0b0b0d', heroFit: 'contain' },
     sections: [
 
       {
@@ -95,7 +95,7 @@ window.PROJECTS = [
         label: 'Forecast explorer',
         heading: 'Forecast **explorer**',
         text: 'Actuals against forecast, with the confidence band and the variance by region.',
-        src: 'assets/projects/atlas-forecast.jpg',
+        src: 'assets/projects/atlas-forecast.svg',
         alt: 'Atlas forecast explorer: weekly volume against forecast with a confidence band and regional variance (demo data)',
         bg: '#1a1814',
       },
@@ -105,8 +105,8 @@ window.PROJECTS = [
         label: 'Lanes & workforce',
         heading: 'Drill into **any lane or hub**',
         items: [
-          { src: 'assets/projects/atlas-lane.jpg', alt: 'Asia to Europe lane detail with route, on-time rate and shipments to watch (demo data)', cap: 'Lane detail: route, service and the shipments to watch.', bg: '#e9e1d3' },
-          { src: 'assets/projects/atlas-workforce.jpg', alt: 'Atlas workforce view with an overtime heatmap and productivity by hub (demo data)', cap: 'Workforce: overtime by hub and week, productivity per FTE.', bg: '#e9e1d3' },
+          { src: 'assets/projects/atlas-lane.svg', alt: 'Asia to Europe lane detail with route, on-time rate and shipments to watch (demo data)', cap: 'Lane detail: route, service and the shipments to watch.', bg: '#e9e1d3' },
+          { src: 'assets/projects/atlas-workforce.svg', alt: 'Atlas workforce view with an overtime heatmap and productivity by hub (demo data)', cap: 'Workforce: overtime by hub and week, productivity per FTE.', bg: '#e9e1d3' },
         ],
       },
       {
@@ -115,7 +115,7 @@ window.PROJECTS = [
         label: 'Ask Atlas',
         heading: 'Ask **Atlas**',
         text: 'Plain-language answers that show their drivers and sources.',
-        src: 'assets/projects/atlas-ask.jpg',
+        src: 'assets/projects/atlas-ask.svg',
         alt: 'Ask Atlas answering why operating cost rose, with a bridge chart of drivers and sources (demo data)',
         bg: '#e9e1d3',
       },
@@ -125,7 +125,7 @@ window.PROJECTS = [
         heading: 'On the desk and **on the move**',
         items: [
           { src: 'assets/projects/atlas-prototype.svg', alt: 'Ask Atlas open beside the dashboard on a laptop (demo data)', cap: 'The assistant opens beside the data, not instead of it.', bg: '#1a1814' },
-          { src: 'assets/projects/atlas-mobile.png', alt: 'Atlas on a phone: three things that moved overnight (demo data)', cap: 'A morning brief of what moved overnight.', bg: '#1a1814', phone: true },
+          { src: 'assets/projects/atlas-mobile.svg', alt: 'Atlas on a phone: three things that moved overnight (demo data)', cap: 'A morning brief of what moved overnight.', bg: '#1a1814', phone: true },
         ],
       },
       {
@@ -350,7 +350,7 @@ window.PROJECTS = [
     team: 'Team of 7',
     intro: ['One view of financial performance, operations, demand and sustainability, where every variance is one question away from its cause.'],
     focus: ['Research to AI integration', 'Intelligent workflows', 'AI-assisted analytics', 'Leadership dashboards'],
-    images: { hero: 'assets/projects/torque-hero.svg', heroBg: '#0b0b0d', heroFit: 'cover' },
+    images: { hero: 'assets/projects/torque-hero.svg', heroBg: '#0b0b0d', heroFit: 'contain' },
     sections: [
 
       {
@@ -400,7 +400,7 @@ window.PROJECTS = [
         label: 'Sales',
         heading: 'Sales vs **forecast**',
         text: 'Every week against forecast, with the segment that moved it.',
-        src: 'assets/projects/torque-sales.jpg',
+        src: 'assets/projects/torque-sales.svg',
         alt: 'Torque weekly net sales against forecast with segment KPIs (demo data)',
         bg: '#efe2c9',
       },
@@ -409,8 +409,8 @@ window.PROJECTS = [
         label: 'Demand & sustainability',
         heading: 'Demand and **sustainability**',
         items: [
-          { src: 'assets/projects/torque-demand.jpg', alt: 'Regional demand tiles and order book (demo data)', cap: 'Regional demand against forecast.', bg: '#1d1240' },
-          { src: 'assets/projects/torque-sustain.jpg', alt: 'Sustainability tracker: CO2 target, targets progress and energy mix (demo data)', cap: 'Targets tracked next to the numbers.', bg: '#1d1240' },
+          { src: 'assets/projects/torque-demand.svg', alt: 'Regional demand tiles and order book (demo data)', cap: 'Regional demand against forecast.', bg: '#1d1240' },
+          { src: 'assets/projects/torque-sustain.svg', alt: 'Sustainability tracker: CO2 target, targets progress and energy mix (demo data)', cap: 'Targets tracked next to the numbers.', bg: '#1d1240' },
         ],
       },
       {
@@ -419,7 +419,7 @@ window.PROJECTS = [
         label: 'Director briefing',
         heading: 'Your quarter **in 60 seconds**',
         text: 'A win, a watch and a decision, every Monday.',
-        src: 'assets/projects/torque-briefing.jpg',
+        src: 'assets/projects/torque-briefing.svg',
         alt: 'Torque director briefing with win, watch and decide cards and this week\u2019s reviews (demo data)',
         bg: '#efe2c9',
       },
@@ -429,7 +429,7 @@ window.PROJECTS = [
         heading: 'A variance that **explains itself**',
         items: [
           { src: 'assets/projects/torque-prototype.svg', alt: 'Ask Torque explaining segment income with a bridge chart (demo data)', cap: 'Ask why, get a bridge of the drivers.', bg: '#1d1240' },
-          { src: 'assets/projects/torque-mobile.png', alt: 'Torque quarter tracker on a phone (demo data)', cap: 'The tracker on a phone.', bg: '#1d1240', phone: true },
+          { src: 'assets/projects/torque-mobile.svg', alt: 'Torque quarter tracker on a phone (demo data)', cap: 'The tracker on a phone.', bg: '#1d1240', phone: true },
         ],
       },
       {

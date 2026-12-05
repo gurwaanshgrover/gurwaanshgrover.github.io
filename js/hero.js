@@ -1,7 +1,10 @@
-/* Hero: the portrait rebuilt as a 3D cloud of stars, centred on screen.
+/* Hero: the portrait rebuilt as a dense 3D cloud of coloured particles, centred on screen.
  * - When the loader ends, its GG mark is swapped for stars in the same shape,
  *   which then burst apart and fly into the figure.
- * - The figure turns with the mouse.
+ * - The photo is black and white, so each particle takes a warm, fair skin-tone
+ *   colour from its brightness; dense and fine, the figure reads like a photo.
+ * - The figure turns with the mouse; near the pointer its particles scatter,
+ *   showing what it is made of, and settle back when the pointer moves on.
  * - Scrolling dissolves the statement, then the figure drifts toward the viewer
  *   and fades before the project orbit appears.
  */
@@ -59,7 +62,9 @@
     attribute vec3 aPos;
     attribute vec3 aStart; // a point on the GG logo, in logo units (y up)
     attribute vec4 aData;  // brightness, size, delay, tint
-    uniform vec2 uRes, uOrigin, uRot;
+    attribute vec3 aColor; // the particle's colour in the finished figure
+    uniform vec2 uRes, uOrigin, uRot, uMouse;
+    uniform float uPush, uReach;
     uniform vec3 uLogo;    // logo → figure units: offset xy, scale z
     uniform float uScale, uTime, uAssemble, uDpr, uFade;
     varying vec3 vColor;
@@ -83,16 +88,18 @@
       float cp = cos(rot.y), sp = sin(rot.y);
       p.yz = vec2(cp * p.y - sp * p.z, sp * p.y + cp * p.z);
       float f = 3.0 / (3.0 - p.z);
-      gl_Position = clip(uOrigin + vec2(p.x, -p.y) * f * uScale);
-      gl_PointSize = mix(2.2, aData.y, k) * uDpr * f;
-      float twinkle = 0.75 + 0.25 * sin(uTime * 2.0 + aData.z * 90.0 + aData.w * 20.0);
-      vAlpha = mix(0.75, aData.x * twinkle, k) * uFade;
-      // glitter palette, all blue: deep navy in the shadows, electric blue in the
-      // mid-tones, icy pale blue on the highlights (the loader's logo stays white)
-      float t = aData.w;
-      vec3 c = mix(vec3(0.07, 0.12, 0.45), vec3(0.28, 0.45, 1.0), smoothstep(0.08, 0.5, t));
-      c = mix(c, vec3(0.66, 0.8, 1.0), smoothstep(0.58, 0.9, t));
-      c = mix(c, vec3(0.92, 0.96, 1.0), smoothstep(0.93, 1.0, t));
+      vec2 scr = uOrigin + vec2(p.x, -p.y) * f * uScale;
+      // near the pointer the particles are blown outward, each its own way
+      vec2 away = scr - uMouse;
+      float near = uPush * k * exp(-dot(away, away) / (uReach * uReach));
+      vec2 dir = normalize(away + vec2(sin(aData.w * 91.0), cos(aData.z * 77.0)) * uReach * 0.35);
+      scr += dir * near * uReach * (0.25 + 0.6 * fract(aData.w * 13.0 + aData.z * 7.0));
+      gl_Position = clip(scr);
+      gl_PointSize = mix(2.2, aData.y, k) * uDpr * f * (1.0 + near * 1.2);
+      float twinkle = 0.9 + 0.1 * sin(uTime * 2.0 + aData.z * 90.0 + aData.w * 20.0);
+      vAlpha = mix(0.75, aData.x * twinkle, k) * uFade * (1.0 - near * 0.25);
+      // the scattered ones catch a little starlight
+      vec3 c = mix(aColor, vec3(0.75, 0.85, 1.0), near * 0.6);
       vColor = mix(vec3(1.0), c, k);
     }`, `
     precision mediump float;
@@ -166,12 +173,12 @@
     const kept = [];
     for (let i = 0; i < w * h; i++) {
       if (!keep[i]) continue;
-      sharp[i] = lum[i] + 1.3 * (lum[i] - blur[i]);
+      sharp[i] = lum[i] + 0.6 * (lum[i] - blur[i]);
       kept.push(sharp[i]);
     }
     kept.sort((a, b) => a - b);
-    const lo = kept[Math.floor(kept.length * 0.03)];
-    const hi = kept[Math.floor(kept.length * 0.97)];
+    const lo = kept[Math.floor(kept.length * 0.01)];
+    const hi = kept[Math.floor(kept.length * 0.995)];
     const tone = (i) => clamp01((sharp[i] - lo) / Math.max(hi - lo, 1e-3));
 
     // the head gets twice the stars, finer and brighter, so the face holds its shape;
@@ -185,7 +192,29 @@
       reps[i] = Math.random() < faceOf(y) ? 2 : 1;
       total += reps[i];
     }
-    const data = new Float32Array(total * 10);
+    // the photo is black and white: brightness becomes a warm, fair skin-tone ramp
+    // (espresso shadows, warm tan mid-tones, fair peach highlights, cream on the
+    // lightest knit), with a faint blue rim of starlight on the outline
+    const RAMP = [
+      [0.00, [0.06, 0.04, 0.035]],
+      [0.18, [0.30, 0.19, 0.14]],
+      [0.38, [0.80, 0.58, 0.46]],
+      [0.58, [0.98, 0.80, 0.68]],
+      [0.80, [1.00, 0.88, 0.79]],
+      [1.00, [1.00, 0.97, 0.92]],
+    ];
+    const tint = (L) => {
+      for (let r = 1; r < RAMP.length; r++) {
+        if (L <= RAMP[r][0]) {
+          const [a0, c0] = RAMP[r - 1];
+          const [a1, c1] = RAMP[r];
+          const t = (L - a0) / (a1 - a0);
+          return c0.map((v, j) => v + (c1[j] - v) * t);
+        }
+      }
+      return RAMP[RAMP.length - 1][1];
+    };
+    const data = new Float32Array(total * 13);
     let o = 0;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let rep = 0; rep < reps[y * w + x]; rep++) {
       if (!keep[y * w + x]) continue;
@@ -200,7 +229,7 @@
       // lower body and the cut-off sides dissolve into dust
       const fade = (1 - smooth(0.66, 1, y / h)) * (0.25 + 0.75 * side);
       const scatter = 1 - fade;
-      const sparkle = Math.random() < 0.02;
+      const sparkle = Math.random() < 0.006;
 
       data[o++] = (x - pivotX + Math.random() - 0.5) / h + (Math.random() - 0.5) * scatter * 0.14;
       data[o++] = 0.5 - (y + Math.random() - 0.5) / h + (Math.random() - 0.6) * scatter * 0.12;
@@ -211,17 +240,19 @@
       data[o++] = -ly;
       data[o++] = (Math.random() - 0.5) * 0.02;
 
-      // darks go properly dark in the face, so features read instead of washing out
-      // shadows keep a faint glitter instead of going black, like dusted stone
-      // the light sweater is held back a little so the face leads
-      const faceBright = 0.14 + 0.86 * Math.pow(L, 1.3);
-      const bodyBright = 0.16 + 0.55 * Math.pow(L, 1.4);
-      const bright = (sparkle ? 1 : edge ? 0.9 : bodyBright + (faceBright - bodyBright) * face) * (side < 1 ? side : 1);
+      // nearly solid, like a photo: the colour carries the shading, and the light
+      // sweater is held back a little so the face leads
+      const bright = (sparkle ? 1 : 1 - 0.1 * (1 - face) * L) * (side < 1 ? side : 1);
       data[o++] = bright * (0.15 + 0.85 * fade);
-      data[o++] = sparkle ? 2.8 : edge ? 1.5 : 1.2 - 0.3 * face + 1.1 * L;
+      data[o++] = sparkle ? 2.4 : 1.95 + 0.35 * (1 - face);
       const dist = Math.hypot(x - hx, y - hy) / h;
       data[o++] = Math.min(0.45, dist * 0.55 + Math.random() * 0.1);
-      data[o++] = sparkle ? 0.8 + Math.random() * 0.2 : edge ? 0.45 : L;
+      data[o++] = Math.random();
+      const col = sparkle ? [0.85, 0.9, 1] : tint(Math.pow(L, 0.85));
+      const rim = edge ? 0.45 : 0;
+      data[o++] = col[0] * (1 - rim) + 0.55 * rim;
+      data[o++] = col[1] * (1 - rim) + 0.7 * rim;
+      data[o++] = col[2] * (1 - rim) + 1.0 * rim;
     }
 
     figureBuf = gl.createBuffer();
@@ -349,6 +380,18 @@
     statement.style.filter = e < 0.999 ? `blur(${((1 - e) * 22).toFixed(2)}px)` : '';
   }
 
+  // the pointer, relative to the stage: its scatter fades in while it moves over
+  // the figure and fades out when it rests or leaves
+  const mouse = { x: -1e4, y: -1e4, push: 0, target: 0, moved: 0 };
+  stage.addEventListener('pointermove', (e) => {
+    const r = stage.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+    mouse.target = 1;
+    mouse.moved = performance.now();
+  }, { passive: true });
+  stage.addEventListener('pointerleave', () => { mouse.target = 0; });
+
   const rot = { yaw: 0, pitch: 0 };
   const rotTarget = { yaw: 0, pitch: 0 };
   addEventListener('pointermove', (e) => {
@@ -388,7 +431,7 @@
   }
 
   function unbindAll() {
-    for (let i = 0; i < 4; i++) gl.disableVertexAttribArray(i);
+    for (let i = 0; i < 5; i++) gl.disableVertexAttribArray(i);
   }
 
   let last = performance.now();
@@ -398,6 +441,10 @@
     time += dt;
 
     const k = 1 - Math.exp(-dt * 3);
+    // the scatter eases in fast and settles back slowly once the pointer rests
+    if (now - mouse.moved > 900) mouse.target = 0;
+    mouse.push += (mouse.target - mouse.push) * (1 - Math.exp(-dt * (mouse.target > mouse.push ? 6 : 1.6)));
+    if (reduceMotion) mouse.push = 0;
     const sway = reduceMotion ? 0 : Math.sin(time * 0.4) * 0.12;
     rot.yaw += (rotTarget.yaw + sway - rot.yaw) * k;
     rot.pitch += (rotTarget.pitch - rot.pitch) * k;
@@ -423,7 +470,7 @@
         const assemble = reduceMotion ? 1 : clamp01((time - assembleFrom - 0.25) / 2.6);
         gl.useProgram(figureProg.p);
         unbindAll();
-        bind(figureProg, figureBuf, [['aPos', 3], ['aStart', 3], ['aData', 4]], 10);
+        bind(figureProg, figureBuf, [['aPos', 3], ['aStart', 3], ['aData', 4], ['aColor', 3]], 13);
         const u = figureProg.u;
         gl.uniform2f(u.uRes, canvas.width, canvas.height);
         gl.uniform2f(u.uOrigin, origin.x * dpr, origin.y * dpr);
@@ -434,6 +481,9 @@
         gl.uniform1f(u.uAssemble, assemble);
         gl.uniform1f(u.uDpr, dpr);
         gl.uniform1f(u.uFade, fade);
+        gl.uniform2f(u.uMouse, mouse.x * dpr, mouse.y * dpr);
+        gl.uniform1f(u.uPush, mouse.push);
+        gl.uniform1f(u.uReach, Math.max(60, figH * 0.1) * dpr);
         gl.drawArrays(gl.POINTS, 0, figureCount);
       }
 

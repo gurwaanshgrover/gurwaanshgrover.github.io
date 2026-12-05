@@ -1,10 +1,10 @@
 /* Ambient score
- * An original score generated live with Web Audio: a space-film opening
- * (pipe-organ swells over a deep drone and a quiet clock tick) that slowly
- * grows into a hypnotic, melodic deep-house groove (a rippling pluck
- * arpeggio, a soft four-on-the-floor kick the pads breathe against, an
- * off-beat sub bass, airy hats and a wordless choir), then breaks down and
- * builds again. One journey is 64 bars (about two minutes) and it loops.
+ * An original space score generated live with Web Audio, in the mood of a
+ * slow interstellar film cue: pipe-organ chords in A minor over a deep drone,
+ * a dry clock ticking on every beat, a soft repeating organ figure that
+ * enters, rises an octave and swells with a wordless choir, then falls back
+ * to the organ and the clock. One journey is 32 bars (about two minutes)
+ * and it loops.
  * On by default (from the first interaction the browser allows); the
  * header's sound button stops and restarts it, and "off" is remembered.
  * While it's on, every click also makes a soft droplet note, and tiles
@@ -19,21 +19,21 @@
 
   const KEY = 'gg-sound';
   const VOLUME = 0.42;
-  const BEAT = 60 / 116;            // seconds per beat: an unhurried deep-house pulse
+  const BEAT = 60 / 70;             // seconds per beat: slow, like a clock in an empty hall
   const BAR = BEAT * 4;
-  const JOURNEY = 64;               // bars before it loops
+  const JOURNEY = 32;               // bars before it loops
   const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
   const ramp = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
 
-  // C minor: Cm · Ab · Eb · Bb (i · VI · III · VII), two bars each.
-  // `arp` is the rippling pluck line: chord tones an octave up.
+  // A minor: Am · F · C · Em (i · VI · III · v), two bars each.
+  // `arp` is the organ figure: chord tones from the middle of the keyboard.
   const CHORDS = [
-    { root: 36, pad: [55, 60, 63, 67], arp: [72, 75, 79, 84] },
-    { root: 32, pad: [56, 60, 63, 68], arp: [72, 75, 80, 84] },
-    { root: 39, pad: [55, 58, 63, 67], arp: [70, 75, 79, 82] },
-    { root: 34, pad: [53, 58, 62, 65], arp: [70, 74, 77, 82] },
+    { root: 33, pad: [57, 60, 64, 69], arp: [69, 72, 76] },
+    { root: 29, pad: [53, 57, 60, 65], arp: [69, 72, 77] },
+    { root: 36, pad: [55, 60, 64, 67], arp: [67, 72, 76] },
+    { root: 28, pad: [55, 59, 64, 67], arp: [67, 71, 76] },
   ];
-  const ARP_ORDER = [0, 2, 1, 3, 2, 0, 3, 1, 0, 2, 1, 3, 2, 3, 1, 2];   // one bar of 16ths
+  const ARP_ORDER = [0, 2, 1, 2, 0, 2, 1, 2];   // one bar of eighths: a patient, rocking figure
 
   let ctx, master, wet, delay, taps, pads, playing = false, timer = 0, nextBar = 0, bar = 0;
 
@@ -165,68 +165,46 @@
     o.stop(t + len + 1.6);
   }
 
-  // one ripple of the arpeggio: a soft saw pluck whose filter snaps shut
-  function pluck(n, t, level, cutoff) {
-    const o = ctx.createOscillator();
-    const o2 = ctx.createOscillator();
+  // one note of the organ figure: the organ's stops, short and breathing
+  function organNote(n, t, len, level, bright) {
+    const out = ctx.createGain();
     const lp = ctx.createBiquadFilter();
-    const g = ctx.createGain();
-    o.type = 'sawtooth';
-    o2.type = 'triangle';
-    o.frequency.value = midi(n);
-    o2.frequency.value = midi(n);
-    o.detune.value = 6;
     lp.type = 'lowpass';
-    lp.Q.value = 4;
-    lp.frequency.setValueAtTime(cutoff, t);
-    lp.frequency.exponentialRampToValueAtTime(Math.max(180, cutoff * 0.18), t + 0.22);
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(level, t + 0.006);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
-    o.connect(lp);
-    o2.connect(lp);
-    lp.connect(g);
-    g.connect(master);
-    g.connect(delay);
-    g.connect(wet);
-    for (const osc of [o, o2]) { osc.start(t); osc.stop(t + 0.36); }
+    lp.frequency.value = 900 + 2200 * bright;
+    out.gain.setValueAtTime(0, t);
+    out.gain.linearRampToValueAtTime(level, t + 0.03);
+    out.gain.setValueAtTime(level, t + len * 0.7);
+    out.gain.linearRampToValueAtTime(0, t + len + 0.25);
+    lp.connect(out);
+    out.connect(pads);
+    out.connect(delay);
+    for (const [mult, gain] of STOPS) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.value = midi(n) * mult;
+      g.gain.value = gain;
+      o.connect(g).connect(lp);
+      o.start(t);
+      o.stop(t + len + 0.3);
+    }
   }
 
-  // a soft, round kick, and the pads ducking out of its way
-  function kick(t, level) {
+  // a deep, soft swell on the first beat of the louder bars, like a far timpani
+  function boom(t, level) {
     const o = ctx.createOscillator();
     const g = ctx.createGain();
     o.type = 'sine';
-    o.frequency.setValueAtTime(118, t);
-    o.frequency.exponentialRampToValueAtTime(44, t + 0.14);
-    g.gain.setValueAtTime(level, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
-    o.connect(g).connect(master);
-    o.start(t);
-    o.stop(t + 0.52);
-    pads.gain.setValueAtTime(0.5, t);
-    pads.gain.linearRampToValueAtTime(1, t + BEAT * 0.7);
-  }
-
-  // the off-beat sub bass
-  function bass(n, t, level) {
-    const o = ctx.createOscillator();
-    const o2 = ctx.createOscillator();
-    const lp = ctx.createBiquadFilter();
-    const g = ctx.createGain();
-    o.type = 'sine';
-    o2.type = 'triangle';
-    o.frequency.value = midi(n);
-    o2.frequency.value = midi(n);
-    lp.type = 'lowpass';
-    lp.frequency.value = 420;
+    o.frequency.setValueAtTime(70, t);
+    o.frequency.exponentialRampToValueAtTime(38, t + 1.2);
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(level, t + 0.015);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + BEAT * 0.45);
+    g.gain.linearRampToValueAtTime(level, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
     o.connect(g);
-    o2.connect(lp).connect(g);
     g.connect(master);
-    for (const osc of [o, o2]) { osc.start(t); osc.stop(t + BEAT * 0.5); }
+    g.connect(wet);
+    o.start(t);
+    o.stop(t + 2.5);
   }
 
   // short bursts of filtered noise: the clock tick and the hats
@@ -252,12 +230,12 @@
     src.start(t);
     src.stop(t + len + 0.01);
   }
-  const clock = (t, level) => noise(t, level, { freq: 3400, q: 2.5, len: 0.02 });
-  const hat = (t, level) => noise(t, level, { freq: 7800, type: 'highpass', len: 0.05 });
+  // the clock: a dry tick and a lower tock, alternating
+  const clock = (t, level, tock) => noise(t, level, { freq: tock ? 2300 : 3600, q: 6, len: 0.025 });
 
   // A soft droplet: a rounded sine note from the score's key, a faint
   // overtone, a gentle attack and a long tail into the reverb
-  const TAP_NOTES = [75, 79, 82, 84];   // Eb5 G5 Bb5 C6, C minor pentatonic
+  const TAP_NOTES = [76, 79, 81, 84];   // E5 G5 A5 C6, A minor pentatonic
   function tap() {
     if (!ctx || !playing || ctx.state !== 'running') return;
     const t = ctx.currentTime;
@@ -287,7 +265,7 @@
 
   // Hover: a whisper of the same droplet, higher and much quieter, as the
   // pointer enters a tile or button
-  const HOVER_NOTES = [87, 91, 94];     // Eb6 G6 Bb6
+  const HOVER_NOTES = [88, 91, 93];     // E6 G6 A6
   const HOVERABLE = 'a, button, [role="button"], summary, .work-card, .xcard, .ct-row, .hz-cards__list > li';
   let hovered = null;
   let lastHover = 0;
@@ -318,45 +296,37 @@
   }
 
   // Lay down one bar of music starting at time t. Where we are in the
-  // 64-bar journey decides which layers play:
-  //   0–7 organ, drone, clock · 8–15 the arpeggio ripples in
-  //   16–31 kick, then bass and hats · 32–39 breakdown, the choir rises
-  //   40–55 the full groove · 56–63 everything eases back to the organ
+  // 32-bar journey decides which layers play:
+  //   0–7 organ chords, drone, the clock · 8–15 the organ figure enters
+  //   16–27 it rises an octave, the choir and the low swells come in
+  //   28–31 everything falls back to the organ and the clock
   function scheduleBar(t) {
     const s = bar % JOURNEY;
     const chord = CHORDS[Math.floor(bar / 2) % CHORDS.length];
     const first = bar < JOURNEY ? Math.min(1, bar / 3) : 1;              // gentle very first entry
-    const groove = (s >= 16 && s < 32) || (s >= 40 && s < 58);
-    const breakdown = s >= 32 && s < 40;
-    const outro = s >= 56;
+    const rise = s >= 16 && s < 28 ? ramp(s, 16, 26) : 0;
+    const settle = s >= 28;
 
     if (bar % 2 === 0) {
-      const organLevel = groove ? 0.075 : breakdown ? 0.15 : 0.12;
-      organ(chord.pad, t, BAR * 2, organLevel * first, breakdown ? 1 : 0.4 + 0.4 * ramp(s, 8, 32));
-      drone(chord.root, t, BAR * 2, groove ? 0.09 : 0.14);
-      if (s >= 32 && s < 56) choir(chord.pad, t, BAR * 2, 0.05 * (breakdown ? ramp(s, 32, 38) : 1));
+      organ(chord.pad, t, BAR * 2, (0.12 + 0.06 * rise) * first, 0.3 + 0.6 * rise);
+      drone(chord.root, t, BAR * 2, 0.15);
+      if (s >= 16 && s < 28) choir(chord.pad, t, BAR * 2, 0.06 * rise);
     }
 
-    // the arpeggio: in from bar 8, its filter opening over the journey
-    if (s >= 8 && !(outro && s >= 62)) {
-      const level = 0.05 * ramp(s, 8, 14) * (outro ? 1 - ramp(s, 56, 62) : 1);
-      const cutoff = breakdown ? 900 : s < 16 ? 700 + 900 * ramp(s, 8, 16) : 1600 + 2400 * ramp(s, 16, 48);
-      for (let step = 0; step < 16; step++) {
+    // the organ figure: in from bar 8, an octave higher as it rises
+    if (s >= 8 && !settle) {
+      const level = 0.06 * ramp(s, 8, 12) * (1 + 0.6 * rise);
+      for (let step = 0; step < 8; step++) {
         const n = chord.arp[ARP_ORDER[step]];
-        const accent = step % 4 === 0 ? 1 : 0.7;
-        pluck(n, t + step * BEAT / 4, level * accent, cutoff);
+        const when = t + step * BEAT / 2;
+        organNote(n, when, BEAT * 0.45, level * (step % 2 ? 0.75 : 1), 0.3 + 0.5 * rise);
+        if (rise > 0.3) organNote(n + 12, when, BEAT * 0.45, level * 0.5 * rise, 0.6);
       }
     }
+    if (rise > 0.2 && s % 2 === 0) boom(t, 0.22 * rise);
 
     for (let b = 0; b < 4; b++) {
-      const beat = t + b * BEAT;
-      if (groove) kick(beat, s < 18 || s >= 56 ? 0.45 : 0.6);
-      if (groove && (s >= 20 && s < 32 || s >= 42 && s < 58)) bass(chord.root + 12, beat + BEAT / 2, 0.22);
-      if (groove && (s >= 24 && s < 32 || s >= 44 && s < 56)) {
-        hat(beat + BEAT / 2, 0.05);
-        hat(beat + BEAT * 0.75, 0.018);
-      }
-      clock(beat, (groove ? 0.016 : 0.034) * first);
+      clock(t + b * BEAT, (0.05 - 0.015 * rise) * first, b % 2 === 1);
     }
     bar++;
   }

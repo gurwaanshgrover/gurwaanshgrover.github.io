@@ -60,7 +60,8 @@
   transition: opacity .6s ease;
 }
 
-.is-revealing .loop { opacity: 1; }
+/* the orbiting comet and its track are kept for timing (js/loader.js) but never shown */
+.loop { display: none; }
 
 .loop__track,
 .loop__tail {
