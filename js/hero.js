@@ -2,8 +2,8 @@
  * - When the loader ends, its GG mark is swapped for stars in the same shape,
  *   which then burst apart and fly into the figure.
  * - Head and shoulders only, set high so it never sits behind the statement.
- * - Each particle takes an electric-blue tone from the photo's brightness (navy
- *   shadows, vivid blue mid-tones, icy highlights), dense enough to read as a photo.
+ * - Each particle takes a tone of the footer's night sky from the photo's brightness
+ *   (indigo shadows, royal-blue mid-tones, cloud-blue highlights), dense enough to read as a photo.
  * - The figure turns with the mouse; near the pointer its particles scatter,
  *   showing what it is made of, and settle back when the pointer moves on.
  * - Scrolling dissolves the statement, then the figure drifts toward the viewer
@@ -214,15 +214,16 @@
       }
     }
 
-    // brightness becomes an electric-blue ramp: navy shadows (still visible on
-    // black), vivid blue mid-tones, icy white-blue highlights; a pale rim on the outline
+    // brightness becomes the footer's night sky (css/cta.css): its indigo
+    // (#0a1a66) in the shadows, the deep royal blue above the clouds in the
+    // mid-tones, then the clouds' soft blue and blue-white on the highlights
     const RAMP = [
-      [0.00, [0.03, 0.06, 0.22]],
-      [0.20, [0.07, 0.16, 0.55]],
-      [0.42, [0.16, 0.40, 1.00]],
-      [0.64, [0.36, 0.60, 1.00]],
-      [0.84, [0.56, 0.76, 1.00]],
-      [1.00, [0.80, 0.90, 1.00]],
+      [0.00, [0.03, 0.05, 0.20]],
+      [0.22, [0.05, 0.13, 0.48]],
+      [0.45, [0.10, 0.34, 0.82]],
+      [0.66, [0.30, 0.54, 0.93]],
+      [0.84, [0.56, 0.70, 0.91]],
+      [1.00, [0.89, 0.92, 0.97]],
     ];
     const tint = (L) => {
       for (let r = 1; r < RAMP.length; r++) {
@@ -271,8 +272,8 @@
       data[o++] = Math.random();
       const col = sparkle ? [0.85, 0.9, 1] : tint(Math.pow(L, 0.85));
       const rim = edge ? 0.45 : 0;
-      data[o++] = col[0] * (1 - rim) + 0.55 * rim;
-      data[o++] = col[1] * (1 - rim) + 0.7 * rim;
+      data[o++] = col[0] * (1 - rim) + 0.6 * rim;
+      data[o++] = col[1] * (1 - rim) + 0.66 * rim;
       data[o++] = col[2] * (1 - rim) + 1.0 * rim;
     }
 
