@@ -344,7 +344,7 @@
     });
   }
 
-  // ---------- Statement: words near the pointer turn bold, shimmer and glow ----------
+  // ---------- Statement: words near the pointer turn ultra bold ----------
   const pointer = { x: -1e4, y: -1e4 };
   addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { pointer.x = pointer.y = -1e4; });
