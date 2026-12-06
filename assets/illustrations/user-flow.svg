@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220">
+  <!-- A user flow sketched in sticky notes: start, decision, outcome -->
+  <path d="M102 62 C128 62 124 46 148 46" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <path d="M142 40 L150 46 L142 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196 80 C196 112 160 106 160 136" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <path d="M154 130 L160 138 L166 130" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="rotate(-4 60 62)">
+    <rect x="26" y="38" width="80" height="60" rx="10" fill="#b8773b"/>
+    <rect x="20" y="30" width="80" height="60" rx="10" fill="#ffbe7a"/>
+    <circle cx="36" cy="46" r="6" fill="#7a4a1d" opacity=".5"/>
+    <rect x="32" y="62" width="52" height="6" rx="3" fill="#7a4a1d" opacity=".45"/>
+    <rect x="32" y="74" width="34" height="6" rx="3" fill="#7a4a1d" opacity=".45"/>
+  </g>
+
+  <g transform="rotate(3 195 48)">
+    <rect x="156" y="28" width="90" height="56" rx="10" fill="#4760bd"/>
+    <rect x="150" y="20" width="90" height="56" rx="10" fill="#8fb0ff"/>
+    <path d="M166 48 L174 56 L190 40" fill="none" stroke="#14245e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+    <rect x="198" y="38" width="30" height="6" rx="3" fill="#14245e" opacity=".45"/>
+    <rect x="198" y="52" width="22" height="6" rx="3" fill="#14245e" opacity=".45"/>
+  </g>
+
+  <g transform="rotate(-2 158 170)">
+    <rect x="116" y="148" width="96" height="58" rx="10" fill="#b14a68"/>
+    <rect x="110" y="140" width="96" height="58" rx="10" fill="#ff8aa8"/>
+    <rect x="124" y="156" width="56" height="6" rx="3" fill="#6b1d36" opacity=".45"/>
+    <rect x="124" y="168" width="68" height="6" rx="3" fill="#6b1d36" opacity=".45"/>
+    <rect x="124" y="180" width="40" height="6" rx="3" fill="#6b1d36" opacity=".45"/>
+  </g>
+</svg>

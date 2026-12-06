@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220">
+  <!-- An AI assistant card: a question, an answer arriving, and the spark -->
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3346a8"/>
+      <stop offset="1" stop-color="#121848"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffbe7a"/>
+      <stop offset=".6" stop-color="#ff8aa8"/>
+      <stop offset="1" stop-color="#9a7bff"/>
+    </linearGradient>
+  </defs>
+  <rect x="28" y="44" width="200" height="152" rx="26" fill="#070a24"/>
+  <rect x="20" y="34" width="200" height="152" rx="26" fill="url(#glass)"/>
+  <rect x="20.5" y="34.5" width="199" height="151" rx="25.5" fill="none" stroke="#fff" stroke-opacity=".18"/>
+
+  <rect x="96" y="54" width="106" height="30" rx="14" fill="#eef0f8"/>
+  <rect x="110" y="66" width="62" height="6" rx="3" fill="#2a2f55"/>
+
+  <rect x="38" y="96" width="128" height="44" rx="14" fill="#2a3590"/>
+  <rect x="50" y="108" width="96" height="6" rx="3" fill="#8fb0ff"/>
+  <rect x="50" y="121" width="64" height="6" rx="3" fill="#8fb0ff" opacity=".6"/>
+
+  <rect x="38" y="150" width="58" height="24" rx="12" fill="#1c2466"/>
+  <circle cx="54" cy="162" r="4" fill="#fff" opacity=".9"/>
+  <circle cx="67" cy="162" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="162" r="4" fill="#fff" opacity=".3"/>
+
+  <path transform="translate(216 42) scale(34)" fill="url(#spark)" d="M0 -1 C.12 -.12 .12 -.12 1 0 C.12 .12 .12 .12 0 1 C-.12 .12 -.12 .12 -1 0 C-.12 -.12 -.12 -.12 0 -1Z"/>
+  <path transform="translate(186 14) scale(11)" fill="#fff" d="M0 -1 C.12 -.12 .12 -.12 1 0 C.12 .12 .12 .12 0 1 C-.12 .12 -.12 .12 -1 0 C-.12 -.12 -.12 -.12 0 -1Z"/>
+  <path transform="translate(244 84) scale(8)" fill="#ffbe7a" d="M0 -1 C.12 -.12 .12 -.12 1 0 C.12 .12 .12 .12 0 1 C-.12 .12 -.12 .12 -1 0 C-.12 -.12 -.12 -.12 0 -1Z"/>
+</svg>

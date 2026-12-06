@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&family=Inter:wght@300..700&family=Montserrat:wght@200..600&family=Pinyon+Script&display=swap">
   <link rel="stylesheet" href="css/base.css?v=20261208030000">
   <link rel="stylesheet" href="css/loader.css?v=20261207270000">
-  <link rel="stylesheet" href="css/hero.css?v=20261207270000">
+  <link rel="stylesheet" href="css/hero.css?v=20261208040000">
   <link rel="stylesheet" href="css/work.css?v=20261207270000">
-  <link rel="stylesheet" href="css/about.css?v=20261207270000">
+  <link rel="stylesheet" href="css/about.css?v=20261208040000">
   <link rel="stylesheet" href="css/cta.css?v=20261207270000">
   <link rel="stylesheet" href="css/type.css?v=20261207270000">
 </head>
@@ -64,13 +64,23 @@
 
   <!-- ===================== Hero ===================== -->
   <main>
-    <!-- Tall section with a sticky stage: scrolling dissolves the statement, then the figure -->
+    <!-- Tall section with a sticky stage: the statement in dots fills it; scrolling scatters them -->
     <section class="hero" id="home" aria-label="Introduction">
       <div class="hero__stage">
-        <canvas class="hero__figure" aria-hidden="true"></canvas>
+        <!-- the tools of the trade, drifting round the edge (drawn in assets/illustrations) -->
+        <div class="hero__art" aria-hidden="true">
+          <img class="art art--pen" src="assets/illustrations/pen-tool.svg" alt="" style="--z:1.2;--r:-8deg">
+          <img class="art art--phone" src="assets/illustrations/prototype.svg" alt="" style="--z:1;--r:9deg">
+          <img class="art art--chat" src="assets/illustrations/ai-chat.svg" alt="" style="--z:.8;--r:6deg">
+          <img class="art art--flow" src="assets/illustrations/user-flow.svg" alt="" style="--z:1.1;--r:-7deg">
+          <img class="art art--cursor" src="assets/illustrations/cursor.svg" alt="" style="--z:1.6;--r:-12deg">
+          <img class="art art--toggle" src="assets/illustrations/toggle.svg" alt="" style="--z:.6;--r:10deg">
+        </div>
 
-        <!-- three lines under the portrait; words turn ultra bold under the pointer (js/hero.js) -->
-        <h1 class="hero__statement"><span class="hero__line">Step into the world of a</span> <span class="hero__line">designer who turns knowledge</span> <span class="hero__line">into designs that make sense.</span></h1>
+        <canvas class="hero__dots" aria-hidden="true"></canvas>
+
+        <!-- drawn in dots by js/hero.js; this is the text for screen readers and search -->
+        <h1 class="visually-hidden">Enter the world of a designer creating AI experiences</h1>
 
         <a class="scroll-cue reveal" style="--d:1.4s" href="#projects" aria-label="Scroll to featured work">
           <span class="scroll-cue__track"><span class="scroll-cue__dot"></span></span>
@@ -126,74 +136,8 @@
       </div>
     </section>
 
-    <!-- ===================== Experience ===================== -->
-    <section class="xp" id="experience" aria-labelledby="xp-title">
-      <header class="xp__head">
-        <h2 class="xp__title" id="xp-title">Experience</h2>
-        <p class="xp__intro">Orbits so far: the teams, products and problems that shaped how I design.</p>
-      </header>
-
-      <ol class="xp__list">
-        <li class="xp-item is-current">
-          <details open>
-            <summary>
-              <span class="xp-item__dates" data-from="2024-08">Aug 2024 to Present</span>
-              <span class="xp-item__company">Accenture Song</span>
-              <span class="xp-item__role">Interaction Designer<small>Full time</small></span>
-              <span class="xp-item__toggle" aria-hidden="true"></span>
-            </summary>
-            <ul class="xp-item__points">
-              <li>Worked on UX for the 360° Value Navigator, a strategic KPI reporting platform serving 500+ executive stakeholders.</li>
-              <li>Contributed to the report generation effort, based on stakeholder workflow improvements.</li>
-              <li>Helped improve delivery through reusable design systems and UI components.</li>
-              <li>Contributed to internal design innovation initiatives, improving design system consistency and delivery across multiple projects.</li>
-              <li>Worked on digital products for a California based workplace safety and health government agency.</li>
-            </ul>
-          </details>
-        </li>
-        <li class="xp-item">
-          <details>
-            <summary>
-              <span class="xp-item__dates" data-from="2024-05" data-to="2024-07">May to Jul 2024</span>
-              <span class="xp-item__company">Iprop 91</span>
-              <span class="xp-item__role">User Experience Designer<small>Internship</small></span>
-              <span class="xp-item__toggle" aria-hidden="true"></span>
-            </summary>
-            <ul class="xp-item__points">
-              <li>Designed responsive web platforms and dashboards, improving usability and optimising user flows across core business features.</li>
-              <li>Built high-fidelity UI prototypes using modern visual design principles and responsive interaction patterns.</li>
-            </ul>
-          </details>
-        </li>
-        <li class="xp-item">
-          <details>
-            <summary>
-              <span class="xp-item__dates" data-from="2024-01" data-to="2024-04">Jan to Apr 2024</span>
-              <span class="xp-item__company">Epack-Prefab</span>
-              <span class="xp-item__role">User Interface Designer<small>Internship</small></span>
-              <span class="xp-item__toggle" aria-hidden="true"></span>
-            </summary>
-            <ul class="xp-item__points">
-              <li>Redesigned the corporate website to improve information architecture, visual hierarchy and mobile responsiveness.</li>
-            </ul>
-          </details>
-        </li>
-        <li class="xp-item">
-          <details>
-            <summary>
-              <span class="xp-item__dates" data-from="2020" data-to="2024">2020 to 2024</span>
-              <span class="xp-item__company">Chitkara University</span>
-              <span class="xp-item__role">Bachelor of Design<small>Education</small></span>
-              <span class="xp-item__toggle" aria-hidden="true"></span>
-            </summary>
-            <ul class="xp-item__points">
-              <li>Studied user experience design, interaction design, usability, design systems and responsive digital product design.</li>
-              <li>Developed skills in user research, prototyping, visual communication and human-centred problem solving.</li>
-            </ul>
-          </details>
-        </li>
-      </ol>
-
+    <!-- ===================== Awards ===================== -->
+    <section class="xp" id="awards" aria-labelledby="awards-title">
       <div class="xp__extra">
         <!-- awards: a table over a giant outlined word that lights up around the pointer (js/about.js) -->
         <div class="awards">
@@ -212,7 +156,7 @@
             </svg>
           </div>
           <div class="awards__head">
-            <h3 class="awards__title">Awards</h3>
+            <h2 class="awards__title" id="awards-title">Awards</h2>
             <p class="awards__count"><i class="awards__star" aria-hidden="true"></i><span>02</span><span class="visually-hidden"> recognitions</span></p>
           </div>
           <div class="awards__table">
@@ -334,9 +278,7 @@
   <script src="js/slowmo.js?v=20261207270000"></script>
   <script src="js/space.js?v=20261207270000"></script>
   <script src="js/loader.js?v=20261207270000"></script>
-  <script src="js/portrait.js?v=20261207270000"></script>
-  <script src="js/portrait-mask.js?v=20261207270000"></script>
-  <script src="js/hero.js?v=20261207270000"></script>
+  <script src="js/hero.js?v=20261208050000"></script>
   <script src="js/work.js?v=20261207270000"></script>
   <script src="js/about.js?v=20261207270000"></script>
   <script src="js/constellation.js?v=20261207270000"></script>
