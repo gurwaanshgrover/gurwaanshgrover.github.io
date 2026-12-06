@@ -313,6 +313,9 @@
 /* on the homepage the awards stand alone, without the experience list above */
 #awards .xp__extra { margin-top: 0; }
 
+/* the last section before the footer: space starts to turn night-blue toward its clouds */
+#awards { background: linear-gradient(180deg, var(--bg) 0, var(--bg) 45%, #01030f 72%, #030a2e 100%); }
+
 .xp__label {
   display: flex;
   align-items: center;

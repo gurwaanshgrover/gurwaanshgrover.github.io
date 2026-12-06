@@ -6,9 +6,6 @@
   --kn-hue: #8fb0ff;     /* the active area's colour, set by knowledge.js */
   position: relative;
   z-index: 10;
-  /* the header scrolls by, then the stage pins for half a screen; the areas move on by themselves */
-  padding-bottom: 50vh;
-  padding-bottom: 50svh;
   background: var(--bg);
 }
 
@@ -49,6 +46,11 @@
 
 .kn__title { margin: 0; max-width: 14ch; }
 .kn__title em { font-style: normal; color: var(--fg-dim); }
+
+/* the header scrolls by, then the stage pins over this for half a screen while the
+   areas move on by themselves (a spacer, not padding: a pinned element can't
+   travel through its section's padding, which left an empty gap) */
+.kn__dwell { height: 50vh; height: 50svh; }
 
 /* ---------- One area at a time ---------- */
 

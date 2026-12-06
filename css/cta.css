@@ -2,6 +2,8 @@
 
 .cta-footer {
   --blue: #2a37ff;
+  --cta-from: #030a2e;      /* the night blue Awards fades into */
+  --cta-mid: #020628;
   position: relative;
   z-index: 10;
   display: flex;
@@ -13,8 +15,8 @@
   overflow: hidden;
   text-align: center;
   /* deep space settles into a night-blue sky above the clouds
-     (--cta-from: the colour of the section above) */
-  background: linear-gradient(180deg, var(--cta-from, #000) 0, #000 30%, #020525 68%, #0a1a66 100%);
+     (--cta-from / --cta-mid: the colour of the section above, carried on) */
+  background: linear-gradient(180deg, var(--cta-from, #000) 0, var(--cta-mid, #000) 30%, #020525 68%, #0a1a66 100%);
 }
 
 /* the sea of clouds along the bottom: assets/footer-clouds.jpg cropped to its
