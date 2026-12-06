@@ -125,8 +125,9 @@ blockquote,
   color: inherit;
 }
 
-/* ---------- Section titles: one size everywhere, set by Featured Work ---------- */
-:root :is(.work__title, .kn__title, .awards__title, .ab-expertise__title, .fb__title, .cta-footer__title) {
+/* ---------- Section titles: one size everywhere, set by Featured Work
+   (the footer keeps its own poster type) ---------- */
+:root :is(.work__title, .kn__title, .awards__title, .ab-expertise__title, .fb__title) {
   font-family: var(--display);
   font-size: clamp(44px, 8.2vw, 148px);
   font-weight: 500;
