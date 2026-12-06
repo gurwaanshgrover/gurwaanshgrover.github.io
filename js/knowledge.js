@@ -42,7 +42,6 @@
     active = idx;
     mods.forEach((m, i) => {
       m.classList.toggle('is-on', i === idx);
-      m.classList.toggle('is-past', i < idx);
     });
     section.style.setProperty('--kn-hue', `#${COLOURS[idx].toString(16)}`);
   }
