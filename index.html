@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&family=Inter:wght@300..700&family=Montserrat:wght@200..600&family=Pinyon+Script&display=swap">
   <link rel="stylesheet" href="css/base.css?v=20261208030000">
   <link rel="stylesheet" href="css/loader.css?v=20261207270000">
-  <link rel="stylesheet" href="css/hero.css?v=20261208040000">
+  <link rel="stylesheet" href="css/hero.css?v=20261208060000">
   <link rel="stylesheet" href="css/work.css?v=20261207270000">
-  <link rel="stylesheet" href="css/about.css?v=20261208040000">
+  <link rel="stylesheet" href="css/about.css?v=20261208060000">
   <link rel="stylesheet" href="css/cta.css?v=20261207270000">
   <link rel="stylesheet" href="css/type.css?v=20261207270000">
 </head>
@@ -64,23 +64,13 @@
 
   <!-- ===================== Hero ===================== -->
   <main>
-    <!-- Tall section with a sticky stage: the statement in dots fills it; scrolling scatters them -->
+    <!-- Tall section with a sticky stage: scrolling dissolves the statement, then the figure -->
     <section class="hero" id="home" aria-label="Introduction">
       <div class="hero__stage">
-        <!-- the tools of the trade, drifting round the edge (drawn in assets/illustrations) -->
-        <div class="hero__art" aria-hidden="true">
-          <img class="art art--pen" src="assets/illustrations/pen-tool.svg" alt="" style="--z:1.2;--r:-8deg">
-          <img class="art art--phone" src="assets/illustrations/prototype.svg" alt="" style="--z:1;--r:9deg">
-          <img class="art art--chat" src="assets/illustrations/ai-chat.svg" alt="" style="--z:.8;--r:6deg">
-          <img class="art art--flow" src="assets/illustrations/user-flow.svg" alt="" style="--z:1.1;--r:-7deg">
-          <img class="art art--cursor" src="assets/illustrations/cursor.svg" alt="" style="--z:1.6;--r:-12deg">
-          <img class="art art--toggle" src="assets/illustrations/toggle.svg" alt="" style="--z:.6;--r:10deg">
-        </div>
+        <canvas class="hero__figure" aria-hidden="true"></canvas>
 
-        <canvas class="hero__dots" aria-hidden="true"></canvas>
-
-        <!-- drawn in dots by js/hero.js; this is the text for screen readers and search -->
-        <h1 class="visually-hidden">Enter the world of a designer creating AI experiences</h1>
+        <!-- three lines under the portrait; words turn ultra bold under the pointer (js/hero.js) -->
+        <h1 class="hero__statement"><span class="hero__line">Step into the world of a</span> <span class="hero__line">designer who turns knowledge</span> <span class="hero__line">into designs that make sense.</span></h1>
 
         <a class="scroll-cue reveal" style="--d:1.4s" href="#projects" aria-label="Scroll to featured work">
           <span class="scroll-cue__track"><span class="scroll-cue__dot"></span></span>
@@ -278,7 +268,9 @@
   <script src="js/slowmo.js?v=20261207270000"></script>
   <script src="js/space.js?v=20261207270000"></script>
   <script src="js/loader.js?v=20261207270000"></script>
-  <script src="js/hero.js?v=20261208050000"></script>
+  <script src="js/portrait.js?v=20261207270000"></script>
+  <script src="js/portrait-mask.js?v=20261207270000"></script>
+  <script src="js/hero.js?v=20261208060000"></script>
   <script src="js/work.js?v=20261207270000"></script>
   <script src="js/about.js?v=20261207270000"></script>
   <script src="js/constellation.js?v=20261207270000"></script>
