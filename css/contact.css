@@ -374,13 +374,15 @@ main { position: relative; z-index: 10; }
   .ct-view__corner--left { order: 2; }
   .ct-view__corner--right { text-align: center; }
 
-  /* the channels */
-  .ct-links { padding-top: 40px; }
-  .ct-intro__facts div { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; }
+  /* the channels, centred */
+  .ct-links { padding-top: 40px; text-align: center; }
+  .ct-intro__facts div { grid-template-columns: 1fr; justify-items: center; gap: 4px; padding: 12px 0; }
   .ct-intro__facts dt { font-size: 10px; }
-  .ct-row { grid-template-columns: 1fr 26px; padding: 16px 4px; }
-  .ct-row__value { font-size: clamp(20px, 6.2vw, 26px); overflow-wrap: normal; }
-  .ct-row__arrow { width: 22px; height: 22px; }
+  .ct-intro__facts dd { justify-content: center; }
+  /* an empty column on the left balances the arrow so the value sits dead centre */
+  .ct-row { grid-template-columns: 26px 1fr 26px; justify-items: center; padding: 16px 4px; }
+  .ct-row__value { grid-column: 2; font-size: clamp(20px, 6.2vw, 26px); overflow-wrap: normal; }
+  .ct-row__arrow { grid-column: 3; width: 22px; height: 22px; }
   .ct-links__foot { align-items: center; text-align: center; font-size: 11px; }
 }
 
