@@ -1,5 +1,6 @@
-/* Knowledge on board: a space station turns in a tall, sticky section, and each of
- * its areas of knowledge comes up beside it as you scroll.
+/* Knowledge on board: a space station turns in a pinned section, and its areas of
+ * knowledge come up beside it one after another, each held for as long as it takes
+ * to read, then the next; the cycle pauses while the section is off screen.
  * - The station is modelled in three.js after an orbital ring station: a spine of
  *   stacked modules with docking ports and an antenna mast, three rings of segmented
  *   habitat (largest on top) with lit windows and collars, lattice-truss spokes, and
@@ -7,8 +8,9 @@
  * - Everything is painted on canvases at load (weathered hull plating with its own
  *   relief map, solar cells, the light the metal reflects), so there
  *   are no model or image files to download.
- * - Scrolling brings the station closer and turns it; the ring (or spine) of the
- *   active area lights its windows in that area's colour.
+ * - When the section arrives the station drifts closer, then turns a little for
+ *   each area; the ring (or spine) of the active area lights its windows in that
+ *   area's colour.
  */
 (() => {
   const section = document.querySelector('.kn');
@@ -23,28 +25,52 @@
 
   const COLOURS = [0x8fb0ff, 0x9a7bff, 0xff8aa8, 0xffbe7a, 0x7fe0c0];
 
-  // ---------- Scroll → which area is up ----------
-  const INTRO = 0.08;                       // the station approaches first
-  const STEP = (1 - INTRO - 0.06) / mods.length;
-  let progress = 0;
+  // ---------- Areas, one at a time, for as long as it takes to read ----------
   let active = -1;
+  let steps = 0;                              // areas shown so far: the station keeps turning forward
+  let seenAt = null;                          // when the section first came into view
+  let inView = false;
+  let timer = 0;
 
-  function onScroll() {
-    const r = section.getBoundingClientRect();
-    const range = section.offsetHeight - innerHeight;
-    progress = range > 0 ? clamp01(-r.top / range) : 0;
-    const idx = Math.min(mods.length - 1, Math.floor((progress - INTRO) / STEP));
-    if (idx === active) return;
+  // a beat to take in the title, then time for each skill's words
+  const readTime = (m) => {
+    const words = m.querySelector('.kn-mod__skills').textContent.trim().split(/\s+/).length;
+    return 2000 + words * 330;
+  };
+
+  function show(idx) {
     active = idx;
     mods.forEach((m, i) => {
       m.classList.toggle('is-on', i === idx);
       m.classList.toggle('is-past', i < idx);
     });
-    section.style.setProperty('--kn-hue', `#${COLOURS[Math.max(idx, 0)].toString(16)}`);
+    section.style.setProperty('--kn-hue', `#${COLOURS[idx].toString(16)}`);
   }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
+
+  function next() {
+    clearTimeout(timer);
+    if (!inView) return;
+    show((active + 1) % mods.length);
+    steps++;
+    timer = setTimeout(next, readTime(mods[active]));
+  }
+
+  // runs while most of the stage is on screen, and picks up where it left off
+  function check() {
+    const r = stage.getBoundingClientRect();
+    const shown = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / Math.max(1, Math.min(r.height, innerHeight));
+    const now = shown > 0.6;
+    if (now === inView) return;
+    inView = now;
+    clearTimeout(timer);
+    if (!inView) return;
+    if (seenAt === null) seenAt = performance.now();
+    // the first area waits a moment for the station to arrive
+    timer = setTimeout(next, active < 0 ? 900 : readTime(mods[active]));
+  }
+  addEventListener('scroll', check, { passive: true });
+  addEventListener('resize', check);
+  check();
 
   // ---------- Renderer ----------
   const THREE = window.THREE;
@@ -537,6 +563,7 @@
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '100px' }).observe(section);
 
     const glow = new THREE.Color();
+    let turn = 0;
     let time = 0;
     let last = performance.now();
     function frame(now) {
@@ -546,19 +573,20 @@
       if (!visible) return;
       time += reduceMotion ? 0 : dt;
 
-      const p = progress;
-      // approach, then a slow turn through the areas; a narrow screen sees less
-      // across, so there the camera stands further back
-      const near = smooth(0, INTRO + STEP, p);
+      // the station drifts in when the section arrives; a narrow screen sees
+      // less across, so there the camera stands further back
+      const near = seenAt === null ? 0 : smooth(0, 2200, now - seenAt);
       const fit = Math.max(1, 0.8 / camera.aspect);
-      const dist = ((wide ? 52 : 46) - near * 16 + smooth(0.9, 1, p) * 8) * fit;
+      const dist = ((wide ? 52 : 46) - near * 16) * fit;
       look.x += (look.tx - look.x) * 0.05;
       look.y += (look.ty - look.y) * 0.05;
       camera.position.set(look.x * 3, 2 + look.y * -2, dist);
       camera.lookAt(0, 0, 0);
       // on a wide screen the station sits right of the text; on a phone, up top
       station.position.set(wide ? 6.2 : 0, wide ? 0 : 3.2 * fit, 0);
-      station.rotation.y = p * Math.PI * 1.4 + time * 0.03;
+      // a slow drift, plus a turn toward a new face for each area
+      turn += (steps * 1.25 - turn) * (1 - Math.exp(-dt * 1.6));
+      station.rotation.y = turn + time * 0.03;
 
       rings.forEach((r, i) => {
         r.g.rotation.y += r.cfg.speed * dt * (reduceMotion ? 0 : 1);
