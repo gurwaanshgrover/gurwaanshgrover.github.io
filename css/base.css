@@ -210,7 +210,7 @@ button {
   pointer-events: none;
 }
 
-.nav__home { display: block; width: 52px; }
+.nav__home { display: block; flex-shrink: 0; width: 52px; }
 .nav__home svg { display: block; width: 100%; height: auto; fill: var(--fg); }
 
 .nav__actions {
@@ -489,10 +489,9 @@ button {
   .nav__back:hover { transform: translateY(-2px); }
 }
 
+/* phones get the same header on every page: logo, sound, Wanna Talk?, Menu (Menu → Projects replaces Back) */
 @media (max-width: 640px) {
-  .nav__back { position: static; transform: none; margin-left: auto; margin-right: 8px; padding: 0 14px; }
-  .nav__back:hover { transform: none; }
-  .nav__back span { display: none; }
+  .nav__back { display: none; }
 }
 
 /* ---------- Page transitions (js/transitions.js): a soft fade through deep space ---------- */
