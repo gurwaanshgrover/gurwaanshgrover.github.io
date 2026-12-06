@@ -8,11 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&family=Inter:wght@300..700&family=Montserrat:wght@200..600&family=Pinyon+Script&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261208030000">
+  <link rel="stylesheet" href="css/base.css?v=20261209020000">
   <link rel="stylesheet" href="css/loader.css?v=20261207270000">
   <link rel="stylesheet" href="css/hero.css?v=20261208060000">
   <link rel="stylesheet" href="css/work.css?v=20261207270000">
   <link rel="stylesheet" href="css/about.css?v=20261208060000">
+  <link rel="stylesheet" href="css/knowledge.css?v=20261209050000">
   <link rel="stylesheet" href="css/cta.css?v=20261207270000">
   <link rel="stylesheet" href="css/type.css?v=20261207270000">
 </head>
@@ -70,7 +71,7 @@
         <canvas class="hero__figure" aria-hidden="true"></canvas>
 
         <!-- three lines under the portrait; words turn ultra bold under the pointer (js/hero.js) -->
-        <h1 class="hero__statement"><span class="hero__line">Step into the world of a</span> <span class="hero__line">designer who turns knowledge</span> <span class="hero__line">into designs that make sense.</span></h1>
+        <h1 class="hero__statement"><span class="hero__line">Enter the world of a</span> <span class="hero__line">designer creating AI</span> <span class="hero__line">experiences with knowledge</span></h1>
 
         <a class="scroll-cue reveal" style="--d:1.4s" href="#projects" aria-label="Scroll to featured work">
           <span class="scroll-cue__track"><span class="scroll-cue__dot"></span></span>
@@ -99,30 +100,42 @@
       </div>
     </section>
 
-    <!-- ===================== About: manifesto ===================== -->
-    <section class="manifesto" id="about" aria-labelledby="manifesto-title">
+    <!-- ===================== About: knowledge on board =====================
+         A tall section with a sticky stage: a space station turns as you scroll and
+         each of its modules brings up an area of knowledge (js/knowledge.js) -->
+    <section class="kn" id="about" aria-labelledby="kn-title">
+      <div class="kn__stage">
+        <canvas class="kn__station" aria-hidden="true"></canvas>
 
-      <h2 class="manifesto__title" id="manifesto-title">Where Knowledge Becomes Meaningful Experiences</h2>
+        <h2 class="visually-hidden" id="kn-title">Knowledge</h2>
 
-      <div class="manifesto__body">
-        <figure class="device" aria-label="Screens from recent work">
-          <div class="device__frame">
-            <div class="device__screen">
-              <img class="is-on" src="assets/projects/value-screen.svg?v=20261206b" alt="360° Value Navigator home screen (demo data)">
-              <img src="assets/projects/torque-screen.svg?v=20261206b" alt="Torque Business Intelligence home screen (demo data)">
-              <img src="assets/projects/atlas-screen.svg?v=20261206b" alt="Atlas Freight Intelligence home screen (demo data)">
-            </div>
-          </div>
-        </figure>
-
-        <div class="manifesto__copy">
-          <p class="manifesto__lead">I don't design to decorate. I design to make complex systems feel simple: enterprise data, AI and everyday workflows shaped into experiences people actually understand.</p>
-          <p class="manifesto__text"><span data-tenure-words="2024-08">Two and a half years</span> at Accenture Song taught me that clarity is the most powerful thing a screen can offer.</p>
-          <dl class="stats">
-            <div><dt>Years at Accenture Song</dt><dd data-count="2.5" data-tenure="2024-08">2.5</dd></div>
-            <div><dt>iF Design Award</dt><dd>2026</dd></div>
-          </dl>
-        </div>
+        <ol class="kn__list">
+          <li class="kn-mod">
+            <span class="kn-mod__n">01</span>
+            <h3 class="kn-mod__title">Interface Design</h3>
+            <ul class="kn-mod__skills"><li style="--j:0">Layout Models</li><li style="--j:1">Grid Systems</li><li style="--j:2">Proximity</li><li style="--j:3">Design Systems</li><li style="--j:4">Prototypes</li><li style="--j:5">Interactions</li></ul>
+          </li>
+          <li class="kn-mod">
+            <span class="kn-mod__n">02</span>
+            <h3 class="kn-mod__title">Interactions</h3>
+            <ul class="kn-mod__skills"><li style="--j:0">Micro Interactions</li><li style="--j:1">Motion Design</li><li style="--j:2">Feedback</li><li style="--j:3">Custom Animations</li><li style="--j:4">Delight</li></ul>
+          </li>
+          <li class="kn-mod">
+            <span class="kn-mod__n">03</span>
+            <h3 class="kn-mod__title">User Research</h3>
+            <ul class="kn-mod__skills"><li style="--j:0">Discover Insights</li><li style="--j:1">Conduct Research</li><li style="--j:2">Stakeholder Management</li><li style="--j:3">Usability Testing</li></ul>
+          </li>
+          <li class="kn-mod">
+            <span class="kn-mod__n">04</span>
+            <h3 class="kn-mod__title">Human-Centred Design</h3>
+            <ul class="kn-mod__skills"><li style="--j:0">User Empathy</li><li style="--j:1">Problem Solving</li><li style="--j:2">User Journey</li><li style="--j:3">Ideation</li><li style="--j:4">Storytelling</li></ul>
+          </li>
+          <li class="kn-mod">
+            <span class="kn-mod__n">05</span>
+            <h3 class="kn-mod__title">Creativity</h3>
+            <ul class="kn-mod__skills"><li style="--j:0">Think Outside the Box</li><li style="--j:1">Beyond the Brief</li></ul>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -270,13 +283,15 @@
   <script src="js/loader.js?v=20261207270000"></script>
   <script src="js/portrait.js?v=20261207270000"></script>
   <script src="js/portrait-mask.js?v=20261207270000"></script>
-  <script src="js/hero.js?v=20261208060000"></script>
+  <script src="js/hero.js?v=20261209010000"></script>
   <script src="js/work.js?v=20261207270000"></script>
-  <script src="js/about.js?v=20261207270000"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="js/knowledge.js?v=20261209050000"></script>
+  <script src="js/about.js?v=20261209010000"></script>
   <script src="js/constellation.js?v=20261207270000"></script>
   <script src="js/cta.js?v=20261207270000"></script>
   <script src="js/transitions.js?v=20261207270000"></script>
-  <script src="js/nav.js?v=20261207270000"></script>
+  <script src="js/nav.js?v=20261209020000"></script>
   <script src="js/sound.js?v=20261207270000"></script>
   <script src="js/aura.js?v=20261207270000"></script>
   <script src="js/cursor.js?v=20261207270000"></script>

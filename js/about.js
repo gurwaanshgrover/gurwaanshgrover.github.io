@@ -143,7 +143,11 @@
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
+})();
 
+/* Awards: the outlined word lights up around the pointer (stands on its own, as the
+ * manifesto above it is no longer on the homepage) */
+(() => {
   // ---------- Awards: the outlined word lights up around the pointer ----------
   const awards = document.querySelector('.awards');
   if (awards && matchMedia('(hover: hover)').matches) {

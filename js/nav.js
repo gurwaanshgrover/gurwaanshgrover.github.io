@@ -32,9 +32,16 @@
       '<svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>');
   }
 
+  // the page behind blurs and dims while the menu is open
+  const scrim = document.createElement('div');
+  scrim.className = 'menu-scrim';
+  scrim.setAttribute('aria-hidden', 'true');
+  document.body.append(scrim);
+
   let hideTimer = 0;
   function setOpen(open) {
     clearTimeout(hideTimer);
+    document.documentElement.classList.toggle('is-menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     label.textContent = open ? 'Close' : 'Menu';
     if (open) {

@@ -323,6 +323,21 @@ button {
 
 /* ---------- Dropdown ---------- */
 
+/* behind the open menu the page softly blurs and dims (added by js/nav.js) */
+.menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 99;               /* just under the header */
+  background: rgba(0, 0, 0, .35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .45s ease, visibility 0s linear .45s;
+}
+
+.is-menu-open .menu-scrim { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+
 .menu {
   --hover: #e6e8fb;
   --blue: #3d5afe;               /* the site's blue (the Wanna Talk? hover) */

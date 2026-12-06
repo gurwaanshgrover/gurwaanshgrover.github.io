@@ -2,8 +2,8 @@
  * - When the loader ends, its GG mark is swapped for stars in the same shape,
  *   which then burst apart and fly into the figure.
  * - Head and shoulders only, set high so it never sits behind the statement.
- * - Each particle takes a tone of the footer's night sky from the photo's brightness
- *   (indigo shadows, royal-blue mid-tones, cloud-blue highlights), dense enough to read as a photo.
+ * - Each particle takes a moonlit tone from the photo's brightness
+ *   (slate shadows, silver mid-tones, white highlights), dense enough to read as a photo.
  * - The figure holds still; near the pointer its particles scatter,
  *   showing what it is made of, and settle back when the pointer moves on.
  * - Scrolling dissolves the statement, then the figure drifts toward the viewer
@@ -214,16 +214,15 @@
       }
     }
 
-    // brightness becomes the footer's night sky (css/cta.css): its indigo
-    // (#0a1a66) in the shadows, the deep royal blue above the clouds in the
-    // mid-tones, then the clouds' soft blue and blue-white on the highlights
+    // brightness becomes moonlight: a cool slate in the shadows, silver in the
+    // mid-tones and near-white on the highlights, so the figure glows against space
     const RAMP = [
-      [0.00, [0.03, 0.05, 0.20]],
-      [0.22, [0.05, 0.13, 0.48]],
-      [0.45, [0.10, 0.34, 0.82]],
-      [0.66, [0.30, 0.54, 0.93]],
-      [0.84, [0.56, 0.70, 0.91]],
-      [1.00, [0.89, 0.92, 0.97]],
+      [0.00, [0.07, 0.08, 0.12]],
+      [0.22, [0.22, 0.24, 0.31]],
+      [0.45, [0.50, 0.53, 0.60]],
+      [0.66, [0.74, 0.76, 0.82]],
+      [0.84, [0.90, 0.91, 0.94]],
+      [1.00, [1.00, 1.00, 1.00]],
     ];
     const tint = (L) => {
       for (let r = 1; r < RAMP.length; r++) {
