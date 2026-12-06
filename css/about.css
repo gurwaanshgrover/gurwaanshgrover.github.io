@@ -374,8 +374,10 @@
   mask-image: radial-gradient(circle var(--r) at var(--cx) var(--cy), #000 20%, transparent 100%);
 }
 
-.awards__lit text { fill: url(#awards-glow); fill-opacity: .3; stroke: url(#awards-glow); stroke-width: 2.4; filter: drop-shadow(0 0 10px rgba(150, 130, 255, .55)); }
-.awards__lit { transition: opacity .5s ease; }
+.awards__lit text { fill: url(#awards-glow); fill-opacity: .3; stroke: url(#awards-glow); stroke-width: 2.4; filter: drop-shadow(0 0 10px rgba(80, 110, 255, .6)); }
+/* the site's blues; shown only while the pointer is over the word, fading out after */
+.awards__lit { opacity: 0; transition: opacity .6s ease; }
+.awards.is-lit .awards__lit { opacity: 1; transition-duration: .3s; }
 
 .awards__head {
   display: flex;
