@@ -172,11 +172,12 @@
 
     function deck(s) {
       const name = s.label || s.heading || s.type;
+      // an editorial bar, like a printed deck: arrow button and pill label left, brand and page right
       const bar = h('div.dk-bar', { 'aria-hidden': 'true' },
+        h('span.dk-bar__arrow', null, arrow()),
+        s.label && h('span.dk-bar__pill', null, s.label),
         h('span.dk-bar__brand', null, brand.name || p.title),
-        h('span', null, s.label || ''),
-        h('span', null, `Case ${pad(index + 1)}`),
-        h('span.dk-bar__no', null, pad(panels.length + 1)));
+        h('span.dk-bar__no', null, `P.${pad(panels.length + 1)}`));
       // themed decks get a decorative layer behind every slide; Pro_Team's hero,
       // accent and quote slides also hold a glass crystal that turns with the pointer
       const fx = p.deck && h('span.dk-fx', { 'aria-hidden': 'true' });
@@ -191,7 +192,7 @@
         // a huge wordmark bleeding off the bottom, three short columns above it
         case 'd-hero':
           return make('',
-            h('div.dk-hero__cols', null, s.cols.map((t) => para('p', t))),
+            h('div.dk-hero__cols', null, para('p', s.cols[0])),
             s.tags && tags(s.tags),
             h('p.dk-hero__word.dk-display', { 'data-fit': '', 'aria-hidden': 'true' }, s.word));
 
@@ -203,7 +204,6 @@
               h('div', null,
                 display('h2.dk-ov__title', s.heading || 'Project overview'),
                 para('p.dk-ov__lead', s.lead),
-                s.text && para('p.dk-body', s.text),
                 // or a row of stat cards
                 s.strip && h('ul.dk-ov__stats', null, s.strip.map(([n, t]) => h('li', null, h('b', null, n), h('span', null, t)))))),
             s.src && media(s.src, s.alt, 'figure.dk-media.dk-ov__strip', s.bg));
@@ -215,12 +215,10 @@
               h('div.dk-prob__head', null,
                 s.kicker && h('p.dk-kicker', null, s.kicker),
                 s.heading && display('h2.dk-title', s.heading),
-                s.text && para('p.dk-body', s.text),
                 pic(s, 'figure.dk-media.dk-prob__media')),
               h('ol.dk-prob__list', null, s.words.map((w, i) => h('li', null,
                 h('span.dk-prob__n', null, pad(i + 1)),
-                h('strong', null, w.w),
-                w.note && h('small', null, w.note))))));
+                h('strong', null, w.w))))));
 
         case 'd-stats':
           return make(`${s.src ? '.has-media' : ''}${s.charts ? '.has-charts' : ''}`,
@@ -231,7 +229,7 @@
               // the solution's effect: before/after, a trend across launch, a ring
               s.charts && h('div.dk-impact', null, s.charts.map(chart)),
               s.charts && s.note && h('p.dk-note.dk-impact__note', null, s.note),
-              h('ul.dk-stats', null, s.stats.map((st) => h('li', null,
+              !s.charts && h('ul.dk-stats', null, s.stats.map((st) => h('li', null,
                 h('span.dk-stats__n.dk-display', null, st.n, st.unit && h('sup', null, st.unit)),
                 para('span.dk-stats__l', st.l))))));
 
@@ -322,7 +320,7 @@
               h('div.dk-screen__side', null,
                 s.kicker && h('p.dk-kicker', null, s.kicker),
                 title(),
-                s.text && para('p.dk-body', s.text),
+                !s.notes && s.text && para('p.dk-body', s.text),
                 s.notes && h('ol.dk-notes', null, s.notes.map((n, i) => h('li', null,
                   h('span', null, pad(i + 1)), para('p', n))))),
               media(s.src, s.alt, `figure.dk-media.dk-screen__media${s.cover ? '.is-cover' : ''}`, s.bg, s.crop)));
@@ -369,9 +367,7 @@
                 h('strong', null, c2.name), h('small', null, c2.hex.toUpperCase())))),
               h('div.dk-sys__type', null,
                 h('span.dk-sys__aa.dk-display', { 'aria-hidden': 'true' }, 'Aa'),
-                h('p.dk-sys__alpha.dk-display', { 'aria-hidden': 'true' }, 'ABCDEFGHIJKLM nopqrstuvwxyz 0123456789'),
-                h('strong', null, brand.fontName || ''),
-                s.typeNote && h('small', null, s.typeNote))),
+                h('strong', null, brand.fontName || ''))),
             s.parts && h('div.dk-sys__parts', null, h('p.dk-kicker', null, 'Components'), tags(s.parts)));
 
         // introducing the product's AI: its own mark, who it is, three traits, and its first screen
@@ -379,11 +375,10 @@
           return make('',
             h('div.dk-ai', null,
               h('div.dk-ai__side', null,
-                h('img.dk-ai__logo', { src: s.logo, alt: `${s.label} logo`, decoding: 'async' }),
+                s.logo && h('img.dk-ai__logo', { src: s.logo, alt: `${s.label} logo`, decoding: 'async' }),
                 s.kicker && h('p.dk-kicker', null, s.kicker),
                 title(),
-                s.text && para('p.dk-body', s.text),
-                h('ul.dk-ai__traits', null, s.traits.map((tr) => h('li', null, h('strong', null, tr.t), h('span', null, tr.d))))),
+                tags(s.traits.map((tr) => tr.t))),
               media(s.src, s.alt, 'figure.dk-media.dk-ai__media', s.bg)));
 
         // the AI's mark, full screen: it builds itself part by part, three short
@@ -429,8 +424,7 @@
               },
                 h('span.dk-frame__n.dk-display', { 'aria-hidden': 'true' }, pad(i + 1)),
                 h('p.dk-frame__t', null, it.t),
-                para('p.dk-frame__lead', it.lead),
-                it.points && h('ul.dk-frame__points', null, it.points.map((t) => h('li', null, t))))))));
+                para('p.dk-frame__lead', it.lead))))));
 
         case 'd-quote':
         default:
@@ -440,7 +434,7 @@
                 s.kicker && h('p.dk-kicker', null, s.kicker),
                 display(`p.dk-quote${s.serif ? '.is-serif' : ''}`, s.text),
                 s.by && h('p.dk-quote__by', null, s.by),
-                s.points && h('ul.dk-quote__points', null, s.points.map((t) => h('li', null, t)))),
+                s.points && h('ul.dk-quote__points', null, s.points.slice(0, 2).map((t) => h('li', null, t)))),
               pic(s, 'figure.dk-media.dk-quote__media')));
       }
     }

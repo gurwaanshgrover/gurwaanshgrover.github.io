@@ -138,7 +138,6 @@ window.PROJECTS = [
         tone: 'light',
         label: 'Meet Meridian',
         kicker: 'Introducing the AI',
-        logo: 'assets/projects/ai-meridian-logo.svg',
         heading: 'Meet **Meridian**',
         text: 'The assistant inside Atlas, named for the lines that find a way across the globe.',
         traits: [
@@ -149,16 +148,6 @@ window.PROJECTS = [
         src: 'assets/projects/ai-meridian-intro.svg',
         alt: 'Meridian intro screen inside Atlas: what it does and how to start (demo data)',
         bg: '#f4f4f5',
-      },
-      {
-        type: 'd-logo',
-        tone: 'dark',
-        label: 'Meridian: the mark',
-        name: 'Meridian',
-        kind: 'Lettermark',
-        meaning: 'Latin meridianus: the lines that give every place on Earth its position',
-        callouts: ['Two arches · one stroke weight', 'The second sweeps on · the route', 'Last leg apart · the arrival'],
-        logo: 'assets/projects/ai-meridian-logo.svg',
       },
       {
         type: 'd-showcase',
@@ -554,7 +543,6 @@ window.PROJECTS = [
         tone: 'light',
         label: 'Meet Nova',
         kicker: 'Introducing the AI',
-        logo: 'assets/projects/ai-nova-logo.svg',
         heading: 'Meet **Nova**',
         text: 'The assistant inside Value Navigator: a new light on the workforce data you already have.',
         traits: [
@@ -565,16 +553,6 @@ window.PROJECTS = [
         src: 'assets/projects/ai-nova-intro.svg',
         alt: 'Nova intro screen inside 360° Value Navigator: what it does and how to start (demo data)',
         bg: '#e8e9ee',
-      },
-      {
-        type: 'd-logo',
-        tone: 'dark',
-        label: 'Nova: the mark',
-        name: 'Nova',
-        kind: 'Geometric lettermark',
-        meaning: 'Latin nova: a star that suddenly shines far brighter',
-        callouts: ['A column · the data you had', 'A rounded column · new meaning', 'The star · the nova itself'],
-        logo: 'assets/projects/ai-nova-logo.svg',
       },
       {
         type: 'd-pair',
@@ -756,7 +734,6 @@ window.PROJECTS = [
         tone: 'light',
         label: 'Meet Vector',
         kicker: 'Introducing the AI',
-        logo: 'assets/projects/ai-vector-logo.svg',
         heading: 'Meet **Vector**',
         text: 'The assistant inside Torque: every variance gets a direction and a cause.',
         traits: [
@@ -767,16 +744,6 @@ window.PROJECTS = [
         src: 'assets/projects/ai-vector-intro.svg',
         alt: 'Vector intro screen inside Torque: what it does and how to start (demo data)',
         bg: '#f3f4f0',
-      },
-      {
-        type: 'd-logo',
-        tone: 'dark',
-        label: 'Vector: the mark',
-        name: 'Vector',
-        kind: 'Connected-node monogram',
-        meaning: 'Latin vehere, to carry: a quantity with size and direction',
-        callouts: ['Three nodes · data points', 'Joined into a V · direction', 'An open heart · room to ask why'],
-        logo: 'assets/projects/ai-vector-logo.svg',
       },
       {
         type: 'd-pair',
@@ -938,7 +905,6 @@ window.PROJECTS = [
         tone: 'light',
         label: 'Meet InsightOS AI',
         kicker: 'Introducing the AI',
-        logo: 'assets/projects/ai-insightos-logo.svg',
         heading: 'Meet **InsightOS**',
         text: 'The assistant carries the platform’s own name and mark: ask InsightOS, and it brings the numbers that need you into focus.',
         traits: [
@@ -949,16 +915,6 @@ window.PROJECTS = [
         src: 'assets/projects/ai-insightos-intro.svg',
         alt: 'InsightOS assistant intro screen: what it does and how to start (demo data)',
         bg: '#eef1f8',
-      },
-      {
-        type: 'd-logo',
-        tone: 'dark',
-        label: 'InsightOS: the mark',
-        name: 'InsightOS',
-        kind: 'Hexagon emblem',
-        meaning: 'Insight + OS: one operating system for every insight',
-        callouts: ['The hexagon · a stable system', 'The circle · one place for every number', 'The spark · insight from AI'],
-        logo: 'assets/projects/ai-insightos-logo.svg',
       },
       {
         type: 'd-showcase',

@@ -855,3 +855,75 @@
 .dk-ov__title strong,
 .dk-quote strong { font-weight: 500; }
 .cs--brand .hz-intro .cs-hero__title { font-weight: 500; }
+
+/* ---------- Editorial pass: fewer words, bigger shapes ----------
+   Modelled on printed agency decks: a round arrow button and a pill label open each
+   slide, numerals run huge, and what little copy is left is set large and calm. */
+
+.dk-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 0;
+  border-bottom: 0;
+  letter-spacing: .08em;
+}
+.dk-bar__arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--dk-ink);
+}
+.dk-bar__arrow svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); }
+.dk-bar__pill {
+  padding: 8px 16px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--dk-ink);
+  line-height: 1;
+  white-space: nowrap;
+}
+.dk-bar__brand { margin-left: auto; }
+.dk-bar__no { min-width: 4ch; color: var(--dk-ink); }
+
+/* the hero's single line of brief reads like a subtitle */
+.dk-hero__cols { grid-template-columns: minmax(0, 1fr); }
+.dk-hero__cols p { max-width: 26ch; font-size: clamp(16px, min(2.2cqw, 4.4cqh), 30px); line-height: 1.25; color: var(--dk-ink); }
+
+/* the problem: words only, set big down a numbered column */
+.dk-prob__list li { align-items: baseline; }
+.dk-prob__list strong { font-size: clamp(22px, min(3.6cqw, 7cqh), 54px); letter-spacing: -.03em; }
+.dk-prob__n { font-size: clamp(11px, 1.1cqw, 13px); }
+
+/* framework: huge numerals with an arrow, one line each */
+.dk-frame__tab span { font-size: clamp(18px, 2cqw, 26px); font-weight: 400; letter-spacing: -.02em; }
+.dk-frame__tab span::after { content: "."; }
+.dk-frame__tab::after { content: "↗"; width: auto; height: auto; border-radius: 0; background: none; color: var(--dk-hi); font-size: 18px; }
+.dk-frame__lead { max-width: 22ch; font-size: clamp(20px, min(3cqw, 5.6cqh), 40px); line-height: 1.15; letter-spacing: -.02em; }
+
+/* AI intro: the traits become pills under the name */
+.dk-ai .dk-tags { margin-top: auto; }
+.dk-ai .dk-tags li { padding: 9px 16px; font-size: clamp(12px, 1.2cqw, 14px); }
+
+/* system: swatches lead, the Aa fills its card */
+.dk-sys__aa { font-size: clamp(90px, 34cqh, 320px); margin-bottom: auto; }
+
+/* outcomes as two big statements */
+.dk-quote__points li { font-size: clamp(14px, 1.6cqw, 20px); color: var(--dk-ink); }
+
+.dk-frame__lead, .dk-ov__lead { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+/* captions and step notes never run past two lines */
+.dk-pair__cap, .dk-index p, .dk-flow p, .dk-notes p, .dk-show__head .dk-body {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* media gets softer, larger corners, like photo cards */
+.dk-media { border-radius: clamp(14px, 2cqw, 28px); }
