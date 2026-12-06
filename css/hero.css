@@ -1,12 +1,13 @@
 /* ---------- Hero ---------- */
 
-/* The section is taller than the screen; the stage sticks while the statement
-   spreads, zooms and fades (driven by hero.js), then the showcase scrolls in. */
+/* A little taller than the screen: the stage sticks just long enough for the
+   statement to swing away (driven by hero.js), then the work scrolls straight in. */
 .hero {
   --fig-h: 80vh;
   position: relative;
   z-index: 10;
-  height: 240vh;
+  height: 150vh;
+  height: 150svh;
 }
 
 .hero__stage {

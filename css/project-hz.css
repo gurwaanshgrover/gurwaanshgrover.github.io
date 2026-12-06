@@ -99,8 +99,8 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transform: scale(1.08) translateX(calc(var(--rel) * -4%));
+  object-fit: contain;
+  transform: translateX(calc(var(--rel) * -1%));
 }
 
 /* ---------- 1 · Intro (text on the left, cover frame on the right) ---------- */
@@ -116,6 +116,23 @@
 }
 
 .hz-intro__text { align-self: center; padding-top: var(--top); padding-bottom: var(--bottom); }
+
+/* concept projects say so above the title */
+.hz-concept {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  box-shadow: inset 0 0 0 1px var(--fg-faint);
+}
+
+.hz-concept i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 
 .hz-intro .cs-hero__title {
   max-width: none;
@@ -171,7 +188,7 @@
 }
 
 /* the cover is a laptop on a flat colour: show all of it on that colour */
-.hz-intro__media img { object-fit: contain; transform: scale(1.02) translateX(calc(var(--rel) * -2%)); }
+.hz-intro__media img { object-fit: contain !important; transform: translateX(calc(var(--rel) * -1%)); }
 
 /* ---------- 2 · Overview ---------- */
 
@@ -369,7 +386,7 @@
 
 .hz-shot { padding: 0; background: #fff; }
 .hz-shot .hz-media { width: 100%; height: 100%; border-radius: 0; background: #fff; }
-.hz-shot .hz-media img { object-fit: cover; object-position: 50% 30%; }
+.hz-shot .hz-media img { object-fit: contain; }
 
 /* ---------- 7 · Results ---------- */
 
@@ -575,7 +592,7 @@
 /* image: picture fills the frame; optional text above and a caption card */
 .hz-image { display: flex; flex-direction: column; padding: 0; }
 .hz-image .hz-media { flex: 1; min-height: 0; border-radius: 0; }
-.hz-image .hz-media img { transform: scale(1.02) translateX(calc(var(--rel) * -2%)); }
+.hz-image .hz-media img { object-fit: contain !important; transform: translateX(calc(var(--rel) * -1%)); }
 .hz-image.has-text .hz-image__text { padding: var(--pad) var(--pad) clamp(12px, 2vh, 20px); }
 .hz-image__text .hz-heading { margin-bottom: 10px; }
 .hz-image__text p { max-width: 70ch; margin: 0; font-size: clamp(14px, 1.1vw, 17px); line-height: 1.55; color: rgba(255, 255, 255, .78); }
@@ -753,43 +770,33 @@
 .hz-letters__list li:hover span { transform: scale(1.06) rotate(-6deg); }
 .hz-letters__list small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
 
-/* ---------- 9 · Next (no frame) ---------- */
+/* ---------- 9 · Next: only the next project's tile; the runway below opens it ---------- */
 
 .hz-next {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: min(62vw, 1000px);
+  align-items: center;
+  width: min(70vw, 1100px);
   height: 100%;
   padding-left: clamp(20px, 3vw, 60px);
 }
 
-.hz-next__link {
-  display: flex;
-  align-items: baseline;
-  gap: .3em;
-  font-size: clamp(52px, 7vw, 132px);
-  line-height: .95;
-  letter-spacing: -.04em;
+.hz-next__tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.6vw, 24px);
+  background: #0d0d10;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 90px rgba(0, 0, 0, .5);
 }
 
-.hz-next__arrow { display: inline-block; transition: transform .6s var(--ease-out); }
-.hz-next__link:hover .hz-next__arrow { transform: translateX(.2em); }
-.hz-next__title { transition: color .4s ease; }
-.hz-next__link:hover .hz-next__title { color: color-mix(in srgb, var(--accent) 50%, #fff); }
+.hz-next__tile img { width: 100%; height: 100%; object-fit: contain; transform: scale(calc(1 + var(--go, 0) * .06)); transition: transform .3s linear; }
 
-.hz-next__all {
-  min-height: 24px;
-  padding-top: 4px;
-  align-self: flex-start;
-  margin-top: 36px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--fg-faint);
-  font-size: 14px;
-  color: var(--fg-dim);
-}
+/* fills from the left as you scroll on, then the next case study opens */
+.hz-next__fill { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--fg); transform: scaleX(var(--go, 0)); transform-origin: left; }
 
-.hz-next__all:hover { color: var(--fg); border-color: var(--fg); }
+.hz-runway { height: 70vh; }
 
 /* ---------- Progress ---------- */
 
@@ -858,6 +865,7 @@
   .orbit-diagram { width: min(76vw, 340px); height: auto; justify-self: center; grid-row: 1; }
   .hz-reflection__media { flex: none; aspect-ratio: 3.9; }
   .hz-next { width: auto; height: auto; padding: 40px 0; }
+  .hz-runway { height: 50vh; }
   .hz-progress { display: none; }
   .hz-media img { transform: none; }
 }
@@ -881,7 +889,6 @@
 }
 
 /* a short note about the project (concept names, data) under the next-project link */
-.hz-next__fine { max-width: 52ch; margin-top: 40px; font-size: 12.5px; line-height: 1.6; color: rgba(255, 255, 255, .6); }
 
 /* ---------- Interactions that explain the work (js/project.js) ---------- */
 

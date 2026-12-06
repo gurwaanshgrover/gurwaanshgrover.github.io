@@ -7,14 +7,14 @@
   <meta name="description" content="Portfolio of Gurwaansh Grover, interaction designer.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200..900;1,300..400&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261205170000">
-  <link rel="stylesheet" href="css/loader.css?v=20261205170000">
-  <link rel="stylesheet" href="css/hero.css?v=20261205170000">
-  <link rel="stylesheet" href="css/work.css?v=20261205170000">
-  <link rel="stylesheet" href="css/about.css?v=20261205170000">
-  <link rel="stylesheet" href="css/cta.css?v=20261205170000">
-  <link rel="stylesheet" href="css/type.css?v=20261205170000">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&family=Inter:wght@300..700&family=Montserrat:wght@200..600&family=Pinyon+Script&display=swap">
+  <link rel="stylesheet" href="css/base.css?v=20261207270000">
+  <link rel="stylesheet" href="css/loader.css?v=20261207270000">
+  <link rel="stylesheet" href="css/hero.css?v=20261207270000">
+  <link rel="stylesheet" href="css/work.css?v=20261207270000">
+  <link rel="stylesheet" href="css/about.css?v=20261207270000">
+  <link rel="stylesheet" href="css/cta.css?v=20261207270000">
+  <link rel="stylesheet" href="css/type.css?v=20261207270000">
 </head>
 <body>
 
@@ -44,9 +44,9 @@
       <button class="nav__round" type="button" data-motion-toggle aria-pressed="false" aria-label="Pause background motion">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c2.2 0 2.6-7 5-7s2.6 10 5 10 2.6-7 5-7 2 4 3 4"/></svg>
       </button>
-      <a class="nav__pill nav__pill--dark" href="assets/Gurwaansh_Grover_CV.pdf" download>
-        <svg class="nav__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m-4-4 4 4 4-4"/></svg>
-        <span>Resume</span><i class="nav__dot" aria-hidden="true"></i>
+      <a class="nav__pill nav__pill--dark" href="mailto:groverkhush.2002@gmail.com?subject=Hello%20Gurwaansh" aria-label="Wanna talk? Email Gurwaansh">
+        <svg class="nav__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
+        <span>Wanna Talk?</span><i class="nav__dot" aria-hidden="true"></i>
       </a>
       <button class="nav__pill nav__pill--light" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">
         <span data-menu-label>Menu</span><i class="nav__dots" aria-hidden="true"></i>
@@ -80,12 +80,23 @@
 
     <!-- ===================== Featured work ===================== -->
     <section class="work" id="projects" aria-labelledby="work-title">
+      <!-- pinned while the page scrolls; vertical scroll moves the carousel sideways (js/work.js) -->
+      <div class="work__pin">
       <header class="work__head">
         <h2 class="work__title" id="work-title">Featured Work</h2>
         <p class="work__intro">A selection of enterprise AI platforms, product and service design stories, built to make complex things make sense.</p>
       </header>
-      <!-- Cards are rendered from js/projects.js by js/work.js -->
-      <ul class="work__grid"></ul>
+      <!-- A carousel: cards are rendered from js/projects.js by js/work.js -->
+      <div class="work__carousel">
+        <ul class="work__grid"></ul>
+      </div>
+      <div class="work__controls">
+        <span class="work__count" aria-live="polite"></span>
+        <span class="work__bar" aria-hidden="true"><i></i></span>
+        <button class="work__nav" type="button" data-dir="-1" aria-label="Previous projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="work__nav" type="button" data-dir="1" aria-label="Next projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      </div>
     </section>
 
     <!-- ===================== About: manifesto ===================== -->
@@ -97,9 +108,9 @@
         <figure class="device" aria-label="Screens from recent work">
           <div class="device__frame">
             <div class="device__screen">
-              <img class="is-on" src="assets/projects/value-screen.svg" alt="360° Value Navigator home screen (demo data)">
-              <img src="assets/projects/torque-screen.svg" alt="Torque Business Intelligence home screen (demo data)">
-              <img src="assets/projects/atlas-screen.svg" alt="Atlas Freight Intelligence home screen (demo data)">
+              <img class="is-on" src="assets/projects/value-screen.svg?v=20261206b" alt="360° Value Navigator home screen (demo data)">
+              <img src="assets/projects/torque-screen.svg?v=20261206b" alt="Torque Business Intelligence home screen (demo data)">
+              <img src="assets/projects/atlas-screen.svg?v=20261206b" alt="Atlas Freight Intelligence home screen (demo data)">
             </div>
           </div>
         </figure>
@@ -219,94 +230,6 @@
             </div>
           </div>
         </div>
-        <!-- capabilities: tall photo panels of the work itself (Unsplash) that open one after another,
-             each playing its process (js/about.js) -->
-        <div class="caps">
-          <header class="caps__head">
-            <h3 class="caps__title">Capabilities <em>what I bring</em></h3>
-            <p class="caps__hint">From the first question to the final pixel.</p>
-          </header>
-          <ul class="caps__panels">
-            <li class="cap is-open">
-              <span class="cap__bg" style="background-image:url('https://images.unsplash.com/photo-1586936893354-362ad6ae47ba?auto=format&amp;fit=crop&amp;w=2400&amp;q=85')" aria-hidden="true"></span>
-              <div class="cap__btn">
-                <span class="cap__no">01</span>
-                <span class="cap__name" aria-hidden="true">Research</span>
-                <div class="cap__more">
-                  <h4 class="cap__title">Research</h4>
-                  <p class="cap__line">Finding what people actually need.</p>
-                  <ol class="cap__steps"><li><b>01</b>Interview</li><li><b>02</b>Synthesise</li><li><b>03</b>Insight</li></ol>
-                </div>
-                <span class="cap__timer" aria-hidden="true"></span>
-              </div>
-            </li>
-            <li class="cap">
-              <span class="cap__bg" style="background-image:url('https://images.unsplash.com/photo-1521931961826-fe48677230a5?auto=format&amp;fit=crop&amp;w=2400&amp;q=85')" aria-hidden="true"></span>
-              <div class="cap__btn">
-                <span class="cap__no">02</span>
-                <span class="cap__name" aria-hidden="true">Interaction</span>
-                <div class="cap__more">
-                  <h4 class="cap__title">Interaction</h4>
-                  <p class="cap__line">Flows and micro-interactions that feel obvious.</p>
-                  <ol class="cap__steps"><li><b>01</b>Flow</li><li><b>02</b>Wireframe</li><li><b>03</b>Motion</li></ol>
-                </div>
-                <span class="cap__timer" aria-hidden="true"></span>
-              </div>
-            </li>
-            <li class="cap">
-              <span class="cap__bg" style="background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=2400&amp;q=85')" aria-hidden="true"></span>
-              <div class="cap__btn">
-                <span class="cap__no">03</span>
-                <span class="cap__name" aria-hidden="true">Dashboards</span>
-                <div class="cap__more">
-                  <h4 class="cap__title">Dashboards</h4>
-                  <p class="cap__line">KPIs whose story is clear at a glance.</p>
-                  <ol class="cap__steps"><li><b>01</b>Data</li><li><b>02</b>Story</li><li><b>03</b>Decision</li></ol>
-                </div>
-                <span class="cap__timer" aria-hidden="true"></span>
-              </div>
-            </li>
-            <li class="cap">
-              <span class="cap__bg" style="background-image:url('https://images.unsplash.com/photo-1745674684468-b9fc392fda3f?auto=format&amp;fit=crop&amp;w=2400&amp;q=85')" aria-hidden="true"></span>
-              <div class="cap__btn">
-                <span class="cap__no">04</span>
-                <span class="cap__name" aria-hidden="true">AI products</span>
-                <div class="cap__more">
-                  <h4 class="cap__title">AI products</h4>
-                  <p class="cap__line">Assistants that answer and show why.</p>
-                  <ol class="cap__steps"><li><b>01</b>Ask</li><li><b>02</b>Explain</li><li><b>03</b>Act</li></ol>
-                </div>
-                <span class="cap__timer" aria-hidden="true"></span>
-              </div>
-            </li>
-            <li class="cap">
-              <span class="cap__bg" style="background-image:url('https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&amp;fit=crop&amp;w=2400&amp;q=85')" aria-hidden="true"></span>
-              <div class="cap__btn">
-                <span class="cap__no">05</span>
-                <span class="cap__name" aria-hidden="true">Systems</span>
-                <div class="cap__more">
-                  <h4 class="cap__title">Systems</h4>
-                  <p class="cap__line">Accessible components that keep teams fast.</p>
-                  <ol class="cap__steps"><li><b>01</b>Tokens</li><li><b>02</b>Components</li><li><b>03</b>Screens</li></ol>
-                </div>
-                <span class="cap__timer" aria-hidden="true"></span>
-              </div>
-            </li>
-            <li class="cap">
-              <span class="cap__bg" style="background-image:url('https://images.unsplash.com/photo-1653647054667-c99dc7f914ef?auto=format&amp;fit=crop&amp;w=2400&amp;q=85')" aria-hidden="true"></span>
-              <div class="cap__btn">
-                <span class="cap__no">06</span>
-                <span class="cap__name" aria-hidden="true">Prototyping</span>
-                <div class="cap__more">
-                  <h4 class="cap__title">Prototyping</h4>
-                  <p class="cap__line">Tested with real people before it's built.</p>
-                  <ol class="cap__steps"><li><b>01</b>Prototype</li><li><b>02</b>Test</li><li><b>03</b>Iterate</li></ol>
-                </div>
-                <span class="cap__timer" aria-hidden="true"></span>
-              </div>
-            </li>
-          </ul>
-        </div>
       </div>
     </section>
   </main>
@@ -407,21 +330,21 @@
     <p class="loader__caption">Loading</p>
   </div>
 
-  <script src="js/projects.js?v=20261205170000"></script>
-  <script src="js/slowmo.js?v=20261205170000"></script>
-  <script src="js/space.js?v=20261205170000"></script>
-  <script src="js/loader.js?v=20261205170000"></script>
-  <script src="js/portrait.js?v=20261205170000"></script>
-  <script src="js/portrait-mask.js?v=20261205170000"></script>
-  <script src="js/hero.js?v=20261205170000"></script>
-  <script src="js/work.js?v=20261205170000"></script>
-  <script src="js/about.js?v=20261205170000"></script>
-  <script src="js/constellation.js?v=20261205170000"></script>
-  <script src="js/cta.js?v=20261205170000"></script>
-  <script src="js/transitions.js?v=20261205170000"></script>
-  <script src="js/nav.js?v=20261205170000"></script>
-  <script src="js/sound.js?v=20261205170000"></script>
-  <script src="js/aura.js?v=20261205170000"></script>
-  <script src="js/cursor.js?v=20261205170000"></script>
+  <script src="js/projects.js?v=20261207270000"></script>
+  <script src="js/slowmo.js?v=20261207270000"></script>
+  <script src="js/space.js?v=20261207270000"></script>
+  <script src="js/loader.js?v=20261207270000"></script>
+  <script src="js/portrait.js?v=20261207270000"></script>
+  <script src="js/portrait-mask.js?v=20261207270000"></script>
+  <script src="js/hero.js?v=20261207270000"></script>
+  <script src="js/work.js?v=20261207270000"></script>
+  <script src="js/about.js?v=20261207270000"></script>
+  <script src="js/constellation.js?v=20261207270000"></script>
+  <script src="js/cta.js?v=20261207270000"></script>
+  <script src="js/transitions.js?v=20261207270000"></script>
+  <script src="js/nav.js?v=20261207270000"></script>
+  <script src="js/sound.js?v=20261207270000"></script>
+  <script src="js/aura.js?v=20261207270000"></script>
+  <script src="js/cursor.js?v=20261207270000"></script>
 </body>
 </html>

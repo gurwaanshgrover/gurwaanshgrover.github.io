@@ -106,10 +106,11 @@
 
 /* ---------- Exit ---------- */
 
-/* The solid mark dissolves into the star version drawn by hero.js underneath */
+/* The solid mark flies up into the header logo (js/loader.js) while hero.js draws
+   the same mark in stars where it stood */
 .is-leaving .loader__caption,
 .is-leaving .loop { opacity: 0; transition: opacity .3s ease; }
-.is-leaving .logo { opacity: 0; transition: opacity .45s ease .1s; animation: none; }
+.is-leaving .logo { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .is-revealing .logo__ring,

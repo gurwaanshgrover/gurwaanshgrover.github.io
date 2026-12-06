@@ -3,17 +3,30 @@
 .work {
   position: relative;
   z-index: 10;
-  padding: clamp(120px, 16vh, 180px) var(--gutter) clamp(100px, 14vh, 160px);
+  padding: 0 var(--gutter);
   background: var(--bg);
 }
 
+/* the stage that stays put while the cards slide past (height set by js/work.js) */
+.work__pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(80px, 11vh, 120px) 0 clamp(28px, 5vh, 56px);
+}
+
 .work__head {
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: end;
   gap: 40px;
   max-width: 1600px;
-  margin: 0 auto clamp(48px, 7vh, 88px);
+  margin: 0 auto clamp(8px, 2vh, 24px);
 }
 
 .work__title {
@@ -49,19 +62,73 @@
 
 .work__head.is-in .work__intro { opacity: 1; }
 
-.work__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(56px, 7vh, 90px) clamp(20px, 2.2vw, 40px);
+/* ---------- Carousel ---------- */
+
+.work__carousel {
   max-width: 1600px;
   margin: 0 auto;
-  padding: 0;
-  list-style: none;
+  /* room for the zoomed card to grow without being clipped */
+  margin-left: calc(var(--gutter) * -1);
+  margin-right: calc(var(--gutter) * -1);
 }
+
+.work__grid {
+  display: flex;
+  gap: clamp(18px, 2vw, 32px);
+  margin: 0;
+  padding: clamp(36px, 6vh, 70px) var(--gutter) clamp(30px, 5vh, 56px);
+  overflow-x: auto;
+  overflow-y: visible;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.work__grid::-webkit-scrollbar { display: none; }
+
+/* scroll-driven on wide screens: the page's scroll moves the row, so no snapping or native scrolling */
+@media (min-width: 761px) {
+  .work__grid { overflow-x: hidden; }
+}
+
+@media (max-width: 760px) {
+  .work { padding-bottom: 80px; }
+  .work__pin { position: static; min-height: 0; padding-top: 80px; }
+  .work__grid { scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); }
+}
+
+.work__controls {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.work__count { min-width: 64px; font-size: 13px; letter-spacing: .14em; color: var(--fg-dim); }
+.work__bar { position: relative; flex: 1; height: 1px; background: var(--fg-faint); }
+.work__bar i { position: absolute; inset: 0; background: var(--fg); transform-origin: left; transform: scaleX(.15); transition: transform .4s var(--ease-out); }
+
+.work__nav {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--fg-faint);
+  transition: background .3s ease, color .3s ease, opacity .3s ease;
+}
+
+.work__nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.work__nav:hover:not(:disabled) { color: var(--bg); background: var(--fg); }
+.work__nav:disabled { opacity: .3; cursor: default; }
 
 /* ---------- Card ---------- */
 
 .work-card {
+  position: relative;
+  flex: 0 0 min(40vw, 640px);
+  scroll-snap-align: start;
   opacity: 0;
   transform: translateY(60px);
   transition: opacity 1s ease, transform 1.2s var(--ease-out);
@@ -69,6 +136,14 @@
 }
 
 .work-card.is-in { opacity: 1; transform: none; }
+
+/* hover: the card zooms up, its cover zooms in, the others step back */
+@media (hover: hover) {
+  .work-card.is-in { transition: opacity .5s ease, transform .7s var(--ease-out), filter .5s ease; transition-delay: 0s; }
+  .work-card:hover { z-index: 2; transform: scale(1.1); }
+  .work__grid:hover .work-card.is-in:not(:hover) { opacity: .45; transform: scale(.95); filter: saturate(.6); }
+  .work-card:hover .work-card__media { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 40px 90px rgba(0, 0, 0, .6); }
+}
 
 .work-card__link { display: block; }
 
@@ -95,7 +170,7 @@
 
 .work-card__link:hover .work-card__media img,
 .work-card__link:hover .work-card__placeholder,
-.work-card__link:focus-visible .work-card__media img { transform: scale(1.045); }
+.work-card__link:focus-visible .work-card__media img { transform: scale(1.12); }
 
 /* Placeholder cover until a project image is added */
 .work-card__placeholder {
@@ -170,16 +245,9 @@
 .work-card__link:hover .work-card__view,
 .work-card__link:focus-visible .work-card__view { opacity: 1; transform: none; }
 
-.work-card__tags {
-  margin: 22px 0 10px;
-  font-size: 12px;
-  letter-spacing: .03em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
-}
 
 .work-card__title {
-  margin: 0;
+  margin: 22px 0 0;
   font-size: clamp(30px, 3.4vw, 56px);
   font-weight: 400;
   line-height: 1.02;
@@ -187,11 +255,12 @@
   transition: transform .6s var(--ease-out);
 }
 
-.work-card__link:hover .work-card__title { transform: translateX(8px); }
+.work-card__link:hover .work-card__title { transform: none; }
+.work-card__title { font-size: clamp(24px, 2.4vw, 40px); }
 
 @media (max-width: 760px) {
   .work__head { flex-direction: column; align-items: start; gap: 22px; }
-  .work__grid { grid-template-columns: 1fr; gap: 56px; }
+  .work-card { flex-basis: 82vw; }
   .work-card__view { opacity: 1; transform: none; padding: 9px 14px; font-size: 12px; }
 }
 

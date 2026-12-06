@@ -1,8 +1,9 @@
 /* GG loading screen (sits on top of the shared Space background)
  * 1. The vortex makes one fast, decelerating turn; then the logo is revealed.
  * 2. The GG rings draw themselves while a comet establishes an infinity loop.
- * 3. After one lap it fires `gg:loaded` and hands over: the hero swaps the SVG mark
- *    for stars in the same shape, which fly into the figure (see hero.js).
+ * 3. After one lap it fires `gg:loaded` and hands over: the solid mark flies up and
+ *    docks into the header's logo, while the hero draws the same mark in stars in its
+ *    old place, which burst into the figure (see hero.js).
  *    Total: ~4.5s. Set data-hold on #loader to keep it looping until GGLoader.finish().
  */
 (() => {
@@ -28,7 +29,7 @@
   // ---------- Timing ----------
   const INTRO_TURN = 2.4;                    // seconds for the first full vortex rotation
   const LOOP_TIME = reduceMotion ? 6 : 1.7;  // seconds per infinity lap
-  const LEAVE_TIME = 0.8;
+  const LEAVE_TIME = reduceMotion ? 0.4 : 1.15;   // the logo's flight into the header
 
   // ---------- Infinity loop path (lemniscate of Bernoulli, logo units) ----------
   const A = 400;
@@ -123,19 +124,36 @@
     }
 
     if (wantsLeave && ready && leaveAt === null) {
-      // Hand over now: the hero draws the same mark in stars underneath while the SVG fades
+      // Hand over now: the hero draws the same mark in stars underneath while the solid one docks
       leaveAt = elapsed;
       root.classList.add('is-leaving');
       document.body.classList.remove('is-loading');
+      document.body.classList.add('is-docking');
+      dock();
       document.dispatchEvent(new CustomEvent('gg:loaded'));
     }
     if (leaveAt !== null && elapsed - leaveAt >= LEAVE_TIME) {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', onResize);
+      document.body.classList.remove('is-docking');
       root.remove();
       return;
     }
     raf = requestAnimationFrame(frame);
+  }
+
+  // The mark flies to the header logo: both are the same GG drawn round the
+  // centre of their viewBox (900 units wide here, 600 in the header)
+  function dock() {
+    const home = document.querySelector('.nav__home svg');
+    if (!home) return;
+    const from = mark.getBoundingClientRect();
+    const to = home.getBoundingClientRect();
+    const scale = (to.width / 600) / (from.width / 900);
+    const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+    const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+    mark.style.transition = `transform ${LEAVE_TIME - 0.1}s cubic-bezier(.75, 0, .2, 1)`;
+    mark.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
   }
 
   const onResize = () => { if (leaveAt === null) aimSpace(true); };

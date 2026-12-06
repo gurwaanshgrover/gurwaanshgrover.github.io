@@ -1,14 +1,16 @@
 /* ---------- Typography (loaded last on every page) ----------
- * Poster style: thin, wide geometric capitals for display (Montserrat Light),
- * a swash script for accent words (Pinyon Script) and a light italic serif
- * for asides and quotes (Cormorant Garamond).
+ * One family across the whole site, case studies included: Inter Tight for headings
+ * (medium weight, sentence case, set tight) and Inter for everything read (body,
+ * labels, project copy). Accent words and quotes use the same pair, told apart by
+ * colour and weight. The home footer keeps its own poster type (see the end).
  */
 
 :root {
-  --font: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Montserrat", system-ui, sans-serif;
-  --script: "Pinyon Script", "Snell Roundhand", cursive;
-  --serif: "Cormorant Garamond", Georgia, serif;
+  --display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Inter", system-ui, sans-serif;
+  --script: var(--display);
+  --serif: var(--display);
 }
 
 body { font-weight: 400; }
@@ -20,7 +22,30 @@ body { font-weight: 400; }
 .stats dt,
 .cs-meta dt { letter-spacing: .16em; }
 
-/* ---------- Display: thin wide capitals ---------- */
+/* ---------- Display: medium, sentence case, set tight ---------- */
+
+.hero__statement,
+.manifesto__title,
+.work__title,
+.ab-expertise__title,
+.fb__title,
+.cta-footer__title,
+.ct-view__title,
+.ct-links__title,
+.cs-hero__title,
+.hz-heading,
+.hz-next__title,
+.xp__title,
+.ab-hero__word,
+.ab-scene__left,
+.ab-scene__right,
+.menu__link,
+.ct-row__value,
+.work-card__title,
+.awards__title,
+.xp-item__company {
+  font-family: var(--display);
+}
 
 .hero__statement,
 .manifesto__title,
@@ -37,45 +62,65 @@ body { font-weight: 400; }
 .ab-hero__word,
 .ab-scene__left,
 .ab-scene__right {
-  font-weight: 300;
-  text-transform: uppercase;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: -.035em;
 }
 
-.hero__statement { font-weight: 300; letter-spacing: .01em; }
+.hero__statement { font-weight: 400; letter-spacing: -.02em; }
 .manifesto__title,
 .work__title,
 .ab-expertise__title { font-size: clamp(44px, 8.2vw, 148px); letter-spacing: -.03em; }
 .cs-hero__title { font-size: clamp(38px, 7vw, 116px); letter-spacing: -.025em; }
 .hz-heading { font-size: clamp(28px, 3.1vw, 56px); letter-spacing: -.015em; }
 .cta-footer__title { font-size: clamp(44px, 7.6vw, 138px); letter-spacing: -.03em; }
-.ct-links__title { font-weight: 300; }
+.ct-links__title { font-weight: 500; }
 /* the roles beside the helmet: a little heavier so they hold their own over the photo */
 .ab-hero__word { font-weight: 600; text-shadow: 0 0 24px rgba(0, 0, 0, .6); }
 
-/* ---------- Accents: a swash script set into the capitals ---------- */
+/* the menu: Inter Tight capitals, regular weight, set tight */
+.menu .menu__link { text-transform: uppercase; letter-spacing: -.02em; }
+.menu .menu__label { font-weight: 400; letter-spacing: -.02em; }
+.menu .menu__link:hover, .menu .menu__link:focus-visible { color: #3d5afe; }
+
+/* ---------- Accents: the same display face, lighter and in nebula blue ---------- */
 
 .ab-scene em,
-.ct-view__title em,
-.cta-footer__title span + span {
-  font-family: var(--script);
+.ct-view__title em {
+  font-family: var(--display);
   font-style: normal;
   font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
+  letter-spacing: -.03em;
+  color: var(--nebula);
 }
 
-.ab-scene__left em { font-size: 1.35em; line-height: .9; }
-.ct-view__title em { font-size: 1.4em; line-height: .8; color: var(--fg); }
-.cta-footer__title span + span { font-size: 1.15em; line-height: .9; padding-bottom: .02em; }
+.ab-scene__left em { font-size: 1em; line-height: 1; }
+.ct-view__title em { font-size: 1em; line-height: 1; }
 
-/* ---------- Asides: a light italic serif ---------- */
+/* ---------- Asides: the display face, light ---------- */
 
 blockquote,
 .hz-persona__who small,
 .cs-footer__thought blockquote {
-  font-family: var(--serif);
-  font-style: italic;
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 300;
+  font-size: 1.15em;
+  letter-spacing: -.01em;
+}
+
+/* ---------- The home footer keeps its original poster type ----------
+   Montserrat light capitals with a swash-script "together!" (fonts loaded on index.html only) */
+.cta-footer { font-family: "Montserrat", var(--font); }
+.cta-footer .cta-footer__title { font-family: "Montserrat", var(--font); font-weight: 300; text-transform: uppercase; letter-spacing: -.03em; }
+.cta-footer .cta-footer__title span + span {
+  font-family: "Pinyon Script", "Snell Roundhand", cursive;
+  font-size: 1.15em;
+  font-style: normal;
   font-weight: 400;
-  font-size: 1.2em;
-  letter-spacing: .01em;
+  line-height: .9;
+  letter-spacing: 0;
+  text-transform: none;
+  padding-bottom: .02em;
+  color: inherit;
 }

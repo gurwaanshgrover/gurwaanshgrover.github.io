@@ -7,11 +7,25 @@
   if (!toggle || !menu) return;
 
   // ---------- Dropdown ----------
-  // Wrap each label and add the arrow that slides in on hover
+  // Each word is split into letters that roll up into blue on hover; the arrow slides in.
+  // The card unfolds from the top on open and folds back up on close.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   for (const a of menu.querySelectorAll('.menu__link')) {
+    const word = a.textContent.trim();
     const label = document.createElement('span');
     label.className = 'menu__label';
-    label.textContent = a.textContent;
+    label.setAttribute('aria-label', word);
+    [...word].forEach((ch, i) => {
+      const c = document.createElement('span');
+      c.className = 'menu__ch';
+      c.setAttribute('aria-hidden', 'true');
+      c.dataset.c = ch === ' ' ? '\u00a0' : ch;
+      c.style.setProperty('--i', i);
+      const face = document.createElement('span');
+      face.textContent = c.dataset.c;
+      c.append(face);
+      label.append(c);
+    });
     a.textContent = '';
     a.append(label);
     a.insertAdjacentHTML('beforeend',
@@ -24,11 +38,15 @@
     toggle.setAttribute('aria-expanded', String(open));
     label.textContent = open ? 'Close' : 'Menu';
     if (open) {
+      menu.classList.remove('is-closing');
       menu.hidden = false;
       requestAnimationFrame(() => menu.classList.add('is-open'));
     } else {
-      menu.classList.remove('is-open');
-      hideTimer = setTimeout(() => { menu.hidden = true; }, 350);
+      menu.classList.add('is-closing');
+      hideTimer = setTimeout(() => {
+        menu.classList.remove('is-open', 'is-closing');
+        menu.hidden = true;
+      }, reduce ? 0 : 500);
     }
   }
 

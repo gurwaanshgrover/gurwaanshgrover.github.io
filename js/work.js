@@ -1,4 +1,6 @@
-/* Featured work: a two-column grid of project cards rendered from js/projects.js.
+/* Featured work: a carousel of project cards rendered from js/projects.js.
+ * On wide screens the section pins and the page's own scroll slides the row sideways;
+ * on phones it is a swipeable row. The card under the pointer zooms up while the others step back.
  * A project's `cover` (or else `images.hero`) is its card image; without one a placeholder cover is shown.
  * `card: { fit: 'contain', bg }` shows a wide cover whole on a matching background.
  */
@@ -28,7 +30,7 @@
   (window.PROJECTS || []).forEach((p, i) => {
     const li = document.createElement('li');
     li.className = 'work-card';
-    li.style.setProperty('--d', `${(i % 2) * 0.12}s`);
+    li.style.setProperty('--d', `${Math.min(i, 3) * 0.1}s`);
 
     const a = document.createElement('a');
     a.className = 'work-card__link';
@@ -71,19 +73,65 @@
     view.textContent = p.overview || p.sections ? 'View case study' : 'Coming soon';
     media.appendChild(view);
 
-    const tags = document.createElement('p');
-    tags.className = 'work-card__tags';
-    tags.textContent = [...(p.category || '').split('·'), p.client?.split('·')[0], p.year]
-      .map((t) => t && t.trim()).filter(Boolean).join(' • ');
-
     const h = document.createElement('h3');
     h.className = 'work-card__title';
     h.textContent = p.title;
 
-    a.append(media, tags, h);
+    a.append(media, h);
     li.appendChild(a);
     grid.appendChild(li);
   });
+
+  // ---------- Carousel: scroll-driven on wide screens, swipeable on phones ----------
+  const track = grid;
+  const cards = [...grid.querySelectorAll('.work-card')];
+  const count = section.querySelector('.work__count');
+  const bar = section.querySelector('.work__bar i');
+  const prev = section.querySelector('[data-dir="-1"]');
+  const next = section.querySelector('[data-dir="1"]');
+  const pinned = matchMedia('(min-width: 761px)');
+  const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth);
+  const maxX = () => Math.max(0, track.scrollWidth - track.clientWidth);
+
+  // the section is as tall as the sideways distance, so one screen of scroll = one screen of cards
+  function layout() {
+    section.style.height = pinned.matches ? `${innerHeight + maxX()}px` : '';
+    move();
+  }
+
+  function move() {
+    if (pinned.matches) {
+      const run = section.offsetHeight - innerHeight;
+      const t = run > 0 ? Math.min(1, Math.max(0, -section.getBoundingClientRect().top / run)) : 0;
+      track.scrollLeft = t * maxX();
+    }
+    sync();
+  }
+
+  function sync() {
+    const max = maxX();
+    const x = track.scrollLeft;
+    const i = x > max - 4 ? cards.length - 1 : Math.min(cards.length - 1, Math.round(x / step()));
+    count.textContent = `${pad(i + 1)} / ${pad(cards.length)}`;
+    bar.style.transform = `scaleX(${max > 0 ? (x / max) * 0.85 + 0.15 : 1})`;
+    prev.disabled = x < 4;
+    next.disabled = x > max - 4;
+  }
+
+  // the arrows move one card: by scrolling the page when pinned, the row when not
+  [prev, next].forEach((b) => b.addEventListener('click', () => {
+    const d = step() * Number(b.dataset.dir);
+    if (pinned.matches) scrollBy({ top: d, behavior: 'smooth' });
+    else track.scrollBy({ left: d, behavior: 'smooth' });
+  }));
+
+  addEventListener('scroll', move, { passive: true });
+  track.addEventListener('scroll', () => { if (!pinned.matches) sync(); }, { passive: true });
+  addEventListener('resize', layout);
+  pinned.addEventListener('change', layout);
+  // covers change the row's width as they load
+  track.querySelectorAll('img').forEach((img) => img.addEventListener('load', layout, { once: true }));
+  layout();
 
   // Reveal as things scroll into view
   const io = new IntersectionObserver((entries) => {

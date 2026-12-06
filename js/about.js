@@ -89,17 +89,6 @@
     requestAnimationFrame(tick);
   }
 
-  // ---------- Capabilities: the panels open one after another by themselves ----------
-  const capsPanels = document.querySelector('.caps__panels');
-  const caps = [...document.querySelectorAll('.cap')];
-  let capOn = 0;
-  function openCap(i) {
-    capOn = i;
-    caps.forEach((k, n) => k.classList.toggle('is-open', n === i));
-  }
-  // each panel plays its process, then hands over to the next
-  if (caps.length && !reduceMotion) setInterval(() => openCap((capOn + 1) % caps.length), 4200);
-
   // ---------- Reveals ----------
   const copy = manifesto.querySelector('.manifesto__copy');
   const items = [...document.querySelectorAll('.xp-item')];
@@ -112,7 +101,7 @@
       io.unobserve(e.target);
     }
   }, { rootMargin: '0px 0px -15% 0px' });
-  [manifesto, copy, ...items, capsPanels].filter(Boolean).forEach((el) => io.observe(el));
+  [manifesto, copy, ...items].filter(Boolean).forEach((el) => io.observe(el));
   items.forEach((el, i) => { el.style.transitionDelay = `${i * 0.08}s`; });
 
   // ---------- Stats count up once ----------

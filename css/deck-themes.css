@@ -1,0 +1,268 @@
+/* ---------- Presentation themes for the deck slides (p.deck, js/project.js) ----------
+   Each theme re-tones the dark / light / accent slides and adds a decorative layer
+   (.dk-fx) behind every slide. --px / --py (0 → 1) follow the pointer across a slide,
+   so the lights, flares and crystals move with it.
+     looked  · Atlas: charcoal, warm sand and a muted terracotta, editorial grid lines
+     proteam · Torque: light mint and sage, soft flares and a glass crystal
+     arena   · Value Navigator: deep navy, soft blue light, ribbed glass, condensed capitals
+   All three stay soothing: one quiet accent per theme, no full-bleed saturated colour. */
+
+[class*="deck-"] .hz-frame.dk { position: relative; isolation: isolate; }
+[class*="deck-"] .dk > :not(.dk-fx):not(.dk-crystal) { position: relative; z-index: 1; }
+
+.dk-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: background-position .6s ease;
+}
+
+/* =====================================================================================
+   LOOKED · Atlas
+   ===================================================================================== */
+
+.deck-looked { --lk-red: #d0673f; --lk-yellow: #efe4c6; }
+
+.deck-looked .dk--dark   { --dk-bg: #0a0a0a; --dk-ink: #fff; --dk-hi: var(--lk-yellow); }
+.deck-looked .dk--light  { --dk-bg: #f5f5f3; --dk-ink: #0a0a0a; --dk-hi: #e8340c; }
+.deck-looked .dk--dark   { --dk-bg: #121212; }
+.deck-looked .dk--accent { --dk-bg: #e8e1d5; --dk-ink: #161412; --dk-hi: #b4532f; }
+
+/* dark: a red light leak that follows the pointer, over thin column rules */
+.deck-looked .dk--dark .dk-fx {
+  background:
+    radial-gradient(38% 60% at calc(var(--px, .82) * 100%) calc(var(--py, .2) * 100%), rgba(208, 103, 63, .22), rgba(208, 103, 63, .06) 45%, transparent 72%),
+    linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px) 0 0 / 25% 100%;
+}
+
+/* accent: warm sand, a soft terracotta glow under the pointer */
+.deck-looked .dk--accent .dk-fx {
+  background:
+    radial-gradient(45% 60% at calc(var(--px, .75) * 100%) calc(var(--py, .25) * 100%), rgba(208, 103, 63, .16), transparent 70%),
+    linear-gradient(90deg, rgba(0, 0, 0, .05) 1px, transparent 1px) 0 0 / 25% 100%;
+}
+
+/* light: paper with faint rules; the slide number becomes the reference's red dot */
+.deck-looked .dk--light .dk-fx {
+  background: linear-gradient(90deg, rgba(0, 0, 0, .05) 1px, transparent 1px) 0 0 / 25% 100%;
+}
+
+.deck-looked .dk-bar__no { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.deck-looked .dk--light .dk-bar__no::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--lk-red); }
+
+.deck-looked .dk-display { line-height: .9; }
+.deck-looked .dk-bar { letter-spacing: .1em; }
+
+/* pills: outlined, the first one a yellow highlighter */
+.deck-looked .dk-tags li { padding: 5px 12px; border-color: currentColor; font-size: 11px; }
+.deck-looked .dk-tags li:first-child { color: #161412; background: var(--lk-yellow); border-color: var(--lk-yellow); }
+.deck-looked .dk--accent .dk-tags li:first-child { color: #fff; background: #161412; border-color: #161412; }
+.deck-looked .dk--light .dk-tags li:first-child { background: var(--lk-red); border-color: var(--lk-red); color: #fff; }
+
+/* the hero word glows red where the light leak touches it */
+.deck-looked .d-hero .dk-hero__word { color: #fff; text-shadow: 0 0 80px rgba(208, 103, 63, .2); }
+.deck-looked .dk--accent.d-hero .dk-hero__word { color: #161412; text-shadow: none; }
+
+/* big numbers in the highlighter yellow, like the "25+" cover */
+.deck-looked .dk--dark .dk-stats__n { color: var(--lk-yellow); }
+.deck-looked .dk-stats li { border-top-width: 2px; }
+
+.deck-looked .dk-frame__tab.is-on span,
+.deck-looked .dk-frame__n { color: var(--lk-red); }
+.deck-looked .dk-frame__tab::after { background: var(--lk-red); }
+.deck-looked .dk-frame__panel { border-radius: 4px; background: #1a1917; color: #fff; --dk-ink: #fff; --dk-soft: rgba(255, 255, 255, .78); --dk-mute: rgba(255, 255, 255, .6); --dk-line: rgba(255, 255, 255, .16); }
+.deck-looked .dk-frame__panel .dk-frame__n { color: var(--lk-yellow); }
+.deck-looked .dk-frame__points li::before { background: var(--lk-red); }
+
+.deck-looked .dk-media { border-radius: 4px; }
+.deck-looked .dk-chips li:nth-child(3n + 1) { color: #0a0a0a; background: var(--lk-yellow); }
+
+/* =====================================================================================
+   PRO_TEAM · Torque
+   ===================================================================================== */
+
+.deck-proteam { --pt-mint: #9fdcbf; --pt-sage: #2f8a62; }
+
+/* light and green: mint-washed paper for most slides, deep sage only where a slide needs weight */
+.deck-proteam .dk--dark   { --dk-bg: #17332a; --dk-ink: #f1f8f4; --dk-hi: var(--pt-mint); }
+.deck-proteam .dk--light  { --dk-bg: #f2f8f4; --dk-ink: #14201b; --dk-hi: var(--pt-sage); }
+.deck-proteam .dk--accent { --dk-bg: #dff0e6; --dk-ink: #14201b; --dk-hi: var(--pt-sage); }
+
+/* dark: deep sage into soft green, a gentle flare under the pointer */
+.deck-proteam .dk--dark .dk-fx {
+  background:
+    radial-gradient(18% 26% at calc(var(--px, .78) * 100%) calc(var(--py, .22) * 100%), rgba(255, 255, 255, .14), transparent 70%),
+    radial-gradient(70% 90% at 100% 0%, rgba(159, 220, 191, .18), transparent 60%),
+    linear-gradient(105deg, #12281f 0%, #17332a 45%, #2c5a48 85%, #3f7560 100%);
+}
+
+/* accent: a light mint wash with a soft glow that follows the pointer */
+.deck-proteam .dk--accent .dk-fx {
+  background:
+    radial-gradient(30% 40% at calc(var(--px, .78) * 100%) calc(var(--py, .22) * 100%), rgba(255, 255, 255, .7), transparent 70%),
+    radial-gradient(60% 70% at 85% 20%, rgba(63, 174, 125, .16), transparent 70%),
+    linear-gradient(165deg, #e8f5ee 0%, #dff0e6 55%, #cfe8da 100%);
+}
+
+/* the flare's long rays, on the dark slides */
+.deck-proteam .dk--dark .dk-fx::before,
+.deck-proteam .dk--dark .dk-fx::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--px, .78) * 100%);
+  top: calc(var(--py, .22) * 100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .4), transparent);
+  transform: translate(-50%, -50%);
+  transition: left .5s var(--ease-out), top .5s var(--ease-out);
+}
+
+.deck-proteam .dk-fx::before { width: 46%; height: 1px; }
+.deck-proteam .dk-fx::after { width: 1px; height: 38%; background: linear-gradient(transparent, rgba(255, 255, 255, .4), transparent); }
+
+/* light: white with a breath of mint */
+.deck-proteam .dk--light .dk-fx {
+  background:
+    radial-gradient(70% 90% at 12% 15%, #ffffff, transparent 60%),
+    radial-gradient(50% 60% at 95% 100%, rgba(63, 174, 125, .12), transparent 70%),
+    linear-gradient(180deg, #f6faf8, #ecf5f0);
+}
+
+.deck-proteam .dk-title { letter-spacing: .005em; line-height: 1; }
+.deck-proteam .dk-tags li { border-color: color-mix(in srgb, var(--dk-ink) 30%, transparent); }
+.deck-proteam .dk-tags li:first-child { color: #fff; background: var(--pt-sage); }
+.deck-proteam .dk--dark .dk-tags li:first-child { color: #14201b; background: var(--pt-mint); }
+.deck-proteam .dk-index__n,
+.deck-proteam .dk-frame__n { font-weight: 300; }
+.deck-proteam .dk-index li:hover .dk-index__n { color: var(--dk-hi); }
+.deck-proteam .dk-media { border-radius: 6px; }
+.deck-proteam .dk-frame__panel { background: color-mix(in srgb, #fff 40%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6); }
+.deck-proteam .dk--dark .dk-frame__panel,
+.deck-proteam .dk--accent .dk-frame__panel { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+
+/* the glass crystal: turns toward the pointer, slowly spins, a flare at its heart */
+.dk-crystal {
+  position: absolute;
+  right: 3%;
+  top: 14%;
+  z-index: 0;
+  width: min(62cqh, 40cqw);
+  aspect-ratio: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .35));
+  transform: perspective(900px) rotateY(calc((var(--px, .5) - .5) * 50deg)) rotateX(calc((var(--py, .5) - .5) * -40deg));
+  transition: transform 1s var(--ease-out);
+}
+
+.dk-crystal svg { width: 100%; height: 100%; overflow: visible; }
+.dk-crystal__body { transform-origin: center; animation: pt-spin 60s linear infinite; }
+@keyframes pt-spin { to { transform: rotate(360deg); } }
+
+.dk-crystal__flare {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 70%;
+  height: 70%;
+  transform: translate(-50%, -50%);
+  background:
+    linear-gradient(90deg, transparent, #fff, transparent) center / 100% 1.5px no-repeat,
+    linear-gradient(transparent, #fff, transparent) center / 1.5px 100% no-repeat,
+    radial-gradient(circle, #fff 0 3%, rgba(168, 232, 208, .5) 10%, transparent 30%);
+  animation: pt-twinkle 4s ease-in-out infinite;
+}
+
+@keyframes pt-twinkle {
+  0%, 100% { opacity: .9; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: .55; transform: translate(-50%, -50%) scale(.85) rotate(8deg); }
+}
+
+/* leave room beside the crystal */
+.deck-proteam .d-hero .dk-hero__cols { max-width: 62%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.deck-proteam .d-hero .dk-tags { max-width: 60%; }
+.deck-proteam .d-quote .dk-quote { max-width: 15ch; }
+.deck-proteam .d-quote .dk-crystal { top: 18%; right: 6%; width: min(56cqh, 34cqw); }
+
+/* =====================================================================================
+   ARENA · 360° Value Navigator
+   ===================================================================================== */
+
+.deck-arena { --ar-blue: #4a63d6; --ar-peri: #aab8ee; }
+
+.deck-arena .dk--dark   { --dk-bg: #0a0f2e; --dk-ink: #fff; --dk-hi: var(--ar-peri); }
+.deck-arena .dk--light  { --dk-bg: #f4f6fb; --dk-ink: #0b1033; --dk-hi: var(--ar-blue); }
+.deck-arena .dk--accent { --dk-bg: #141b46; --dk-ink: #fff; --dk-hi: #c4cff5; }
+
+/* ribbed glass over a soft, moving blue light */
+.deck-arena .dk--dark .dk-fx {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 2px, transparent 2px 20px, rgba(0, 0, 0, .1) 20px 22px),
+    radial-gradient(40% 70% at calc(var(--px, .7) * 100%) calc(var(--py, .4) * 100%), rgba(74, 99, 214, .42), transparent 72%),
+    radial-gradient(50% 60% at 95% 10%, rgba(150, 170, 235, .16), transparent 70%),
+    #0a0f2e;
+}
+
+.deck-arena .dk--accent .dk-fx {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 2px, transparent 2px 20px, rgba(0, 0, 0, .1) 20px 22px),
+    radial-gradient(50% 80% at calc(var(--px, .6) * 100%) calc(var(--py, .35) * 100%), rgba(120, 140, 230, .38), transparent 70%),
+    linear-gradient(135deg, #26337a 0%, #161e52 55%, #0a0f2e 100%);
+}
+
+.deck-arena .dk--light .dk-fx {
+  background:
+    radial-gradient(36% 60% at 100% 100%, rgba(74, 99, 214, .1), transparent 70%),
+    radial-gradient(20% 30% at calc(var(--px, .9) * 100%) calc(var(--py, .9) * 100%), rgba(74, 99, 214, .07), transparent 70%);
+}
+
+/* condensed capitals, set big and close */
+.deck-arena .dk-display { line-height: .88; }
+.deck-arena .dk-title { max-width: 20ch; }
+.deck-arena .dk-show__head .dk-title { font-size: clamp(28px, min(4cqw, 8cqh), 66px); }
+.deck-arena .dk-bar { letter-spacing: .18em; }
+
+/* the overlaid type: a giant word laid over the light, half of it fading into it */
+.deck-arena .d-hero .dk-hero__word {
+  color: transparent;
+  background: linear-gradient(90deg, #fff 0%, #fff 45%, rgba(255, 255, 255, .28) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.deck-arena .dk--light.d-hero .dk-hero__word { background-image: linear-gradient(90deg, #0b1033 45%, rgba(11, 16, 51, .25) 90%); }
+
+/* "AED 73BN": the unit fades back at full size */
+.deck-arena .dk-stats__n { font-weight: 300; }
+.deck-arena .dk-stats__n sup { font-size: 1em; margin-left: .04em; vertical-align: baseline; color: color-mix(in srgb, var(--dk-ink) 30%, transparent); }
+.deck-arena .dk-stats li { border-top: 1px solid var(--dk-line); }
+
+/* small square-cornered blue labels */
+.deck-arena .dk-tags li { border-radius: 3px; }
+.deck-arena .dk-tags li:first-child { color: #fff; background: var(--ar-blue); }
+.deck-arena .dk--accent .dk-tags li:first-child,
+.deck-arena .dk--dark .dk-tags li:first-child { color: #0b1033; background: #fff; }
+
+.deck-arena .dk-media { border-radius: 6px; }
+.deck-arena .dk-frame__panel {
+  color: #fff;
+  --dk-ink: #fff;
+  --dk-soft: rgba(255, 255, 255, .82);
+  --dk-mute: rgba(255, 255, 255, .62);
+  --dk-line: rgba(255, 255, 255, .2);
+  --dk-hi: #cdd8ff;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 2px, transparent 2px 18px),
+    linear-gradient(135deg, #2c3a86, #121a48 75%);
+}
+.deck-arena .dk-frame__panel .dk-frame__n { font-weight: 300; color: #fff; }
+.deck-arena .dk-chips li { border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-crystal__body, .dk-crystal__flare { animation: none; }
+  .dk-crystal { transition: none; }
+}
+
+@media (max-width: 820px) {
+  .dk-crystal { width: 46vw; right: -6%; top: 10%; opacity: .7; }
+  .deck-proteam .d-hero .dk-hero__cols, .deck-proteam .d-hero .dk-tags { max-width: none; grid-template-columns: minmax(0, 1fr); }
+}

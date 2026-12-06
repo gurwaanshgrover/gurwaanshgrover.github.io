@@ -4,7 +4,7 @@
  * - Head and shoulders only, set high so it never sits behind the statement.
  * - Each particle takes a tone of the footer's night sky from the photo's brightness
  *   (indigo shadows, royal-blue mid-tones, cloud-blue highlights), dense enough to read as a photo.
- * - The figure turns with the mouse; near the pointer its particles scatter,
+ * - The figure holds still; near the pointer its particles scatter,
  *   showing what it is made of, and settle back when the pointer moves on.
  * - Scrolling dissolves the statement, then the figure drifts toward the viewer
  *   and fades before the project orbit appears.
@@ -450,12 +450,8 @@
   }, { passive: true });
   stage.addEventListener('pointerleave', () => { mouse.target = 0; });
 
+  // the figure faces the viewer and never turns: only its particles react to the pointer
   const rot = { yaw: 0, pitch: 0 };
-  const rotTarget = { yaw: 0, pitch: 0 };
-  addEventListener('pointermove', (e) => {
-    rotTarget.yaw = (e.clientX / W - 0.5) * 0.7;
-    rotTarget.pitch = (e.clientY / H - 0.5) * 0.18;
-  }, { passive: true });
 
   // ---------- Timeline ----------
   let time = 0;
@@ -499,20 +495,16 @@
     last = now;
     time += dt;
 
-    const k = 1 - Math.exp(-dt * 3);
     // the scatter eases in fast and settles back slowly once the pointer rests
     if (now - mouse.moved > 900) mouse.target = 0;
     mouse.push += (mouse.target - mouse.push) * (1 - Math.exp(-dt * (mouse.target > mouse.push ? 6 : 1.6)));
     if (reduceMotion) mouse.push = 0;
-    const sway = reduceMotion ? 0 : Math.sin(time * 0.4) * 0.12;
-    rot.yaw += (rotTarget.yaw + sway - rot.yaw) * k;
-    rot.pitch += (rotTarget.pitch - rot.pitch) * k;
 
-    // Scroll through the tall hero: the statement dissolves first, then the figure
-    // drifts toward the viewer and fades, handing over to the project orbit
+    // Scroll through the hero: the statement dissolves while the figure drifts toward
+    // the viewer and fades; the work begins as soon as the words are gone
     const range = hero.offsetHeight - H;
     const p = range > 0 ? clamp01(-hero.getBoundingClientRect().top / range) : 0;
-    const away = smooth(0.35, 0.95, p);
+    const away = smooth(0.15, 1, p);
     const fade = 1 - away;
 
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -563,7 +555,7 @@
       let light = 1;
       if (introDone) {
         // The statement and the moving background fade early so the figure has the stage
-        scrollStatement(clamp01(p / 0.5));
+        scrollStatement(clamp01(p / 0.9));
       } else {
         const t = introAt === null ? 0 : clamp01((time - introAt) / INTRO_TIME);
         // ease in and out: it lingers large and soft, then glides down and sharpens
@@ -571,7 +563,7 @@
         if (introAt === null) statement.style.opacity = '0';
         else introStatement(t);
       }
-      Space.set({ bright: 0.45 * light * (1 - smooth(0, 0.4, p)) });
+      Space.set({ bright: 0.45 * light * (1 - smooth(0, 0.8, p)) });
     }
 
     requestAnimationFrame(frame);

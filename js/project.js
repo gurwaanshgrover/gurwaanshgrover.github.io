@@ -5,7 +5,6 @@
   const id = new URLSearchParams(location.search).get('id');
   const index = list.findIndex((p) => p.id === id);
   const p = list[index];
-  const c = window.CONTACT;
   const pad = (n) => String(n).padStart(2, '0');
 
   // Small DOM helper: h('p.class', { attr }, ...children)
@@ -47,13 +46,13 @@
   document.title = `${p.title} · Gurwaansh Grover`;
   main.style.setProperty('--accent', p.accent || `hsl(${p.hue}, 70%, 62%)`);
 
-  // Each project's own identity: display face (loaded on demand) and colours
-  const brand = p.brand || {};
+  // Each project's own colours; the type is the site's own everywhere (Inter Tight for
+  // headings, Inter for reading) so every case study reads as part of one portfolio
+  const brand = { ...(p.brand || {}), display: 'var(--display)', weight: 500, stretch: '100%', case: 'none', track: '-.035em', num: 1, fontName: 'Inter Tight + Inter' };
   if (p.brand) {
-    if (brand.font) {
-      document.head.append(h('link', { rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=${brand.font}&display=swap` }));
-    }
     main.classList.add('cs--brand');
+    // a presentation theme for the slides (css/deck-themes.css)
+    if (p.deck) main.classList.add(`deck-${p.deck}`);
     const vars = {
       '--b-font': brand.display, '--b-weight': brand.weight, '--b-stretch': brand.stretch,
       '--b-case': brand.case, '--b-track': brand.track, '--b-num': brand.num,
@@ -114,7 +113,62 @@
       const ink = brand.ink || '#0b0b0d';
       return contrast(hex, '#ffffff') >= contrast(hex, ink) ? '#ffffff' : ink;
     };
-    const initials = (name) => name.split(' ').map((w) => w[0]).slice(0, 2).join('');
+    // people are shown with a sample portrait photo (randomuser.me), picked by name so it never changes
+    const face = (name) => {
+      const k = [...name].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+      return h('img', { src: `https://randomuser.me/api/portraits/${k % 2 ? 'women' : 'men'}/${(k * 7) % 90}.jpg`, alt: '', loading: 'lazy', decoding: 'async' });
+    };
+
+    // ---------- Impact charts for the In-numbers slides ----------
+    const NS = 'http://www.w3.org/2000/svg';
+    const svgEl = (markup, box) => {
+      const el = document.createElementNS(NS, 'svg');
+      el.setAttribute('viewBox', box);
+      el.setAttribute('preserveAspectRatio', 'none');
+      el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = markup;
+      return el;
+    };
+    const fmt = (v, unit = '') => `${Number.isInteger(v) ? v : v.toFixed(1)}${unit}`;
+    function chart(c) {
+      if (c.kind === 'compare') {
+        const max = Math.max(c.before, c.after);
+        const change = Math.round(((c.after - c.before) / c.before) * 100);
+        return h('figure.dk-impact__card.is-compare', { role: 'img', 'aria-label': `${c.t}: ${fmt(c.before, c.unit)} before, ${fmt(c.after, c.unit)} after` },
+          h('figcaption', null, c.t),
+          h('span.dk-impact__delta', null, `${change > 0 ? '+' : '−'}${Math.abs(change)}%`),
+          h('div.dk-impact__bars', null, [['Before', c.before, ''], ['After', c.after, '.is-after']].map(([k, v, cls]) =>
+            h(`div.dk-impact__bar${cls}`, { style: `--w:${(v / max).toFixed(3)}` },
+              h('span', null, k), h('i'), h('b', null, fmt(v, c.unit))))));
+      }
+      if (c.kind === 'trend') {
+        const pts = c.points;
+        const lo = Math.min(...pts);
+        const hi = Math.max(...pts);
+        const X = (i) => (i / (pts.length - 1)) * 300;
+        const Y = (v) => 108 - ((v - lo) / ((hi - lo) || 1)) * 92;
+        const line = (a, b) => pts.slice(a, b).map((v, i) => `${i ? 'L' : 'M'}${X(a + i).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ');
+        const lx = X(c.launch - 0.5);
+        const after = line(c.launch - 1, pts.length);
+        const last = pts[pts.length - 1];
+        return h('figure.dk-impact__card.is-trend', { role: 'img', 'aria-label': `${c.t}: from ${fmt(pts[0], c.unit || '')} to ${fmt(last, c.unit || '')} after launch` },
+          h('figcaption', null, c.t),
+          h('span.dk-impact__delta', null, fmt(last, c.unit || '')),
+          h('div.dk-impact__plot', null,
+            svgEl([30, 60, 90].map((gy) => `<line class="grid" x1="0" x2="300" y1="${gy}" y2="${gy}"/>`).join('')
+              + `<path class="area" d="${after} L300 120 L${X(c.launch - 1).toFixed(1)} 120 Z"/>`
+              + `<path class="before" d="${line(0, c.launch)}"/>`
+              + `<path class="after" d="${after}"/>`
+              + `<line class="launch" x1="${lx}" x2="${lx}" y1="0" y2="120"/>`, '0 0 300 120'),
+            h('span.dk-impact__launch', { style: `left:${(lx / 3).toFixed(1)}%` }, 'Launch')));
+      }
+      // ring
+      return h('figure.dk-impact__card.is-ring', { role: 'img', 'aria-label': `${c.t}: ${c.v}%` },
+        h('figcaption', null, c.t),
+        h('div.dk-impact__ring', { style: `--v:${c.v}` },
+          svgEl('<circle class="track" cx="60" cy="60" r="50"/><circle class="fill" cx="60" cy="60" r="50" pathLength="100"/>', '0 0 120 120'),
+          h('b', null, `${c.v}%`)));
+    }
 
     function deck(s) {
       const name = s.label || s.heading || s.type;
@@ -123,8 +177,12 @@
         h('span', null, s.label || ''),
         h('span', null, `Case ${pad(index + 1)}`),
         h('span.dk-bar__no', null, pad(panels.length + 1)));
+      // themed decks get a decorative layer behind every slide; Pro_Team's hero,
+      // accent and quote slides also hold a glass crystal that turns with the pointer
+      const fx = p.deck && h('span.dk-fx', { 'aria-hidden': 'true' });
+      const crystal = p.deck === 'proteam' && (s.type === 'd-hero' || s.tone === 'accent' || s.type === 'd-quote') && crystalArt();
       const make = (extra, ...children) =>
-        panel(`dk.dk--${s.tone || 'dark'}.${s.type}${extra}.hz-frame`, name, bar, ...children);
+        panel(`dk.dk--${s.tone || 'dark'}.${s.type}${extra}.hz-frame`, name, fx, crystal, bar, ...children);
       const title = () => s.heading && display('h2.dk-title', s.heading);
       const head = () => (s.heading || s.text) && h('div.dk-head', null,
         title(), s.text && para('p.dk-body', s.text));
@@ -150,24 +208,29 @@
                 s.strip && h('ul.dk-ov__stats', null, s.strip.map(([n, t]) => h('li', null, h('b', null, n), h('span', null, t)))))),
             s.src && media(s.src, s.alt, 'figure.dk-media.dk-ov__strip', s.bg));
 
-        // a stack of big words, faded except the one that hurts most
+        // the problem, kept simple: one statement, then a short numbered list of what was wrong
         case 'd-problem':
           return make('',
             h('div.dk-prob', null,
-              h('div', null,
+              h('div.dk-prob__head', null,
                 s.kicker && h('p.dk-kicker', null, s.kicker),
                 s.heading && display('h2.dk-title', s.heading),
                 s.text && para('p.dk-body', s.text),
                 pic(s, 'figure.dk-media.dk-prob__media')),
-              h('ol.dk-prob__words', null, s.words.map((w, i) => h(`li${i === s.focus ? '.is-focus' : ''}`, null,
-                h('span.dk-display', null, w.w), w.note && h('small', null, w.note))))));
+              h('ol.dk-prob__list', null, s.words.map((w, i) => h('li', null,
+                h('span.dk-prob__n', null, pad(i + 1)),
+                h('strong', null, w.w),
+                w.note && h('small', null, w.note))))));
 
         case 'd-stats':
-          return make(s.src ? '.has-media' : '',
+          return make(`${s.src ? '.has-media' : ''}${s.charts ? '.has-charts' : ''}`,
             pic(s, 'figure.dk-media.dk-stats__media'),
             h('div.dk-stats__body', null,
               title(),
               s.text && para('p.dk-body', s.text),
+              // the solution's effect: before/after, a trend across launch, a ring
+              s.charts && h('div.dk-impact', null, s.charts.map(chart)),
+              s.charts && s.note && h('p.dk-note.dk-impact__note', null, s.note),
               h('ul.dk-stats', null, s.stats.map((st) => h('li', null,
                 h('span.dk-stats__n.dk-display', null, st.n, st.unit && h('sup', null, st.unit)),
                 para('span.dk-stats__l', st.l))))));
@@ -187,7 +250,7 @@
           return make('',
             head(),
             h('ul.dk-users', null, s.people.map((u) => h('li', null,
-              h('span.dk-users__avatar', { 'aria-hidden': 'true' }, u.avatar || initials(u.name)),
+              h('span.dk-users__avatar', { 'aria-hidden': 'true' }, face(u.name)),
               h('strong', null, u.name),
               u.role && h('small', null, u.role),
               u.text && para('p', u.text),
@@ -198,7 +261,7 @@
           return make('',
             head(),
             h('ul.dk-team', null, s.people.map((m) => h(`li${m.me ? '.is-me' : ''}`, null,
-              h('span.dk-team__av', { 'aria-hidden': 'true' }, m.initials),
+              h('span.dk-team__av', { 'aria-hidden': 'true' }, face(m.role)),
               h('strong', null, m.role),
               h('p', null, m.text)))));
 
@@ -207,7 +270,7 @@
           return make('',
             h('div.dk-persona', null,
               h('div.dk-persona__card', null,
-                h('span.dk-users__avatar', { 'aria-hidden': 'true' }, s.person.avatar || initials(s.person.name)),
+                h('span.dk-users__avatar', { 'aria-hidden': 'true' }, face(s.person.name)),
                 display('h2.dk-title', s.person.name),
                 h('small', null, s.person.role),
                 para('p.dk-body', s.person.bio)),
@@ -311,6 +374,64 @@
                 s.typeNote && h('small', null, s.typeNote))),
             s.parts && h('div.dk-sys__parts', null, h('p.dk-kicker', null, 'Components'), tags(s.parts)));
 
+        // introducing the product's AI: its own mark, who it is, three traits, and its first screen
+        case 'd-ai':
+          return make('',
+            h('div.dk-ai', null,
+              h('div.dk-ai__side', null,
+                h('img.dk-ai__logo', { src: s.logo, alt: `${s.label} logo`, decoding: 'async' }),
+                s.kicker && h('p.dk-kicker', null, s.kicker),
+                title(),
+                s.text && para('p.dk-body', s.text),
+                h('ul.dk-ai__traits', null, s.traits.map((tr) => h('li', null, h('strong', null, tr.t), h('span', null, tr.d))))),
+              media(s.src, s.alt, 'figure.dk-media.dk-ai__media', s.bg)));
+
+        // the AI's mark, full screen: it builds itself part by part, three short
+        // callouts explain the parts, the name and its meaning sit underneath
+        case 'd-logo': {
+          const stage = h('div.dk-logo__mark', { role: 'img', 'aria-label': `${s.name} logo` });
+          fetch(s.logo).then((r) => r.text()).then((svg) => {
+            stage.innerHTML = svg;
+            const el = stage.querySelector('svg');
+            el.removeAttribute('width');
+            el.removeAttribute('height');
+            [...el.children].filter((c) => c.tagName !== 'defs' && c.tagName !== 'clipPath')
+              .forEach((c, i) => { c.classList.add('dk-logo__part'); c.style.setProperty('--i', i); });
+          }).catch(() => stage.append(h('img', { src: s.logo, alt: '' })));
+          const [c1, c2, c3] = s.callouts;
+          return make('',
+            h('div.dk-logo', null,
+              h('p.dk-logo__call.is-1', null, c1),
+              h('p.dk-logo__call.is-2', null, c2),
+              h('div.dk-logo__centre', null,
+                h('span.dk-logo__rings', { 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
+                stage),
+              h('p.dk-logo__call.is-3', null, c3),
+              h('div.dk-logo__name', null,
+                h('p.dk-kicker', null, s.kind),
+                h('h2.dk-display.dk-logo__title', null, s.name),
+                h('p.dk-logo__meaning', null, s.meaning))));
+        }
+
+        // the five things a case has to get right, as tabs: point at one to open it
+        case 'd-frame':
+          return make('',
+            h('div.dk-frame', null,
+              h('div.dk-frame__side', null,
+                s.kicker && h('p.dk-kicker', null, s.kicker),
+                title(),
+                h('div.dk-frame__tabs', { role: 'tablist', 'aria-orientation': 'vertical', 'aria-label': s.kicker || 'Framework' },
+                  s.items.map((it, i) => h(`button.dk-frame__tab${i ? '' : '.is-on'}`, {
+                    type: 'button', role: 'tab', id: `fr-${panels.length}-${i}`, 'aria-selected': String(!i), tabindex: i ? '-1' : '0',
+                  }, h('span', null, pad(i + 1)), h('strong', null, it.t))))),
+              h('div.dk-frame__panels', null, s.items.map((it, i) => h(`div.dk-frame__panel${i ? '' : '.is-on'}`, {
+                role: 'tabpanel', 'aria-labelledby': `fr-${panels.length}-${i}`, hidden: i ? '' : null,
+              },
+                h('span.dk-frame__n.dk-display', { 'aria-hidden': 'true' }, pad(i + 1)),
+                h('p.dk-frame__t', null, it.t),
+                para('p.dk-frame__lead', it.lead),
+                it.points && h('ul.dk-frame__points', null, it.points.map((t) => h('li', null, t))))))));
+
         case 'd-quote':
         default:
           return make(s.src ? '.has-media' : '',
@@ -318,9 +439,21 @@
               h('div.dk-quote__text', null,
                 s.kicker && h('p.dk-kicker', null, s.kicker),
                 display(`p.dk-quote${s.serif ? '.is-serif' : ''}`, s.text),
-                s.by && h('p.dk-quote__by', null, s.by)),
+                s.by && h('p.dk-quote__by', null, s.by),
+                s.points && h('ul.dk-quote__points', null, s.points.map((t) => h('li', null, t)))),
               pic(s, 'figure.dk-media.dk-quote__media')));
       }
+    }
+
+    // Pro_Team's crystal: glass prisms radiating from one point, with a star flare
+    function crystalArt() {
+      const el = h('span.dk-crystal', { 'aria-hidden': 'true' });
+      const prisms = [0, 28, 61, 95, 128, 162, 197, 230, 262, 300, 333].map((a, i) => {
+        const len = 150 + ((i * 47) % 90);
+        return `<g transform="rotate(${a})"><rect x="-13" y="${-len}" width="26" height="${len}" rx="6" fill="url(#cg)" stroke="rgba(255,255,255,.55)" stroke-width="1"/><rect x="-3" y="${-len + 8}" width="4" height="${len - 30}" rx="2" fill="rgba(255,255,255,.5)"/></g>`;
+      }).join('');
+      el.innerHTML = `<svg viewBox="-260 -260 520 520"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fff6" stop-opacity=".9"/><stop offset=".45" stop-color="#9fe3c8" stop-opacity=".55"/><stop offset="1" stop-color="#3f8f7a" stop-opacity=".35"/></linearGradient></defs><g class="dk-crystal__body">${prisms}<circle r="16" fill="#f2fffa"/></g></svg><i class="dk-crystal__flare"></i>`;
+      return el;
     }
 
     function renderSection(s) {
@@ -371,7 +504,7 @@
             h('div.hz-persona__grid', null,
               h('div.hz-persona__card', null,
                 h('div.hz-persona__who', null,
-                  h('span.hz-persona__avatar', { 'aria-hidden': 'true' }, s.person.avatar || s.person.name[0]),
+                  h('span.hz-persona__avatar', { 'aria-hidden': 'true' }, face(s.person.name)),
                   h('div', null, h('strong', null, s.person.name), h('small', null, s.person.role))),
                 para('p', s.person.bio)),
               ...s.groups.map((g) => h('div.hz-persona__group', null,
@@ -421,6 +554,7 @@
     // 1 · Intro: title, summary, focus + links, cover
     panel('hz-intro', 'Introduction',
       h('div.hz-intro__text', null,
+        p.concept && h('p.hz-concept', null, h('i', { 'aria-hidden': 'true' }), 'Concept project'),
         titleEl,
         h('div.hz-intro__copy', null, (p.intro || []).map((t) => para('p', t))),
         h('div.hz-intro__lists', null,
@@ -510,14 +644,11 @@
       }
     }
 
-    // 9 · Next project
-    panel('hz-next', 'Next project',
-      label('Next project'),
-      h('a.hz-next__link', { href: projectUrl(next) },
-        h('span.hz-next__title', null, next.title),
-        h('span.hz-next__arrow', { 'aria-hidden': 'true' }, '→')),
-      h('a.hz-next__all', { href: 'index.html#projects' }, 'All projects'),
-      p.note && h('p.hz-next__fine', null, p.note));
+    // 9 · Next project: just its tile. Keep scrolling and it opens.
+    const nextLink = h('a.hz-next__tile', { href: projectUrl(next), 'aria-label': `Next project: ${next.title}` },
+      h('img', { src: next.cover || next.images?.hero, alt: '', decoding: 'async' }),
+      h('span.hz-next__fill', { 'aria-hidden': 'true' }));
+    panel('hz-next', `Next project: ${next.title}`, nextLink);
 
     // The cover is a laptop on a flat colour: paint its frame that colour so the
     // whole image can show (object-fit: contain) without visible bars
@@ -540,8 +671,26 @@
     const bar = h('span.hz-progress__bar', null, h('i'));
     const progress = h('div.hz-progress', { 'aria-hidden': 'true' }, h('span', null, p.title), counter, bar);
     const section = h('section.hz', { 'aria-label': `${p.title} case study` }, h('div.hz__stage', null, track), progress);
+    // a short runway after the last slide: scrolling through it fills the next tile, then opens it
+    const runway = h('div.hz-runway', { 'aria-hidden': 'true' });
     main.classList.add('cs--horizontal');
-    main.append(section);
+    main.append(section, runway);
+    // armed only once the visitor has travelled most of the way through this case study,
+    // so a fresh page (whose track has not been measured yet) never jumps on by itself
+    // a reload starts at the top rather than at a restored position past the runway
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    let leaving = false;
+    let armed = false;
+    addEventListener('scroll', () => {
+      const r = runway.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, (innerHeight - r.top) / r.height));
+      if (!armed && section.offsetHeight > innerHeight * 2 && -section.getBoundingClientRect().top > section.offsetHeight * 0.6) armed = true;
+      nextLink.style.setProperty('--go', armed ? t.toFixed(3) : 0);
+      if (armed && t >= 0.98 && !leaving) {
+        leaving = true;
+        nextLink.click();
+      }
+    }, { passive: true });
 
     // ---------- Scroll → sideways ----------
     const mq = matchMedia('(max-width: 820px)');
@@ -556,18 +705,7 @@
         const tall = el.parentElement.clientHeight * 0.6 / 0.9;
         el.style.fontSize = `${Math.min((100 * room) / el.offsetWidth, tall || Infinity)}px`;
       }
-      // problem words share one size, small enough for the longest to fit beside its note
-      for (const list of track.querySelectorAll('.dk-prob__words')) {
-        const words = [...list.querySelectorAll('.dk-display')];
-        words.forEach((w) => { w.style.fontSize = ''; });
-        let px = parseFloat(getComputedStyle(words[0]).fontSize);
-        const tooWide = () => [...list.children].some((li) => li.scrollWidth > li.clientWidth + 1);
-        for (let i = 0; i < 14 && tooWide(); i++) {
-          px *= 0.92;
-          words.forEach((w) => { w.style.fontSize = `${px}px`; });
-        }
-      }
-      // a wide brand face can push a long title word past its column: step it down
+      // a long title word could outgrow its column: step it down
       titleEl.style.fontSize = '';
       let size = parseFloat(getComputedStyle(titleEl).fontSize);
       for (let i = 0; i < 12 && titleEl.scrollWidth > titleEl.clientWidth + 1; i++) {
@@ -639,13 +777,42 @@
       }
     }
 
-    // 2 · The problem words: point at one to bring it forward with its note
-    for (const list of track.querySelectorAll('.dk-prob__words')) {
-      const items = [...list.children];
-      const base = items.findIndex((li) => li.classList.contains('is-focus'));
-      const focus = (k) => items.forEach((li, j) => li.classList.toggle('is-focus', j === k));
-      items.forEach((li, k) => li.addEventListener('pointerenter', () => focus(k)));
-      list.addEventListener('pointerleave', () => focus(base));
+    // 2b · The framework slide: point at, click or arrow through the five tabs
+    for (const fr of track.querySelectorAll('.dk-frame')) {
+      const tabs = [...fr.querySelectorAll('.dk-frame__tab')];
+      const boxes = [...fr.querySelectorAll('.dk-frame__panel')];
+      const open = (k, focus) => {
+        tabs.forEach((t, j) => {
+          const on = j === k;
+          t.classList.toggle('is-on', on);
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          boxes[j].classList.toggle('is-on', on);
+          boxes[j].hidden = !on;
+        });
+        if (focus) tabs[k].focus();
+      };
+      tabs.forEach((t, k) => {
+        t.addEventListener('click', () => open(k));
+        t.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(k); });
+        t.addEventListener('keydown', (e) => {
+          const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          open((k + step + tabs.length) % tabs.length, true);
+        });
+      });
+    }
+
+    // 2c · Themed decks: each slide knows where the pointer is (lights, flares and crystals follow it)
+    if (p.deck && !reduceMotion) {
+      track.addEventListener('pointermove', (e) => {
+        const el = e.target.closest('.dk');
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--px', ((e.clientX - r.left) / r.width).toFixed(3));
+        el.style.setProperty('--py', ((e.clientY - r.top) / r.height).toFixed(3));
+      }, { passive: true });
     }
 
     // 3 · Any screen opens full size, with what it shows written beneath it
@@ -770,16 +937,6 @@
       h('a', { href: projectUrl(prev) }, h('strong', null, '←Back'), h('span', null, prev.title)),
       h('a', { href: projectUrl(next) }, h('strong', null, 'Next→'), h('span', null, next.title))));
   }
-
-  // ---------- Footer ----------
-  main.append(h('footer.cs-footer', { id: 'contact' },
-    h('div.cs-footer__grid', null,
-      h('div', null, h('span.cs-label', null, 'Email'), h('a', { href: `mailto:${c.email}` }, c.email)),
-      h('div', null, h('span.cs-label', null, 'Phone'), h('a', { href: `tel:${c.phone.replace(/\s/g, '')}` }, c.phone)),
-      h('div', null, h('span.cs-label', null, 'LinkedIn'), h('a', { href: c.linkedin, ...external }, c.linkedinLabel))),
-    h('div.cs-footer__thought', null,
-      h('div', null, h('span.cs-label', null, 'Thought'), h('blockquote', null, `“${c.thought}”`)),
-      h('a', { href: 'index.html#projects' }, 'Back to the workspace'))));
 
   // ---------- Motion ----------
   setTimeout(() => document.body.classList.add('is-ready'), 50);
