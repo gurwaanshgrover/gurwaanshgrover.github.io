@@ -150,20 +150,13 @@
 (() => {
   // ---------- Awards: the outlined word lights up around the pointer ----------
   const awards = document.querySelector('.awards');
-  // it lights only while the pointer is over the word (or just beside it), and
-  // fades away when the pointer moves off
   if (awards && matchMedia('(hover: hover)').matches) {
-    const lit = awards.querySelector('.awards__lit');
-    awards.style.setProperty('--r', '340px');
     awards.addEventListener('pointermove', (e) => {
-      const word = lit.getBoundingClientRect();
-      const near = e.clientX > word.left - 40 && e.clientX < word.right + 40
-        && e.clientY > word.top - 30 && e.clientY < word.bottom + 30;
-      awards.classList.toggle('is-lit', near);
-      if (!near) return;
+      const word = awards.querySelector('.awards__lit').getBoundingClientRect();
       awards.style.setProperty('--cx', `${e.clientX - word.left}px`);
       awards.style.setProperty('--cy', `${e.clientY - word.top}px`);
+      awards.style.setProperty('--r', '340px');
     });
-    awards.addEventListener('pointerleave', () => awards.classList.remove('is-lit'));
+    awards.addEventListener('pointerleave', () => awards.style.setProperty('--r', '0px'));
   }
 })();
