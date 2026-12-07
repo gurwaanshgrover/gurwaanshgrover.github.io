@@ -866,7 +866,18 @@
     addEventListener('scroll', () => { if (scrollY > 200) hint.classList.add('is-gone'); }, { passive: true });
   }
 
-  if (p.layout === 'horizontal') {
+  // Case studies use the light bento layout (js/case.js); set BENTO to false to bring
+  // back the sideways slide decks
+  const BENTO = true;
+  if (p.layout === 'horizontal' && BENTO && window.GGCase) {
+    main.className = 'cs';
+    main.removeAttribute('style');
+    const face = (name) => {
+      const k = [...name].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+      return h('img', { src: `https://randomuser.me/api/portraits/${k % 2 ? 'women' : 'men'}/${(k * 7) % 90}.jpg`, alt: '', loading: 'lazy', decoding: 'async' });
+    };
+    GGCase.render({ p, index, list, main, h, face });
+  } else if (p.layout === 'horizontal') {
     renderHorizontal();
   } else {
     // ---------- Hero ----------

@@ -498,8 +498,8 @@ button {
 .nav__back:hover { transform: translateX(-50%) translateY(-2px); background: #e6e8fb; }
 .nav__back:hover svg { transform: translateX(-4px); }
 
-/* below ~1000px the centred pill would run into the actions: it joins the row instead */
-@media (max-width: 1000px) {
+/* below ~1200px the centred pill would run into the actions: it joins the row instead */
+@media (max-width: 1200px) {
   .nav__back { position: static; transform: none; margin-left: auto; margin-right: 14px; }
   .nav__back:hover { transform: translateY(-2px); }
 }
