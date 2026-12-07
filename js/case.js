@@ -28,8 +28,9 @@ window.GGCase = {
     };
     const onAccent = (1.05 / (lum(accent) + 0.05)) >= 3 ? '#ffffff' : '#0b0c10';
     main.classList.add('bx');
-    // reading a case: the moving background holds still (the stars stay)
+    // reading a case: plain black behind it, no moving background or stars
     window.Space?.pause?.(true);
+    document.body.classList.add('cs-reading');
     main.style.setProperty('--ac', accent);
     main.style.setProperty('--on-ac', onAccent);
 

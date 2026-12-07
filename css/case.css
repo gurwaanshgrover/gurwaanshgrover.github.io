@@ -20,6 +20,11 @@
 
 .bx-sec { width: var(--w); margin: 0 auto clamp(70px, 11vh, 140px); }
 
+/* reading a case: the page is plain black, without the starfield or grain */
+body.cs-reading { background: #000; }
+.cs-reading .space,
+.cs-reading .grain { display: none; }
+
 /* ---------- Shared pieces ---------- */
 
 .bx-marker {
