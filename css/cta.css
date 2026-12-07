@@ -76,12 +76,13 @@
 .cta-footer__title span { padding-bottom: .06em; transition: text-shadow .6s ease; }
 .cta-footer__title a:hover span { text-shadow: 0 0 30px rgba(170, 195, 255, .55); }
 
-/* LinkedIn, X and Instagram: round glass buttons, centred under the resume button */
+/* LinkedIn, X and Instagram: round glass buttons, centred just above the resume
+   button (they take over its push to the bottom of the footer) */
 .cta-footer__social {
   display: flex;
   justify-content: center;
   gap: 14px;
-  margin: clamp(22px, 4vh, 36px) 0 0;
+  margin: auto 0 clamp(16px, 2.6vh, 24px);
   padding: 0;
   list-style: none;
 }
@@ -103,6 +104,7 @@
 .cta-footer__social svg { width: 20px; height: 20px; fill: currentColor; }
 .cta-footer__social svg.is-line { fill: none; stroke: currentColor; stroke-width: 1.8; }
 .cta-footer__social svg.is-line .dot { fill: currentColor; stroke: none; }
+.cta-footer__social + .cta-footer__button { margin-top: 0; }
 .cta-footer__social a:hover,
 .cta-footer__social a:focus-visible { color: var(--bg); background: var(--fg); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(170, 195, 255, .35); }
 
