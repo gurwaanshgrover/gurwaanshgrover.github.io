@@ -184,7 +184,7 @@
 }
 
 @media (max-width: 760px) {
-  .crosshairs--cta { left: var(--gutter); right: var(--gutter); }
+  .crosshairs--cta { display: none; }   /* on a phone the marks bunch up into two plus signs */
   .cta-footer__button { height: 60px; gap: 16px; font-size: 13px; }
   /* phones: the kicker and title sit in the middle of the screen, the button stays at the bottom */
   .cta-footer { padding-top: clamp(80px, 12vh, 110px); }
