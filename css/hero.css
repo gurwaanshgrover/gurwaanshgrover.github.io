@@ -1,15 +1,16 @@
 /* ---------- Hero ---------- */
 
 /* The greeting set large and centred, with the portrait in an electric blue
-   circle and a project tile sitting in the words. The section is a little
-   taller than the screen: the stage sticks while the words swirl away (hero.js). */
+   circle and a project tile sitting in the words. The section is only a little
+   taller than the screen: the stage sticks briefly as the words start to swirl
+   away, and they carry on swirling as it scrolls off (hero.js). */
 .hero {
   --electric: #2d5bff;
   --electric-hi: #7d97ff;
   position: relative;
   z-index: 10;
-  height: 170vh;
-  height: 170svh;
+  height: 120vh;
+  height: 120svh;
 }
 
 .hero__stage {

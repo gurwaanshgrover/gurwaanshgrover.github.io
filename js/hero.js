@@ -80,8 +80,9 @@
     lastP = -1;
   }
 
-  // p: 0 → 1 through the pinned stretch. One after another, left to right, each
-  // turns half way round the centre, drifting outward, and fades
+  // p: 0 → 1 over the first three quarters of a screen of scrolling. One after
+  // another, left to right, each turns half way round the centre, drifting
+  // outward, and fades
   let lastP = -1;
   function swirl(p) {
     if (p === lastP) return;
@@ -102,8 +103,8 @@
   let loaded = false;
   function onScroll() {
     const r = hero.getBoundingClientRect();
-    const range = hero.offsetHeight - innerHeight;
-    const p = range > 0 ? clamp01(-r.top / range) : 0;
+    // done after three quarters of a screen: through the short pin and on as it scrolls away
+    const p = clamp01(-r.top / (innerHeight * 0.75));
     if (!reduceMotion) swirl(p);
     if (!loaded) return;
     const t = title.getBoundingClientRect();
