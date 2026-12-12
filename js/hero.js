@@ -3,8 +3,9 @@
  * - When the loader ends (gg:loaded) the lines rise and the portrait and tile pop in
  *   (css/hero.css does the motion).
  * - Words near the pointer swell to bold and ease back to normal as it moves on.
- * - Scrolling on, the greeting comes towards the viewer, growing bigger and bigger,
- *   and vanishes, while the vortex behind dims.
+ * - One scroll down plays it out: the greeting expands towards the viewer, its
+ *   words spreading past, and vanishes; then the page glides to the work.
+ *   Back at the top it returns.
  */
 (() => {
   const hero = document.querySelector('.hero');
@@ -62,40 +63,86 @@
     title.addEventListener('pointerleave', () => { pointer.x = pointer.y = -1e4; wake(); });
   }
 
-  // ---------- Scroll: the greeting comes towards you, bigger and bigger, and is gone ----------
-  // p: 0 → 1 over the first three quarters of a screen of scrolling. The scale
-  // grows exponentially (×2 each quarter), so each step feels bigger than the
-  // last; near the end it softens and fades as it passes the viewer
-  let lastP = -1;
-  function zoom(p) {
-    if (p === lastP) return;
-    lastP = p;
+  // ---------- One scroll: the greeting expands through the viewer, then the work ----------
+  // p: 0 → 1, played over time rather than tied to the scroll. The scale grows
+  // exponentially (×2 each quarter) about the centre, so the words spread apart
+  // and rush past; crisp while it comes, it softens and fades as it passes
+  let p = 0;
+  function draw() {
     if (p > 0) title.classList.add('is-settled');
     // only the resting greeting takes the pointer; once it grows it must not cover the work below
     title.style.pointerEvents = p > 0 ? 'none' : '';
     title.style.visibility = p >= 0.97 ? 'hidden' : '';
-    if (p === 0) { title.style.transform = title.style.opacity = title.style.filter = ''; return; }
-    // once the stage has scrolled past its short pin, hold the greeting in the middle of the screen
-    const pinEnd = hero.offsetHeight - innerHeight;
-    const follow = Math.max(0, -hero.getBoundingClientRect().top - pinEnd);
-    title.style.transform = `translateY(${follow.toFixed(1)}px) scale(${Math.pow(16, p).toFixed(3)})`;
-    title.style.opacity = (1 - smooth(0.55, 0.95, p)).toFixed(3);
-    title.style.filter = p > 0.6 ? `blur(${(smooth(0.6, 1, p) * 6).toFixed(2)}px)` : '';
+    if (p === 0) { title.style.transform = title.style.opacity = title.style.filter = ''; }
+    else {
+      title.style.transform = `scale(${Math.pow(16, p).toFixed(3)})`;
+      title.style.opacity = (1 - smooth(0.6, 0.95, p)).toFixed(3);
+      // drawn before the scale, so on screen the softening grows with the text
+      title.style.filter = p > 0.65 ? `blur(${(smooth(0.65, 1, p) * 2.5).toFixed(2)}px)` : '';
+    }
+    if (loaded) Space.set({ bright: 0.3 * (1 - smooth(0.1, 0.9, p)) });
   }
+
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let playing = false;
+  function play(to, ms, then) {
+    playing = true;
+    const from = p;
+    const start = performance.now();
+    (function step(now) {
+      const t = Math.min(1, (now - start) / ms);
+      p = from + (to - from) * ease(t);
+      draw();
+      if (t < 1) requestAnimationFrame(step);
+      else { playing = false; then?.(); }
+    })(start);
+  }
+
+  // out: expand, then glide down to the work; back: when the visitor returns to the top
+  const work = document.getElementById('projects');
+  function goOut() {
+    if (playing || p > 0) return;
+    play(1, reduceMotion ? 1 : 1300, () => work.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }));
+  }
+  function comeBack() {
+    if (playing || p === 0) return;
+    play(0, reduceMotion ? 1 : 900);
+  }
+
+  // the first scroll down from the top plays it; while it plays the page holds still
+  const atTop = () => scrollY < 4;
+  addEventListener('wheel', (e) => {
+    if (playing) { e.preventDefault(); return; }
+    if (atTop() && p === 0 && e.deltaY > 0) { e.preventDefault(); goOut(); }
+  }, { passive: false });
+  let touchY = null;
+  addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', (e) => {
+    if (playing) { e.preventDefault(); return; }
+    if (touchY !== null && atTop() && p === 0 && touchY - e.touches[0].clientY > 12) { e.preventDefault(); touchY = null; goOut(); }
+  }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (!['ArrowDown', 'PageDown', ' ', 'Spacebar'].includes(e.key) || e.target.closest?.('input, textarea, [contenteditable]')) return;
+    if (playing) { e.preventDefault(); return; }
+    if (atTop() && p === 0) { e.preventDefault(); goOut(); }
+  });
 
   // ---------- Space behind, and the scroll ----------
   let loaded = false;
+  let lastY = scrollY;
   function onScroll() {
-    const r = hero.getBoundingClientRect();
-    // done after three quarters of a screen: through the short pin and on as it scrolls away
-    const p = clamp01(-r.top / (innerHeight * 0.75));
-    if (!reduceMotion) zoom(p);
+    const up = scrollY < lastY;
+    lastY = scrollY;
+    // reached the page some other way (a link, the scrollbar): the greeting is already gone
+    if (!playing && p === 0 && scrollY > innerHeight * 0.25) { p = 1; draw(); }
+    // heading back up near the top: the greeting returns (never on the glide down)
+    if (!playing && p === 1 && up && scrollY < innerHeight * 0.35) comeBack();
     if (!loaded) return;
+    const r = hero.getBoundingClientRect();
     Space.set({
       cx: innerWidth / 2,
       cy: Math.max(r.top, 0) + innerHeight / 2,
       hole: Math.min(innerWidth, innerHeight) * 0.3,
-      bright: 0.3 * (1 - smooth(0.2, 1, p)),
     });
   }
 
@@ -105,6 +152,7 @@
     Space.set({ speed: 0.3, zoom: 1.45 });
     // the lines have risen by now: stop clipping them
     setTimeout(() => title.classList.add('is-settled'), 2600);
+    draw();
     onScroll();
   });
 
