@@ -67,9 +67,9 @@ window.ValueCase = {
       return `<svg class="ax-area" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="vn-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ax-blue)" stop-opacity=".35"/><stop offset="1" stop-color="var(--ax-blue)" stop-opacity="0"/></linearGradient></defs><path class="fill" d="${d} L${W} ${H} L0 ${H} Z" fill="url(#vn-area)"/><path class="line draw" d="${d}"/></svg>`;
     }
     // the headcount arc: a half ring of growth, as on the original overview
-    const arc = () => `<svg class="vn-arc" viewBox="0 0 300 165" aria-hidden="true"><defs><linearGradient id="vn-arc-g" x1="0" x2="1"><stop offset="0" stop-color="#2f5bff"/><stop offset="1" stop-color="#cfd8ff"/></linearGradient></defs>
-      <path class="t" d="M20 150 A130 130 0 0 1 280 150"/><path class="f draw" d="M20 150 A130 130 0 0 1 280 150" pathLength="1"/>
-      <circle cx="150" cy="20" r="4" fill="#ff5a4e"/><text x="150" y="12">18.4K</text><text x="150" y="70" class="m">15.8K</text><text x="150" y="122" class="m">12.4K</text></svg>`;
+    const arc = () => `<svg class="vn-arc" viewBox="0 0 300 190" aria-hidden="true"><defs><linearGradient id="vn-arc-g" x1="0" x2="1"><stop offset="0" stop-color="#2f5bff"/><stop offset="1" stop-color="#cfd8ff"/></linearGradient></defs>
+      <path class="t" d="M30 175 A120 120 0 0 1 270 175"/><path class="f draw" d="M30 175 A120 120 0 0 1 270 175" pathLength="1"/>
+      <circle cx="150" cy="55" r="5" fill="#ff5a4e" stroke="#fff" stroke-width="2"/><text x="150" y="26">18.4K</text><text x="150" y="118" class="m">15.8K</text><text x="150" y="160" class="m">12.4K</text></svg>`;
     const donut = (parts) => {
       let acc = 0;
       const segs = parts.map(([v, c], i) => { const s = `<circle cx="60" cy="60" r="48" pathLength="100" stroke="${c}" stroke-dasharray="${(v - 1.5).toFixed(1)} ${(101.5 - v).toFixed(1)}" stroke-dashoffset="${-acc}" style="--i:${i}"/>`; acc += v; return s; });
@@ -153,11 +153,11 @@ window.ValueCase = {
           <div class="ax-w vn-w--arc" data-box="arc"><div class="ax-ui__ch"><h5>Headcount growth</h5><span class="ax-ui__chip">FY23 → FY26</span></div>${arc()}</div>
           <div class="ax-w vn-w--regions" data-box="regions">${REGIONS.map(([r, v, n, t]) => `<div class="vn-region${r === 'APAC' ? ' is-apac' : ''}"><div class="vn-region__h"><b>${r}</b>${ico('arrow')}</div><small>Engagement · ${n}</small><div class="vn-region__b">${ring(v, n)}<ul>${t.map((x) => `<li>${ico('check')}${x}</li>`).join('')}</ul></div></div>`).join('')}</div>
           <div class="ax-w vn-w--nova" data-box="nova"><div class="ax-ui__ch"><h5>${ico('spark')} Ask Nova</h5><span class="ax-ui__chip">AI-powered</span></div>
-            <div class="ax-chat"><p class="ax-bubble me"><span class="ax-type"></span></p>
+            <div class="ax-chat"><div class="vn-nova__empty"><p>Good morning, Priya. <span>Ask about any region, team or number.</span></p><i>Why is APAC attrition up?</i><i>Draft the Q3 board pack</i><i>Where did engagement fall?</i></div><p class="ax-bubble me"><span class="ax-type"></span></p>
               <div class="ax-bubble ai"><i class="ax-dots"><b></b><b></b><b></b></i><p class="ax-stream"></p>${bars([0.6, 0.5, 0.2, 0.1, 1.4], { W: 360, H: 120, hi: 4 })}<p class="ax-bars__lbl"><span>Pay review</span><span>Workload</span><span>Managers</span><span>Relocation</span><span>Total</span></p><div class="vn-src"><span>HRIS</span><span>Pulse survey</span><span>Exit interviews</span></div></div></div>
             <div class="ax-app__input"><span class="ax-input">Ask Nova anything…</span><b>${ico('send')}</b></div></div>
           <div class="ax-w vn-w--report" data-box="report"><div class="ax-ui__ch"><h5>${ico('doc')} Board pack · Q3</h5><span class="ax-ui__chip">Draft</span></div>
-            <div class="vn-canvas"><div class="vn-block">${ico('people')} Headcount 18.4K</div><div class="vn-block">${ico('spark')} Engagement 81</div><div class="vn-slot"><span>Drop a chart here</span></div></div>
+            <div class="vn-canvas"><div class="vn-block">${ico('people')} Headcount 18.4K</div><div class="vn-block">${ico('spark')} Engagement 81</div><div class="vn-slot"><span>Drop a chart here</span><div class="vn-placed">${bars([8, 9, 8.5, 10, 11.2], { W: 220, H: 70, hi: 4 })}<b>Attrition by quarter</b></div></div></div>
             <div class="vn-suggest"><small>${ico('spark')} Nova suggests</small><div class="vn-chartcard">${bars([8, 9, 8.5, 10, 11.2], { W: 180, H: 60, hi: 4 })}<b>Attrition by quarter</b></div></div></div>
           <div class="ax-film__phone vn-film__phone" data-box="phone">${overviewPhone()}<div class="ax-push"><img src="${V}icon.svg" alt=""><div><b>Value Navigator</b><p>Board pack ready: attrition explained in 3 charts.</p></div></div></div>
           <div class="ax-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></div>

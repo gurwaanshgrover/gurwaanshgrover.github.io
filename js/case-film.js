@@ -29,7 +29,10 @@ window.GGFilm = {
       let x = 0, y = 0, w = WW, hh = WH;
       if (name !== 'all') { const b = box(name); x = b.offsetLeft - pad; y = b.offsetTop - pad; w = b.offsetWidth + pad * 2; hh = b.offsetHeight + pad * 2; }
       const s = Math.min(WW / w, WH / hh) * S;
-      const tx = stage.clientWidth / 2 - (x + w / 2) * s, ty = stage.clientHeight / 2 - (y + hh / 2) * s;
+      // centre on the box, but never past the world's edges, so no empty frame shows
+      const clamp = (v, lo) => Math.min(0, Math.max(lo, v));
+      const tx = clamp(stage.clientWidth / 2 - (x + w / 2) * s, stage.clientWidth - WW * s);
+      const ty = clamp(stage.clientHeight / 2 - (y + hh / 2) * s, stage.clientHeight - WH * s);
       world.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
       world.style.setProperty('--cs', (S / s).toFixed(3));
     }
