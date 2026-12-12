@@ -638,7 +638,7 @@
       }
     }
 
-    // 9 · Next project: just its tile. Keep scrolling and it opens.
+    // 9 · Next project: just its tile, opened by a click; the site footer follows
     const nextLink = h('a.hz-next__tile', { href: projectUrl(next), 'aria-label': `Next project: ${next.title}` },
       h('img', { src: next.cover || next.images?.hero, alt: '', decoding: 'async' }),
       h('span.hz-next__fill', { 'aria-hidden': 'true' }));
@@ -665,26 +665,10 @@
     const bar = h('span.hz-progress__bar', null, h('i'));
     const progress = h('div.hz-progress', { 'aria-hidden': 'true' }, h('span', null, p.title), counter, bar);
     const section = h('section.hz', { 'aria-label': `${p.title} case study` }, h('div.hz__stage', null, track), progress);
-    // a short runway after the last slide: scrolling through it fills the next tile, then opens it
-    const runway = h('div.hz-runway', { 'aria-hidden': 'true' });
     main.classList.add('cs--horizontal');
-    main.append(section, runway);
-    // armed only once the visitor has travelled most of the way through this case study,
-    // so a fresh page (whose track has not been measured yet) never jumps on by itself
-    // a reload starts at the top rather than at a restored position past the runway
+    main.append(section);
+    // a reload starts at the top rather than at a restored position mid-track
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    let leaving = false;
-    let armed = false;
-    addEventListener('scroll', () => {
-      const r = runway.getBoundingClientRect();
-      const t = Math.min(1, Math.max(0, (innerHeight - r.top) / r.height));
-      if (!armed && section.offsetHeight > innerHeight * 2 && -section.getBoundingClientRect().top > section.offsetHeight * 0.6) armed = true;
-      nextLink.style.setProperty('--go', armed ? t.toFixed(3) : 0);
-      if (armed && t >= 0.98 && !leaving) {
-        leaving = true;
-        nextLink.click();
-      }
-    }, { passive: true });
 
     // ---------- Scroll → sideways ----------
     const mq = matchMedia('(max-width: 820px)');

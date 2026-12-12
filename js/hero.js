@@ -97,7 +97,7 @@
       scr += dir * near * uReach * (0.25 + 0.6 * fract(aData.w * 13.0 + aData.z * 7.0));
       gl_Position = clip(scr);
       gl_PointSize = mix(2.2, aData.y * uCover, k) * uDpr * f * (1.0 + near * 1.2);
-      float twinkle = 0.9 + 0.1 * sin(uTime * 2.0 + aData.z * 90.0 + aData.w * 20.0);
+      float twinkle = 0.8 + 0.2 * sin(uTime * 2.0 + aData.z * 90.0 + aData.w * 20.0);
       vAlpha = mix(0.75, aData.x * twinkle, k) * uFade * (1.0 - near * 0.25);
       // the scattered ones catch a little starlight
       vec3 c = mix(aColor, vec3(0.75, 0.85, 1.0), near * 0.6);
@@ -107,15 +107,15 @@
     varying vec3 vColor;
     varying float vAlpha;
     void main() {
-      float a = smoothstep(0.5, 0.0, length(gl_PointCoord - 0.5));
-      float m = a * a * vAlpha;
+      // a crisp round dot, like the feedback initials
+      float a = 1.0 - smoothstep(0.38, 0.5, length(gl_PointCoord - 0.5));
+      float m = a * vAlpha;
       gl_FragColor = vec4(vColor * m, m); // premultiplied: the canvas is composited over the page
     }`);
 
   // ---------- Portrait → star cloud ----------
   let figureBuf = null;
   let figureCount = 0;
-  let figureRows = 400;   // the photo's height in pixels: one row of particles each
   let pointsReady = false;
 
   // A random point inside the GG mark, in the loader's SVG units (y down, centred).
@@ -175,7 +175,7 @@
     const kept = [];
     for (let i = 0; i < w * h; i++) {
       if (!keep[i]) continue;
-      sharp[i] = lum[i] + 0.6 * (lum[i] - blur[i]);
+      sharp[i] = lum[i] + 1.0 * (lum[i] - blur[i]);
       kept.push(sharp[i]);
     }
     kept.sort((a, b) => a - b);
@@ -183,17 +183,25 @@
     const hi = kept[Math.floor(kept.length * 0.995)];
     const tone = (i) => clamp01((sharp[i] - lo) / Math.max(hi - lo, 1e-3));
 
-    // the head gets twice the stars, finer and brighter, so the face holds its shape;
-    // the chest blends in gradually (no seam), and the photo's side edges dissolve
+    // Halftone of the same points of light as the feedback initials (js/feedback.js):
+    // one dot per grid cell, jittered inside it, a little finer on the head so the
+    // face holds its shape; the darkest shadows are mostly left empty
     const faceOf = (y) => 1 - smooth(0.62, 0.8, y / h);
-    const reps = new Uint8Array(w * h);
-    let total = 0;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const i = y * w + x;
-      if (!keep[i]) continue;
-      reps[i] = Math.random() < faceOf(y) ? 2 : 1;
-      total += reps[i];
+    const dots = [];
+    for (let gy = 0; gy < h; gy += 3) {
+      const step = faceOf(gy) > 0.5 ? 3 : 4;
+      if (step === 4 && gy % 4) continue;
+      for (let gx = 0; gx < w; gx += step) {
+        // jittered only half a cell, so features keep their edges
+        const x = Math.min(w - 1, Math.round(gx + (0.25 + Math.random() * 0.5) * step));
+        const y = Math.min(h - 1, Math.round(gy + (0.25 + Math.random() * 0.5) * step));
+        const i = y * w + x;
+        if (!keep[i]) continue;
+        if (Math.random() > 0.3 + 0.7 * smooth(0, 0.18, tone(i))) continue;
+        dots.push(x, y);
+      }
     }
+    const total = dots.length / 2;
     // the body's roundness comes from each row's width; smoothed over neighbouring
     // rows so the surface has no steps (a step would open a seam as the figure turns)
     const sHalf = new Float32Array(h);
@@ -214,35 +222,15 @@
       }
     }
 
-    // brightness becomes moonlight: a cool slate in the shadows, silver in the
-    // mid-tones and near-white on the highlights, so the figure glows against space
-    const RAMP = [
-      [0.00, [0.07, 0.08, 0.12]],
-      [0.22, [0.22, 0.24, 0.31]],
-      [0.45, [0.50, 0.53, 0.60]],
-      [0.66, [0.74, 0.76, 0.82]],
-      [0.84, [0.90, 0.91, 0.94]],
-      [1.00, [1.00, 1.00, 1.00]],
-    ];
-    const tint = (L) => {
-      for (let r = 1; r < RAMP.length; r++) {
-        if (L <= RAMP[r][0]) {
-          const [a0, c0] = RAMP[r - 1];
-          const [a1, c1] = RAMP[r];
-          const t = (L - a0) / (a1 - a0);
-          return c0.map((v, j) => v + (c1[j] - v) * t);
-        }
-      }
-      return RAMP[RAMP.length - 1][1];
-    };
     const data = new Float32Array(total * 13);
     let o = 0;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let rep = 0; rep < reps[y * w + x]; rep++) {
-      if (!keep[y * w + x]) continue;
-      const L = tone(y * w + x);
-      const face = faceOf(y);
+    for (let d = 0; d < dots.length; d += 2) {
+      const x = dots[d];
+      const y = dots[d + 1];
+      // shadows lifted a little so the side of the face in shade still reads,
+      // then an S-curve so eyes, glasses and beard separate from the skin
+      const L = smooth(0.08, 0.95, Math.pow(tone(y * w + x), 0.7));
       const side = smooth(0, 0.12, x / w) * smooth(0, 0.12, 1 - x / w);
-      const edge = !at(x + 2, y) || !at(x - 2, y) || !at(x, y + 2) || !at(x, y - 2);
       // rounded body: depth from how far the pixel is from the row's centre line
       const half = sHalf[y];
       const u = (x - sMid[y]) / half;
@@ -252,8 +240,8 @@
       const scatter = 1 - fade;
       const sparkle = Math.random() < 0.006;
 
-      data[o++] = (x - pivotX + Math.random() - 0.5) / h + (Math.random() - 0.5) * scatter * 0.14;
-      data[o++] = 0.5 - (y + Math.random() - 0.5) / h + (Math.random() - 0.6) * scatter * 0.12;
+      data[o++] = (x - pivotX) / h + (Math.random() - 0.5) * scatter * 0.14;
+      data[o++] = 0.5 - y / h + (Math.random() - 0.6) * scatter * 0.12;
       data[o++] = depth + (Math.random() - 0.5) * (0.01 + scatter * 0.12);
 
       const [lx, ly] = logoPoint();
@@ -261,26 +249,26 @@
       data[o++] = -ly;
       data[o++] = (Math.random() - 0.5) * 0.02;
 
-      // nearly solid, like a photo: the colour carries the shading, and the light
-      // sweater is held back a little so the face leads
-      const bright = (sparkle ? 1 : 1 - 0.1 * (1 - face) * L) * (side < 1 ? side : 1);
+      // the photo's shading is carried by each dot's size and brightness:
+      // highlights are big and bright, shadows small and dim
+      const bright = (sparkle ? 1 : 0.9 * (0.2 + 0.8 * L)) * (side < 1 ? side : 1);
       data[o++] = bright * (0.15 + 0.85 * fade);
-      data[o++] = sparkle ? 2.4 : 1.95 + 0.35 * (1 - face);
+      // diameter in CSS px, the feedback initials' range (radius 0.8–2.2)
+      data[o++] = sparkle ? 4.4 : 1.4 + 3 * L;
       const dist = Math.hypot(x - hx, y - hy) / h;
       data[o++] = Math.min(0.45, dist * 0.55 + Math.random() * 0.1);
       data[o++] = Math.random();
-      const col = sparkle ? [0.85, 0.9, 1] : tint(Math.pow(L, 0.85));
-      const rim = edge ? 0.45 : 0;
-      data[o++] = col[0] * (1 - rim) + 0.6 * rim;
-      data[o++] = col[1] * (1 - rim) + 0.66 * rim;
-      data[o++] = col[2] * (1 - rim) + 1.0 * rim;
+      // the feedback initials' blue-white
+      const tw = Math.random();
+      data[o++] = (200 + tw * 55) / 255;
+      data[o++] = (220 + tw * 31) / 255;
+      data[o++] = 1;
     }
 
     figureBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, figureBuf);
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
     figureCount = total;
-    figureRows = h;
     pointsReady = true;
   }
 
@@ -518,6 +506,8 @@
       if (assembleFrom !== null) {
         // hold the logo shape for a beat, then burst into the figure
         const assemble = reduceMotion ? 1 : clamp01((time - assembleFrom - 0.25) / 2.6);
+        // dots add up like light ('lighter' in the feedback canvas)
+        gl.blendFunc(gl.ONE, gl.ONE);
         gl.useProgram(figureProg.p);
         unbindAll();
         bind(figureProg, figureBuf, [['aPos', 3], ['aStart', 3], ['aData', 4], ['aColor', 3]], 13);
@@ -533,8 +523,8 @@
         gl.uniform1f(u.uFade, fade);
         gl.uniform2f(u.uMouse, mouse.x * dpr, mouse.y * dpr);
         gl.uniform1f(u.uPush, mouse.push);
-        // on a big screen each photo row spans more pixels: grow the particles to keep it solid
-        gl.uniform1f(u.uCover, Math.max(1, (figH / figureRows) / 1.15));
+        // dots keep their feedback size on a typical screen and follow the figure's scale
+        gl.uniform1f(u.uCover, Math.min(1.4, Math.max(0.7, figH / 500)));
         gl.uniform1f(u.uReach, Math.max(36, figH * 0.06) * dpr);   // the scatter's reach (60% of the first version)
         gl.drawArrays(gl.POINTS, 0, figureCount);
       }
