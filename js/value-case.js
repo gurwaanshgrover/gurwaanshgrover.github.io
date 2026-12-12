@@ -4,11 +4,13 @@
  *
  *   1 · An opening stage: navy into electric blue, the N mark with "360°VN" beneath
  *   2 · The prototype film (js/case-film.js): the whole flow in one take
- *   3 · Brand expression: construction, the app icon, type, the short name, palette, tab
- *   4 · Web platform: the core screen on a monitor, attrition analytics on a laptop
- *   5 · Live features, each box playing
- *   6 · App: three phone screens
- *   7 · Impact: a blue sun over the horizon, and the iF Design Award
+ *   3 · Intro
+ *   4 · Brand expression: construction, the app icon, type, the short name, palette, tab
+ *   5 · Web platform: the core screen on a monitor, attrition analytics on a laptop
+ *   6 · Product screens: engagement, a region, headcount, the report builder, two phones
+ *   7 · Live features, each box playing
+ *   8 · App: three phone screens
+ *   9 · Impact: a blue sun over the horizon, and the iF Design Award
  *
  * Every screen is built here in HTML and SVG with demo data. Called from project.js
  * when a project sets `render: 'ValueCase'`.
@@ -24,7 +26,7 @@ window.ValueCase = {
 
     const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
     const section = (cls, html) => { const s = el(`<section class="ax-sec ${cls}">${html}</section>`); main.append(s); return s; };
-    const TABS = [['brand', 'Brand Expression'], ['platform', 'Web Platform'], ['features', 'Live Features'], ['app', 'App'], ['impact', 'Impact']];
+    const TABS = [['brand', 'Brand Expression'], ['platform', 'Web Platform'], ['screens', 'Screens'], ['features', 'Live Features'], ['app', 'App'], ['impact', 'Impact']];
     const tabs = (on) => `<nav class="ax-tabs" aria-label="Case sections">${TABS.map(([id, t]) => `<a href="#vn-${id}"${id === on ? ' class="is-on" aria-current="true"' : ''}>${t}</a>`).join('')}</nav>`;
     const head = (id, title, lead, mute) => `<header class="ax-head rv"><div><h2 class="ax-h2">${title}</h2><p class="ax-lead">${lead} <span>${mute}</span></p></div>${tabs(id)}</header>`;
 
@@ -78,17 +80,20 @@ window.ValueCase = {
 
     // ---------- UI: the web platform, in the manner of a calm SaaS dashboard ----------
     const REGIONS = [['APAC', 92, 'Strong pulse', ['Retention', 'Workload', 'Growth']], ['EMEA', 84, 'Strong pulse', ['Benefits', 'Managers', 'Balance']], ['Americas', 63, 'Watch list', ['Workload', 'Pay', 'Growth']], ['India', 81, 'Strong pulse', ['Learning', 'Managers', 'Balance']]];
-    function dashboard() {
-      const nav = (items) => items.map(([i, t, on]) => `<span class="${on ? 'is-on' : ''}">${ico(i)}${t}</span>`).join('');
-      return `<div class="vn-ui">
-        <aside class="vn-ui__side">
+    // the sidebar: the workspace, the sections, the person; `active` names the page that is open
+    function side(active) {
+      const nav = (items) => items.map(([i, t]) => `<span class="${t === active ? 'is-on' : ''}">${ico(i)}${t}</span>`).join('');
+      return `<aside class="vn-ui__side">
           <div class="vn-ui__brand"><img src="${V}mark-white.svg" alt=""><b>Value Navigator</b></div>
           <div class="vn-ui__ws">${ico('grid')}<div><b>Enterprise</b><small>4 regions</small></div></div>
-          <nav>${nav([['home', 'Overview', true], ['cal', 'Reviews'], ['chart', 'Analytics'], ['bell', 'Alerts']])}
+          <nav>${nav([['home', 'Overview'], ['cal', 'Reviews'], ['chart', 'Analytics'], ['bell', 'Alerts']])}
             <p>Workforce</p>${nav([['people', 'Headcount'], ['ring', 'Attrition'], ['spark', 'Engagement']])}
             <p>AI tools</p>${nav([['spark', 'Ask Nova'], ['doc', 'Report builder']])}</nav>
           <i></i><div class="vn-ui__me"><span>PR</span><div><b>Priya Rao</b><small>People partner</small></div></div>
-        </aside>
+        </aside>`;
+    }
+    function dashboard() {
+      return `<div class="vn-ui">${side('Overview')}
         <div class="vn-ui__main">
           <p class="vn-ui__crumb">${ico('home')} Overview</p>
           <div class="vn-ui__top"><div><h4>Good morning, Priya!</h4><p>Headcount, attrition, utilisation and engagement across every region in one place.</p></div>
@@ -133,6 +138,73 @@ window.ValueCase = {
       <div class="ax-app__card"><div><b>Attrition</b><small>Two teams in Singapore</small></div>${delta('+1.4 pts', false)}</div>
       <div class="ax-app__card"><div><b>Open roles</b><small>Hiring in 4 functions</small></div>${delta('212', true)}</div>
       <button class="ax-btn" tabindex="-1">Add to board pack</button></div>`);
+
+    // ---------- More screens: the rest of the platform, in the same shell ----------
+    const vnShell = (active, crumb, title, sub, actions, body) => `<div class="vn-ui sc-ui">${side(active)}
+        <div class="vn-ui__main"><p class="vn-ui__crumb">${ico('home')} ${crumb}</p>
+          <div class="vn-ui__top"><div><h4>${title}</h4><p>${sub}</p></div>${actions}</div>${body}</div></div>`;
+    const btn = (i, t, dark) => `<span class="vn-ui__btn${dark ? ' is-dark' : ''}">${ico(i)} ${t}</span>`;
+    const chips = (on, items) => `<div class="sc-chips">${items.map((t) => (t === '|' ? '<i></i>' : `<span class="${on.includes(t) ? 'is-on' : ''}">${t}</span>`)).join('')}</div>`;
+    const kpis = (items) => `<div class="vn-ui__kpis">${items.map(([i, t, v, d, k]) => `<div class="vn-ui__kpi"><p>${ico(i)} ${t}</p><strong>${v}</strong><small class="${k}">${d}</small></div>`).join('')}</div>`;
+    const hbars = (rows) => rows.map(([t, v, label]) => `<div class="sc-hb"><span>${t}</span><i><b style="--v:${v}%"></b></i><em>${label}</em></div>`).join('');
+    const table = (cols, head, rows) => `<div class="sc-table" style="--tc:${cols}"><div class="sc-tr h">${head.map((t) => `<span>${t}</span>`).join('')}</div>${rows.map((r) => `<div class="sc-tr">${r.map((c) => `<span>${c}</span>`).join('')}</div>`).join('')}</div>`;
+    const pill = (t, k = '') => `<b class="sc-pill ${k}">${t}</b>`;
+    const heatmap = (rows, cols, seed) => `<div class="sc-heat" style="--n:${cols.length}"><span></span>${cols.map((c) => `<span>${c}</span>`).join('')}${rows.map((r, i) => `<span>${r}</span>${cols.map((_, j) => `<i style="--v:${(0.25 + ((i * 5 + j * 3 + seed) % 8) / 10).toFixed(2)}"></i>`).join('')}`).join('')}</div>`;
+
+    const engagementScreen = () => vnShell('Engagement', 'Engagement', 'Engagement pulse', 'September pulse · 36,510 responses across every region.', btn('spark', 'Ask Nova') + btn('doc', 'Export', true), `
+      ${kpis([['spark', 'Pulse score', '81', '+4 from last pulse', 'good'], ['people', 'Response rate', '72%', '+6% from last pulse', 'good'], ['ring', 'eNPS', '+24', '-2 from last pulse', 'bad'], ['doc', 'Comments', '3,650', '+410 this pulse', 'good']])}
+      <div class="sc-row" style="--cols:1.7fr 1fr">
+        <div class="sc-card"><h5>Score by team and question <small>0–100</small></h5>${heatmap(['Engineering', 'Sales', 'Operations', 'Finance', 'People', 'Product'], ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8'], 2)}</div>
+        <div class="sc-card"><h5>Pulse over time <small>12 months</small></h5>${area([72, 74, 73, 76, 75, 78, 77, 79, 78, 80, 79, 81])}
+          <h5 class="sc-sub">What people wrote about</h5><div class="sc-chips"><span class="is-on">Managers</span><span>Workload</span><span>Pay</span><span>Growth</span><span>Hybrid</span></div></div>
+      </div>
+      <div class="sc-row" style="--cols:1.4fr 1fr">
+        <div class="sc-card"><h5>Lowest scoring questions <small>all teams</small></h5>${table('2fr .6fr .7fr', ['Question', 'Score', 'Change'], [['I can see a path to grow here', '64', pill('-3', 'bad')], ['My workload is manageable', '68', pill('-2', 'warn')], ['I am paid fairly for my role', '70', pill('+1')]])}</div>
+        <div class="sc-card"><h5>Response rate <small>by region</small></h5>${hbars([['APAC', 84, '78%'], ['EMEA', 74, '71%'], ['India', 70, '69%'], ['Americas', 62, '64%']])}</div>
+      </div>`);
+
+    const headcountScreen = () => vnShell('Headcount', 'Headcount', 'Headcount and hiring', '18.4K people · 612 open roles in four regions.', btn('spark', 'Ask Nova') + btn('plus', 'New role', true), `
+      <div class="sc-row" style="--cols:1fr 1fr 1.1fr">
+        <div class="sc-card"><h5>By function <small>people</small></h5>${hbars([['Engineering', 92, '5,940'], ['Operations', 74, '4,410'], ['Sales', 52, '3,180'], ['Product', 34, '1,920'], ['Finance', 24, '1,380'], ['People', 20, '1,170']])}</div>
+        <div class="sc-card"><h5>Hiring funnel <small>this quarter</small></h5><div class="sc-funnel">${[['Applied', '4,820', 100], ['Screened', '1,240', 78], ['Interviewed', '410', 58], ['Offers', '148', 40], ['Hired', '96', 30]].map(([t, v, w], i) => `<div style="--w:${w}%;--o:${1 - i * 0.14}"><span>${t}</span><b>${v}</b></div>`).join('')}</div></div>
+        <div class="sc-card"><h5>Open roles <small>612</small></h5>${table('1.4fr .8fr .8fr', ['Role', 'Region', 'Stage'], [['Data engineer', 'APAC', pill('Offer')], ['Account lead', 'EMEA', pill('Interview', 'warn')], ['People partner', 'India', pill('Screen', 'warn')], ['Product designer', 'APAC', pill('Offer')], ['Analyst', 'Americas', pill('Paused', 'bad')]])}</div>
+      </div>
+      ${kpis([['people', 'Headcount', '18.4K', '+3.4% this year', 'good'], ['cal', 'Time to hire', '34 days', '-5 days', 'good'], ['doc', 'Offer accept', '86%', '+4%', 'good'], ['ring', 'Internal moves', '212', '+18', 'good']])}
+      <div class="sc-card"><h5>Headcount over time <small>FY23 → FY26</small></h5>${area([12.4, 13.1, 13.8, 14.6, 15.2, 15.8, 16.4, 17.1, 17.6, 18.0, 18.2, 18.4], 600, 60)}</div>`);
+
+    const reportScreen = () => vnShell('Report builder', 'Report builder', 'Q3 people pack', 'Draft · last edited by Nova 2 minutes ago.', btn('spark', 'Ask Nova') + btn('send', 'Share', true), `
+      ${chips(['Board'], ['Board', 'Regional', 'Monthly', '|', 'Text', 'Chart', 'Table', 'Note'])}
+      <div class="sc-row" style="--cols:2fr 1fr">
+        <div class="sc-page"><p class="sc-page__k">Q3 2026 · People pack</p><h3>Attrition is up in APAC, and two teams explain it</h3>
+          <div class="sc-row" style="--cols:1fr 1fr"><div class="sc-card"><h5>Attrition by quarter</h5>${bars([8, 9, 8.5, 10, 11.2], { W: 220, H: 80, hi: 4 })}</div><div class="sc-card"><h5>APAC pulse</h5>${ring(92, 'strong pulse')}</div></div>
+          <p class="sc-lines"><i></i><i></i><i style="width:62%"></i></p>
+          <div class="sc-row" style="--cols:1fr 1fr"><div class="sc-card"><h5>Headcount by function</h5>${hbars([['Engineering', 92, '5.9k'], ['Operations', 74, '4.4k'], ['Sales', 52, '3.2k']])}</div><div class="sc-card"><h5>Engagement</h5>${area([72, 74, 73, 76, 75, 78, 77, 79, 81], 260, 60)}</div></div>
+          <p class="sc-lines"><i></i><i style="width:80%"></i></p></div>
+        <div class="sc-card"><h5><span>${ico('spark')} Nova suggests</span><small>4</small></h5>${[['chart', '#2f5bff', 'Headcount by function'], ['ring', '#ff5a4e', 'Attrition drivers'], ['spark', '#7f9bff', 'Engagement heatmap'], ['doc', '#2f5bff', 'A summary for the board']].map(([i, c, t]) => `<div class="sc-sugg">${tile(i, c)}<span>${t}</span><b>Add</b></div>`).join('')}</div>
+      </div>`);
+
+    const regionScreen = () => vnShell('Attrition', 'Regions · APAC', 'APAC', 'Engagement 92 · strong pulse · 4,120 people in six countries.', btn('spark', 'Ask Nova') + btn('doc', 'Add to pack', true), `
+      <div class="sc-row" style="--cols:.9fr 1.3fr 1.4fr">
+        <div class="sc-card sc-centre">${ring(92, 'strong pulse')}<div class="sc-chips"><span>Retention</span><span>Workload</span><span>Growth</span></div></div>
+        <div class="sc-card"><h5>Why attrition rose 1.4 pts <small>vs Q2</small></h5>${bars([0.6, 0.5, 0.2, 0.1, 1.4], { W: 300, H: 110, hi: 4 })}<p class="ax-bars__lbl"><span>Pay</span><span>Workload</span><span>Managers</span><span>Moves</span><span>Total</span></p></div>
+        <div class="sc-card"><h5>Teams to watch <small>attrition</small></h5>${table('1.5fr .8fr .8fr', ['Team', 'Rate', 'Change'], [['Singapore · Platform', '18%', pill('+4.2', 'bad')], ['Singapore · Data', '15%', pill('+3.1', 'bad')], ['Sydney · Sales', '11%', pill('+0.8', 'warn')], ['Tokyo · Ops', '7%', pill('-0.6')]])}</div>
+      </div>
+      ${kpis([['people', 'People', '4,120', '+186 this year', 'good'], ['ring', 'Attrition', '12.6%', '+1.4 pts', 'bad'], ['chart', 'Utilisation', '86%', '+2%', 'good'], ['cal', 'Open roles', '212', '+24', 'good']])}
+      <div class="sc-row" style="--cols:1.4fr 1fr">
+        <div class="sc-card"><h5>Attrition, APAC <small>12 months</small></h5>${area([10.2, 10.4, 10.1, 10.6, 10.9, 11.0, 11.2, 11.6, 11.9, 12.1, 12.4, 12.6], 400, 60)}</div>
+        <div class="sc-card"><h5>By country <small>attrition</small></h5>${hbars([['Singapore', 88, '16%'], ['Australia', 58, '11%'], ['Japan', 40, '8%'], ['Korea', 34, '7%']])}</div>
+      </div>`);
+
+    const alertsPhoneVn = () => phone(`<div class="ax-app vn-app">
+      <div class="ax-app__hi"><div><b>Alerts</b><small>Today</small></div><span class="vn-app__sel">All ⌄</span></div>
+      ${[['warn', 'APAC attrition above target', '09:12'], ['ok', 'EMEA pulse closed: 81', '08:40'], ['warn', 'Two teams at risk in Singapore', '07:55'], ['ok', 'Board pack ready for Q3', 'Yesterday'], ['warn', 'Utilisation over 90% in Ops', 'Yesterday']].map(([k, t, h]) => `<div class="ax-app__card"><div><b><span class="ax-dot ${k}"></span> ${t}</b><small>${h}</small></div></div>`).join('')}
+      <button class="ax-btn" tabindex="-1">Mark all as read</button></div>`);
+    const packPhone = () => phone(`<div class="ax-app vn-app">
+      <div class="ax-app__hi"><span class="ax-app__back">←</span><b>Board pack · Q3</b><span>${ico('send')}</span></div>
+      <div class="ax-app__card"><div><b>Attrition is up in APAC</b><small>Two teams explain most of it</small></div>${delta('+1.4', false)}</div>
+      <div class="ax-app__chart">${bars([8, 9, 8.5, 10, 11.2], { W: 220, H: 70, hi: 4 })}</div>
+      <div class="vn-app__ring">${ring(92, 'APAC pulse')}</div>
+      <button class="ax-btn" tabindex="-1">${ico('send')} Share with the board</button></div>`);
 
     // =================================================================================
     // 1 · Opening: deep navy deepening into electric blue, the N in pale light and "360°VN" beneath
@@ -199,7 +271,18 @@ window.ValueCase = {
             <div class="vn-an__donut">${donut([[38, '#2f5bff'], [27, '#7f9bff'], [21, '#ff5a4e'], [14, '#c9ceea']])}<b><small>Top reason</small>Pay review</b></div></div>
         </div></div></div><i class="vn-laptop__base"></i></div></div>`);
 
-    // 6 · Live features
+    // 6 · Product screens
+    section('ax-screens', `<div id="vn-screens" class="ax-anchor"></div>
+      ${head('screens', 'Product Screens', 'From the whole workforce down to one team.', 'Engagement, headcount, the report builder and a region, in the same calm shell.')}
+      <div class="sc-shots">
+        <figure class="sc-shot rv"><div class="sc-device"><div class="sc-screen">${engagementScreen()}</div></div><figcaption><b>Engagement pulse</b><span>Every team against every question, the trend and what people wrote about.</span></figcaption></figure>
+        <figure class="sc-shot rv"><div class="sc-device"><div class="sc-screen">${regionScreen()}</div></div><figcaption><b>Region</b><span>APAC's pulse, why attrition rose and the teams to watch.</span></figcaption></figure>
+        <figure class="sc-shot rv"><div class="sc-device"><div class="sc-screen">${headcountScreen()}</div></div><figcaption><b>Headcount and hiring</b><span>People by function, the funnel and the open roles.</span></figcaption></figure>
+        <figure class="sc-shot rv"><div class="sc-device"><div class="sc-screen">${reportScreen()}</div></div><figcaption><b>Report builder</b><span>Nova drafts the charts; you place them and share the pack.</span></figcaption></figure>
+      </div>
+      <div class="ax-phones sc-phones"><figure class="rv">${alertsPhoneVn()}<figcaption>Alerts</figcaption></figure><figure class="rv">${packPhone()}<figcaption>Board pack</figcaption></figure></div>`);
+
+    // 7 · Live features
     const QUESTIONS = ['Why is APAC attrition up?', 'Which teams are at risk this quarter?', 'Draft the board pack for Q3', 'Where did engagement fall?'];
     section('ax-widgets', `<div id="vn-features" class="ax-anchor"></div>
       ${head('features', 'Live Features', 'The small things that make it feel alive.', 'Every box below is playing the real interaction.')}
@@ -214,12 +297,12 @@ window.ValueCase = {
         <div class="ax-card ax-live ax-live--fc rv"><p class="ax-live__k">${ico('spark')} AI report draft</p><strong class="ax-count vn-big" data-to="87" data-post="%">0%</strong><small class="vn-note">matched to last month's people pack</small><i class="vn-bar"><b></b></i><span class="vn-warn">⚠ EMEA pulse response is below 40%: read with care.</span></div>
       </div>`);
 
-    // 7 · App
+    // 8 · App
     section('ax-app', `<div id="vn-app" class="ax-anchor"></div>
       ${head('app', 'App Design', 'The workforce in your pocket.', 'The overview, a question, a region: three taps from what moved to why.')}
       <div class="ax-phones"><figure class="rv">${askPhone()}<figcaption>Ask Nova</figcaption></figure><figure class="rv">${overviewPhone()}<figcaption>Overview</figcaption></figure><figure class="rv">${regionPhone()}<figcaption>Region</figcaption></figure></div>`);
 
-    // 8 · Impact: a blue sun, and the award
+    // 9 · Impact: a blue sun, and the award
     const quote = p.sections.find((s) => s.type === 'd-quote') || {};
     section('ax-impact', `<div id="vn-impact" class="ax-anchor"></div>
       ${head('impact', 'Impact', 'Faster to reach, easier to trust.', 'Projected and pilot figures for a concept project.')}

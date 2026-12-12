@@ -6,9 +6,10 @@
  *       out of the boxes while a cursor works through the user flow
  *   3 · Brand expression: logo construction, type, the app icon, palette, browser tab
  *   4 · Web platform: the dashboard, light and dark side by side under a slider
- *   5 · Live widgets: the small features, each one playing in its box
- *   6 · App: three phone screens
- *   7 · Impact: an orange sun rising over a black horizon
+ *   5 · Product screens: forecast, lane, workforce, Ask Atlas, two phones
+ *   6 · Live widgets: the small features, each one playing in its box
+ *   7 · App: three phone screens
+ *   8 · Impact: an orange sun rising over a black horizon
  *
  * Every screen is built here in HTML and SVG with demo data, so it can move.
  * Called from project.js when a project sets `render: 'AtlasCase'`:
@@ -26,7 +27,7 @@ window.AtlasCase = {
     // html from a template string, as one element
     const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
     const section = (cls, html) => { const s = el(`<section class="ax-sec ${cls}">${html}</section>`); main.append(s); return s; };
-    const TABS = [['brand', 'Brand Expression'], ['platform', 'Web Platform'], ['widgets', 'Live Features'], ['app', 'App'], ['impact', 'Impact']];
+    const TABS = [['brand', 'Brand Expression'], ['platform', 'Web Platform'], ['screens', 'Screens'], ['widgets', 'Live Features'], ['app', 'App'], ['impact', 'Impact']];
     const tabs = (on) => `<nav class="ax-tabs" aria-label="Case sections">${TABS.map(([id, t]) => `<a href="#ax-${id}"${id === on ? ' class="is-on" aria-current="true"' : ''}>${t}</a>`).join('')}</nav>`;
     const head = (id, title, lead, mute) => `<header class="ax-head rv"><div><h2 class="ax-h2">${title}</h2><p class="ax-lead">${lead} <span>${mute}</span></p></div>${tabs(id)}</header>`;
 
@@ -141,6 +142,78 @@ window.AtlasCase = {
       <ol class="ax-app__steps">${['Loaded · Shanghai', 'Suez transit', 'At sea · day 19', 'Rotterdam'].map((t, i) => `<li class="${i < 2 ? 'done' : i === 2 ? 'now' : ''}">${t}</li>`).join('')}</ol>
       <button class="ax-btn" tabindex="-1">Notify the hub</button></div>`);
 
+    // ---------- More screens: the rest of the web platform, in the same shell ----------
+    const shell = (active, crumb, title, body) => `<div class="ax-ui sc-ui">
+        <aside class="ax-ui__rail"><img src="${A}mark-ink.svg" alt="">${['home', 'chart', 'route', 'people', 'spark'].map((i) => `<span class="${i === active ? 'is-on' : ''}">${ico(i)}</span>`).join('')}<i></i><span>${ico('gear')}</span></aside>
+        <div class="ax-ui__main"><div class="ax-ui__top"><div><p class="ax-ui__crumb">${crumb}</p><h4>${title}</h4></div>
+          <div class="ax-ui__ask">${ico('spark')}<span>Ask Atlas anything…</span><kbd>⌘K</kbd></div><span class="ax-ui__chip">Q3 2025</span><span class="ax-ui__me">PR</span></div>${body}</div></div>`;
+    const chips = (on, items) => `<div class="sc-chips">${items.map((t) => (t === '|' ? '<i></i>' : `<span class="${on.includes(t) ? 'is-on' : ''}">${t}</span>`)).join('')}</div>`;
+    const hbars = (rows) => rows.map(([t, v, label, good]) => `<div class="sc-hb"><span>${t}</span><i><b style="--v:${v}%"></b></i>${good === undefined ? `<em>${label}</em>` : delta(label, good)}</div>`).join('');
+    const table = (cols, head, rows) => `<div class="sc-table" style="--tc:${cols}"><div class="sc-tr h">${head.map((t) => `<span>${t}</span>`).join('')}</div>${rows.map((r) => `<div class="sc-tr">${r.map((c) => `<span>${c}</span>`).join('')}</div>`).join('')}</div>`;
+    const pill = (t, k = '') => `<b class="sc-pill ${k}">${t}</b>`;
+    // a heatmap: rows by columns, each cell's share of the strongest
+    const heatmap = (rows, cols, seed) => `<div class="sc-heat" style="--n:${cols.length}"><span></span>${cols.map((c) => `<span>${c}</span>`).join('')}${rows.map((r, i) => `<span>${r}</span>${cols.map((_, j) => `<i style="--v:${(((i * 7 + j * 3 + seed) % 10) / 10 * (0.4 + (i % 3) * 0.3)).toFixed(2)}"></i>`).join('')}`).join('')}</div>`;
+
+    const forecastScreen = () => shell('chart', 'Forecast', 'Volume forecast', `
+      ${chips(['Volume', 'All regions'], ['Volume', 'Cost', 'On-time', '|', 'All regions', 'Asia', 'Europe', 'Americas'])}
+      <div class="sc-row" style="--cols:2.1fr 1fr">
+        <div class="sc-card"><h5>Weekly TEU, actual and forecast <small>13 weeks ahead</small></h5>${forecast({ W: 640, H: 220 })}<p class="ax-ui__legend"><i class="a"></i>Actual <i class="f"></i>Forecast <i class="b"></i>Confidence</p></div>
+        <div class="sc-card"><h5>Variance by region <small>vs plan</small></h5>${hbars([['Asia', 82, '+6.2%', true], ['Europe', 34, '-1.4%', false], ['Americas', 56, '+2.1%', true], ['Middle East', 40, '+0.8%', true], ['Africa', 22, '-0.6%', false]])}</div>
+      </div>
+      <div class="ax-ui__kpis">${kpi('Forecast accuracy', '96%', '+2 pts', true)}${kpi('Peak week', 'W38', '+16% volume', true)}${kpi('Confidence band', '±4%', '-1 pt', true)}${kpi('Lanes forecast', '184', '+12', true)}</div>
+      <div class="sc-row" style="--cols:1fr 1.2fr">
+        <div class="sc-card"><h5>Volume by mode <small>TEU, this quarter</small></h5>${hbars([['Ocean', 88, '12.9k'], ['Road', 46, '3.1k'], ['Air', 24, '1.6k'], ['Rail', 12, '0.8k']])}</div>
+        <div class="sc-card"><h5>Upcoming peaks <small>next 13 weeks</small></h5>${table('1fr 1.4fr .8fr', ['Week', 'Driver', 'Volume'], [['W38', 'Retail restock · Asia → Europe', pill('+16%')], ['W44', 'Black Friday imports', pill('+11%')], ['W49', 'Year-end air freight', pill('+7%', 'warn')]])}</div>
+      </div>`);
+
+    const laneScreen2 = () => shell('route', 'Lanes', 'Shanghai → Rotterdam', `
+      <div class="sc-chips">${pill('87% on time', 'warn')}<span>Ocean · 34 days</span><span>3 carriers</span><span>212 containers</span></div>
+      <div class="sc-row" style="--cols:1.5fr 1fr">
+        <div class="sc-card">${routeMap({ W: 520, H: 190 })}</div>
+        <div class="sc-card"><h5>Voyage <small>Sailing 24</small></h5><ol class="sc-steps">${['Loaded · Shanghai', 'Suez transit', 'At sea · day 19', 'Rotterdam · Oct 14'].map((t, i) => `<li class="${i < 2 ? 'done' : i === 2 ? 'now' : ''}">${t}</li>`).join('')}</ol></div>
+      </div>
+      <div class="sc-card"><h5>Shipments to watch <small>4 of 212</small></h5>${table('1fr 1.6fr .8fr .7fr', ['Container', 'Status', 'ETA', 'Delay'], [
+        ['MSKU 4471', 'Rolled to the next sailing', 'Oct 16', pill('+2 d', 'bad')], ['CMAU 1180', 'Customs hold · Rotterdam', 'Oct 15', pill('+1 d', 'warn')],
+        ['OOLU 9023', 'Rerouted via the Cape', 'Oct 21', pill('+7 d', 'bad')], ['TGHU 5530', 'On schedule', 'Oct 14', pill('On time')]])}</div>
+      <div class="sc-row" style="--cols:1.4fr 1fr">
+        <div class="sc-card"><h5>Transit time <small>days, last 12 sailings</small></h5>${area([33, 34, 33, 35, 36, 34, 35, 37, 36, 35, 34, 34], { W: 400, H: 70 })}</div>
+        <div class="sc-card"><h5>By carrier <small>on time</small></h5>${hbars([['MSC', 90, '91%'], ['CMA CGM', 84, '87%'], ['OOCL', 76, '82%']])}</div>
+      </div>`);
+
+    const workforceScreen = () => shell('people', 'Workforce', 'Overtime and productivity', `
+      <div class="ax-ui__kpis">${kpi('Overtime', '7.1%', '+0.6 pts', false)}${kpi('Output per FTE', '312', '+4%', true)}${kpi('Absence', '3.2%', '-0.3 pts', true)}${kpi('Hubs over 8%', '3', '+1', false)}</div>
+      <div class="sc-row" style="--cols:1.6fr 1fr">
+        <div class="sc-card"><h5>Overtime by hub and week <small>% of hours</small></h5>${heatmap(['Rotterdam', 'Singapore', 'Shanghai', 'Dubai', 'Hamburg', 'Los Angeles'], ['W29', 'W30', 'W31', 'W32', 'W33', 'W34', 'W35', 'W36', 'W37', 'W38'], 3)}</div>
+        <div class="sc-card"><h5>Output per FTE <small>TEU handled</small></h5>${hbars([['Singapore', 92, '348'], ['Rotterdam', 84, '326'], ['Shanghai', 78, '311'], ['Hamburg', 70, '296'], ['Dubai', 61, '274'], ['Los Angeles', 55, '262']])}</div>
+      </div>
+      <div class="sc-row" style="--cols:1.4fr 1fr">
+        <div class="sc-card"><h5>Overtime, network <small>% of hours, 12 weeks</small></h5>${area([6.1, 6.3, 6.2, 6.6, 6.5, 6.8, 7.0, 6.9, 7.2, 7.1, 7.3, 7.1], { W: 400, H: 70 })}</div>
+        <div class="sc-card"><h5>Hubs over 8% <small>this week</small></h5>${table('1.2fr .7fr .9fr', ['Hub', 'Overtime', 'Cause'], [['Rotterdam', pill('9.4%', 'bad'), 'Dwell time'], ['Shanghai', pill('8.6%', 'bad'), 'Peak W38'], ['Dubai', pill('8.1%', 'warn'), 'Two absent']])}</div>
+      </div>`);
+
+    const askFull = () => shell('spark', 'Ask Atlas', 'Ask Atlas', `
+      <div class="sc-row" style="--cols:.85fr 2fr">
+        <div class="sc-card sc-list"><h5>Recent</h5><p class="is-on">Why did cost per shipment rise?</p><p>Which lanes are at risk this week?</p><p>Forecast Q4 volume for Asia</p><p>Where is overtime above 8%?</p><p>Compare on-time by carrier</p></div>
+        <div class="sc-card sc-chat">
+          <p class="ax-bubble me">Why did cost per shipment rise 6.4% in Q3?</p>
+          <div class="ax-bubble ai"><p>Most of the <b>+6.4%</b> comes from fuel and spot rates on <b>Asia → Europe</b>. Detention at Rotterdam added 1.4 points; higher volume took 0.3 back.</p>${bars([3.1, 2.2, 1.4, -0.3, 6.4], { W: 420, H: 110 })}<p class="ax-bars__lbl"><span>Fuel</span><span>Spot rates</span><span>Detention</span><span>Volume</span><span>Total</span></p><div class="ax-ui__src"><span>TMS</span><span>Fuel index</span><span>Port invoices</span></div></div>
+          <div class="sc-follow"><span>Show it by lane</span><span>Compare to Q2</span><span>Draft a note to finance</span></div>
+          <div class="sc-input"><span>Ask a follow-up…</span><b>${ico('send')}</b></div>
+        </div>
+      </div>`);
+
+    const alertsPhone = () => phone('', `<div class="ax-app">
+      <div class="ax-app__hi"><b>Alerts</b><span>${ico('bell')}</span></div>
+      <p class="ax-app__k">Today</p>
+      ${[['warn', 'Rotterdam dwell time +18%', '08:12'], ['ok', 'SIN → LAX back on schedule', '07:40'], ['warn', 'Overtime above 8% at Hub 12', '06:55']].map(([k, t, h]) => `<div class="ax-app__card"><div><b><span class="ax-dot ${k}"></span> ${t}</b><small>${h} · tap to see why</small></div></div>`).join('')}
+      <p class="ax-app__k">Yesterday</p>
+      ${[['ok', 'Forecast updated for Q4', '18:20'], ['warn', 'Fuel index up 3.1%', '09:02']].map(([k, t, h]) => `<div class="ax-app__card"><div><b><span class="ax-dot ${k}"></span> ${t}</b><small>${h}</small></div></div>`).join('')}
+      <button class="ax-btn" tabindex="-1">Mark all as read</button></div>`);
+    const settingsPhone = () => phone('', `<div class="ax-app">
+      <div class="ax-app__hi"><span class="ax-app__back">←</span><b>Notify me when</b><i></i></div>
+      ${[['A lane drops below 90% on time', true], ['Cost per shipment moves 5%', true], ['Overtime passes 8% at a hub', true], ['The forecast is updated', false], ['A weekly brief is ready', true]].map(([t, on]) => `<div class="ax-app__card"><div><b>${t}</b></div><i class="sc-toggle${on ? ' is-on' : ''}"></i></div>`).join('')}
+      <p class="ax-app__k">Quiet hours · 22:00 – 07:00</p></div>`);
+
     // =================================================================================
     // 1 · Opening: glowing shards of orange light crossing the dark, the mark and "atlas" between them
     section('ax-hero', `
@@ -203,7 +276,18 @@ window.AtlasCase = {
       <div class="ax-split rv"><p class="ax-lead"><b>Numbers first, then the why.</b> <span>Five metrics on one screen, each a click from the drivers behind it, with the sources it used.</span></p>
         <div class="ax-card ax-card--screen">${forecast({ W: 560, H: 200 })}<p class="ax-ui__legend"><i class="a"></i>Actual <i class="f"></i>Forecast <i class="b"></i>Confidence band</p></div></div>`);
 
-    // 5 · Live features
+    // 5 · Product screens
+    section('ax-screens', `<div id="ax-screens" class="ax-anchor"></div>
+      ${head('screens', 'Product Screens', 'From the network down to one container.', 'Forecasts, lanes, the workforce and the assistant, in the same calm shell.')}
+      <div class="sc-shots">
+        <figure class="sc-shot rv"><div class="sc-device"><div class="sc-screen">${forecastScreen()}</div></div><figcaption><b>Forecast explorer</b><span>Thirteen weeks ahead, the confidence band and the regions that move it.</span></figcaption></figure>
+        <figure class="sc-shot rv"><div class="sc-device"><div class="sc-screen">${laneScreen2()}</div></div><figcaption><b>Lane detail</b><span>The route, the voyage and the containers to watch.</span></figcaption></figure>
+        <figure class="sc-shot rv"><div class="sc-device"><div class="sc-screen">${workforceScreen()}</div></div><figcaption><b>Workforce</b><span>Overtime by hub and week, output per FTE.</span></figcaption></figure>
+        <figure class="sc-shot rv"><div class="sc-device"><div class="sc-screen">${askFull()}</div></div><figcaption><b>Ask Atlas</b><span>A question, the drivers behind the answer, the sources and the next step.</span></figcaption></figure>
+      </div>
+      <div class="ax-phones sc-phones"><figure class="rv">${alertsPhone()}<figcaption>Alerts</figcaption></figure><figure class="rv">${settingsPhone()}<figcaption>Notification settings</figcaption></figure></div>`);
+
+    // 6 · Live features
     const QUESTIONS = ['Why did cost per shipment rise?', 'Which lanes are at risk this week?', 'Forecast Q4 volume for Asia', 'Where is overtime above 8%?'];
     section('ax-widgets', `<div id="ax-widgets" class="ax-anchor"></div>
       ${head('widgets', 'Live Features', 'The small things that make it feel alive.', 'Every box below is playing the real interaction.')}
@@ -218,7 +302,7 @@ window.AtlasCase = {
         <div class="ax-card ax-live ax-live--alerts rv"><p class="ax-live__k">${ico('bell')} Alerts</p><div class="ax-alerts"></div></div>
       </div>`);
 
-    // 6 · App
+    // 7 · App
     section('ax-app', `<div id="ax-app" class="ax-anchor"></div>
       ${head('app', 'App Design', 'The network in your pocket.', 'A morning brief, a question, a lane: three taps from what moved to why.')}
       <div class="ax-phones">
@@ -227,7 +311,7 @@ window.AtlasCase = {
         <figure class="rv">${laneScreen()}<figcaption>Lane watch</figcaption></figure>
       </div>`);
 
-    // 7 · Impact
+    // 8 · Impact
     const quote = p.sections.find((s) => s.type === 'd-quote') || {};
     const stats = p.sections.find((s) => s.type === 'd-stats') || {};
     const cmp = (stats.charts || []).find((c) => c.kind === 'compare');

@@ -193,7 +193,7 @@ body.vn-reading { background: #04061c; }
 /* ---------- 9 · App, analytics, problems ---------- */
 .vn-app .ax-app__hi > div b { display: block; font-family: var(--display); font-size: 20px; font-weight: 500; }
 .vn-app .ax-app__hi > div small { font-size: 11px; color: var(--ax-mute); }
-.vn-app__sel { padding: 6px 10px; border-radius: 999px; background: #fff; font-size: 11px; }
+.vn-app .ax-app__hi > .vn-app__sel { width: auto; height: auto; padding: 6px 10px; border-radius: 999px; background: #fff; font-size: 11px; }
 .vn-app__seg { display: flex; padding: 4px; border-radius: 999px; background: #e9e9ef; font-size: 12px; }
 .vn-app__seg span, .vn-app__seg b { flex: 1; padding: 6px; border-radius: 999px; font-weight: 400; text-align: center; color: var(--ax-mute); }
 .vn-app__seg b { background: #fff; color: var(--ax-ink); }
