@@ -2,15 +2,16 @@
 
 /* The greeting set large and centred, with the portrait in an electric blue
    circle and a project tile sitting in the words. The section is only a little
-   taller than the screen: the stage sticks briefly as the words start to swirl
-   away, and they carry on swirling as it scrolls off (hero.js). */
+   taller than the screen: scrolling on, the greeting comes towards the viewer,
+   bigger and bigger, and vanishes (hero.js). */
 .hero {
   --electric: #2d5bff;
   --electric-hi: #7d97ff;
   position: relative;
-  z-index: 10;
+  z-index: 11;                   /* the growing greeting passes in front of the work below */
   height: 120vh;
   height: 120svh;
+  overflow-x: clip;              /* …without widening the page */
 }
 
 .hero__stage {

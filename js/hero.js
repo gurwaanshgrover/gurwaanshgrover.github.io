@@ -3,8 +3,8 @@
  * - When the loader ends (gg:loaded) the lines rise and the portrait and tile pop in
  *   (css/hero.css does the motion).
  * - Words near the pointer swell to bold and ease back to normal as it moves on.
- * - Scrolling on, the words swirl away round the vortex's centre and fade, one
- *   after another, while the vortex behind dims.
+ * - Scrolling on, the greeting comes towards the viewer, growing bigger and bigger,
+ *   and vanishes, while the vortex behind dims.
  */
 (() => {
   const hero = document.querySelector('.hero');
@@ -62,41 +62,25 @@
     title.addEventListener('pointerleave', () => { pointer.x = pointer.y = -1e4; wake(); });
   }
 
-  // ---------- Scroll: the words swirl away round the vortex, like its stars ----------
-  // the words, the portrait and the tile, each with its place relative to the
-  // greeting's centre (measured untransformed)
-  const items = [...title.querySelectorAll('.hero__word, .hero__avatar, .hero__tile')]
-    .map((el) => ({ el, dx: 0, dy: 0 }));
-  function measure() {
-    for (const it of items) it.el.style.transform = '';
-    const t = title.getBoundingClientRect();
-    const cx = t.left + t.width / 2;
-    const cy = t.top + t.height / 2;
-    for (const it of items) {
-      const r = it.el.getBoundingClientRect();
-      it.dx = r.left + r.width / 2 - cx;
-      it.dy = r.top + r.height / 2 - cy;
-    }
-    lastP = -1;
-  }
-
-  // p: 0 → 1 over the first three quarters of a screen of scrolling. One after
-  // another, left to right, each turns half way round the centre, drifting
-  // outward, and fades
+  // ---------- Scroll: the greeting comes towards you, bigger and bigger, and is gone ----------
+  // p: 0 → 1 over the first three quarters of a screen of scrolling. The scale
+  // grows exponentially (×2 each quarter), so each step feels bigger than the
+  // last; near the end it softens and fades as it passes the viewer
   let lastP = -1;
-  function swirl(p) {
+  function zoom(p) {
     if (p === lastP) return;
     lastP = p;
     if (p > 0) title.classList.add('is-settled');
-    items.forEach((it, i) => {
-      const local = clamp01((p - (i / items.length) * 0.4) / 0.6);
-      if (local === 0) { it.el.style.transform = ''; it.el.style.opacity = ''; return; }
-      const e = local * local;
-      const r = Math.hypot(it.dx, it.dy) * (1 + 0.5 * e) + e * 40;
-      const a = Math.atan2(it.dy, it.dx) + e * Math.PI;
-      it.el.style.transform = `translate(${(Math.cos(a) * r - it.dx).toFixed(1)}px, ${(Math.sin(a) * r - it.dy).toFixed(1)}px)`;
-      it.el.style.opacity = (1 - smooth(0.4, 1, local)).toFixed(3);
-    });
+    // only the resting greeting takes the pointer; once it grows it must not cover the work below
+    title.style.pointerEvents = p > 0 ? 'none' : '';
+    title.style.visibility = p >= 0.97 ? 'hidden' : '';
+    if (p === 0) { title.style.transform = title.style.opacity = title.style.filter = ''; return; }
+    // once the stage has scrolled past its short pin, hold the greeting in the middle of the screen
+    const pinEnd = hero.offsetHeight - innerHeight;
+    const follow = Math.max(0, -hero.getBoundingClientRect().top - pinEnd);
+    title.style.transform = `translateY(${follow.toFixed(1)}px) scale(${Math.pow(16, p).toFixed(3)})`;
+    title.style.opacity = (1 - smooth(0.55, 0.95, p)).toFixed(3);
+    title.style.filter = p > 0.6 ? `blur(${(smooth(0.6, 1, p) * 6).toFixed(2)}px)` : '';
   }
 
   // ---------- Space behind, and the scroll ----------
@@ -105,13 +89,12 @@
     const r = hero.getBoundingClientRect();
     // done after three quarters of a screen: through the short pin and on as it scrolls away
     const p = clamp01(-r.top / (innerHeight * 0.75));
-    if (!reduceMotion) swirl(p);
+    if (!reduceMotion) zoom(p);
     if (!loaded) return;
-    const t = title.getBoundingClientRect();
     Space.set({
-      cx: t.left + t.width / 2,
-      cy: t.top + t.height / 2,
-      hole: Math.max(t.width, t.height) * 0.32,
+      cx: innerWidth / 2,
+      cy: Math.max(r.top, 0) + innerHeight / 2,
+      hole: Math.min(innerWidth, innerHeight) * 0.3,
       bright: 0.3 * (1 - smooth(0.2, 1, p)),
     });
   }
@@ -120,13 +103,11 @@
     loaded = true;
     document.body.classList.add('is-loaded');
     Space.set({ speed: 0.3, zoom: 1.45 });
-    // the lines have risen by now: stop clipping them and measure them in place
-    setTimeout(() => { title.classList.add('is-settled'); measure(); onScroll(); }, 2600);
+    // the lines have risen by now: stop clipping them
+    setTimeout(() => title.classList.add('is-settled'), 2600);
     onScroll();
   });
 
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { measure(); onScroll(); });
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { measure(); onScroll(); });
-  measure();
+  addEventListener('resize', onScroll);
 })();
