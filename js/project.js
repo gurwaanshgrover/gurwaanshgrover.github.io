@@ -853,7 +853,10 @@
   // Case studies use the light bento layout (js/case.js); set BENTO to false to bring
   // back the sideways slide decks
   const BENTO = true;
-  if (p.layout === 'horizontal' && BENTO && window.GGCase) {
+  if (p.render && window[p.render]) {
+    // a case study with a page of its own (e.g. js/atlas-case.js)
+    window[p.render].render({ p, index, list, main, h });
+  } else if (p.layout === 'horizontal' && BENTO && window.GGCase) {
     main.className = 'cs';
     main.removeAttribute('style');
     const face = (name) => {

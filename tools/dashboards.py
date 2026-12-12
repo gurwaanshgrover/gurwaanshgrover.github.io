@@ -205,18 +205,20 @@ class Svg:
 
 
 # ---------- logos ----------
+# the AI Atlas mark: a peaked A with a triangular counter on two arches (see tools/atlas_brand.py)
+ATLAS_MARK = ('M340 72 L556 446 Q562 457 551 463 C520 432 482 402 440 402 C406 402 390 416 382 434 '
+              'C373 453 359 465 340 465 C321 465 307 453 298 434 C290 416 274 402 240 402 '
+              'C198 402 160 432 129 463 Q118 457 124 446 Z M340 243 L415 371 L265 371 Z')
+
+
 def atlas_logo(s, x, y, size=30, word=True, color=None):
-    """A globe meridian crossed by a route that ends in a node."""
+    """The A mark, then the name."""
     t = s.t
     c = color or t['ink']
-    r = size / 2
-    cx, cy = x + r, y + r
-    s.circle(cx, cy, r - 1.5, 'none', c, 2.4)
-    s.path(f'M{cx:.1f} {cy - r + 1.5:.1f} C{cx - r * .75:.1f} {cy - r * .3:.1f} {cx - r * .75:.1f} {cy + r * .3:.1f} {cx:.1f} {cy + r - 1.5:.1f}', stroke=c, sw=2)
-    s.path(f'M{cx - r * .9:.1f} {cy + r * .25:.1f} Q{cx:.1f} {cy - r * .95:.1f} {cx + r * .62:.1f} {cy - r * .38:.1f}', stroke=t['accent'], sw=2.6)
-    s.circle(cx + r * .62, cy - r * .38, size * .11, t['accent'])
+    k = size / 410
+    s.parts.append(f'<path transform="translate({x:.1f} {y:.1f}) scale({k:.4f}) translate(-110 -64)" d="{ATLAS_MARK}" fill="{c}" fill-rule="evenodd"/>')
     if word:
-        s.text(x + size + 10, y + size * .73, 'atlas', size * .78, 700, c, ls=-0.5)
+        s.text(x + size * 1.12 + 10, y + size * .78, 'AI Atlas', size * .74, 700, c, ls=-0.5)
 
 
 def torque_logo(s, x, y, size=30, word=True, color=None):
@@ -242,7 +244,7 @@ LOGO = {'atlas': atlas_logo, 'torque': torque_logo}
 
 # ---------- shell: sidebar + header ----------
 NAV = {
-    'atlas': [('home', 'Overview'), ('chart', 'Forecast'), ('route', 'Lanes'), ('people', 'Workforce'), ('spark', 'Ask Meridian'), ('doc', 'Reports')],
+    'atlas': [('home', 'Overview'), ('chart', 'Forecast'), ('route', 'Lanes'), ('people', 'Workforce'), ('spark', 'Ask Atlas'), ('doc', 'Reports')],
     'torque': [('home', 'Quarter'), ('chart', 'Sales'), ('route', 'Demand'), ('leaf', 'Sustainability'), ('doc', 'Briefing'), ('spark', 'Ask Vector')],
 }
 
@@ -455,7 +457,7 @@ def atlas_overview(prototype=False):
         x = 1276
         s.card(x, 298, 300, 368, fill=t['ink'])
         s.icon(x + 24, 322, 'spark', t['accent'], 18)
-        s.text(x + 50, 336, 'Meridian insight', 14, 600, '#fff')
+        s.text(x + 50, 336, 'Atlas insight', 14, 600, '#fff')
         for k, ln in enumerate(['Asia → Europe volume is', 'tracking 6% above forecast,', 'driven by two new', 'retail contracts.']):
             s.text(x + 24, 384 + k * 30, ln, 19, 500, '#fff', ls=-0.3)
         s.rect(x + 24, 516, 252, 1, 0, 'rgba(255,255,255,.14)')
@@ -498,7 +500,7 @@ def atlas_ask_panel(s, x):
     s.rect(x, 0, W - x, H, 0, t['panel'])
     s.line(x, 0, x, H, t['line'])
     s.icon(x + 28, 38, 'spark', t['accent'], 20)
-    s.text(x + 58, 54, 'Ask Meridian', 18, 600)
+    s.text(x + 58, 54, 'Ask Atlas', 18, 600)
     s.text(W - 28, 54, '×', 22, 400, t['mute'], 'end')
     s.rect(x + 28 + 70, 92, W - x - 56 - 70, 64, 18, t['ink'])
     s.text(x + 118, 120, 'Why did cost per shipment', 14, 500, '#fff')
@@ -654,7 +656,7 @@ def atlas_workforce():
 
 def atlas_ask():
     t = ATLAS
-    s = shell(t, 4, 'Ask Meridian', 'Plain-language answers with their drivers and sources')
+    s = shell(t, 4, 'Ask Atlas', 'Plain-language answers with their drivers and sources')
     s.rect(820, 128, 756, 64, 22, t['ink'])
     s.text(848, 168, 'Why did operating cost rise in November?', 17, 500, '#fff')
     s.avatar(1540, 160, 'PR', 16)
@@ -726,7 +728,7 @@ def atlas_mobile():
         s.text(80, y + 226, why, 24, 400, t['mute'])
     s.rect(40, 1460, 700, 110, 55, t['ink'])
     s.icon(90, 1500, 'spark', t['accent'], 30)
-    s.text(140, 1526, 'Ask Meridian anything…', 28, 500, '#fff')
+    s.text(140, 1526, 'Ask Atlas anything…', 28, 500, '#fff')
     return s.svg(w, h)
 
 

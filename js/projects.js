@@ -24,9 +24,10 @@ window.PROJECTS = [
   // ===================================================================================
   {
     id: 'atlas-freight-intelligence',
-    cover: 'assets/projects/atlas-tile.svg',   // home tile only; the case study keeps its own images
-    title: 'Atlas Freight Intelligence',
+    cover: 'assets/projects/atlas-tile.svg?v=3',   // home tile only; the case study keeps its own images
+    title: 'AI Atlas',
     layout: 'horizontal',
+    render: 'AtlasCase',   // its own page: js/atlas-case.js
     concept: true,
     note: 'Concept project: client names, brands and every number shown are illustrative demo data.',
     deck: 'looked',
@@ -34,7 +35,7 @@ window.PROJECTS = [
     tagline: 'An AI-powered analytics and forecasting platform for the finance and operations leaders of a global logistics enterprise.',
     accent: '#d0673f',
     brand: {
-      name: 'Atlas',
+      name: 'AI Atlas',
       font: 'Inter+Tight:wght@300..800',
       display: '"Inter Tight", "Helvetica Neue", sans-serif',
       fontName: 'Inter Tight',
@@ -96,7 +97,7 @@ window.PROJECTS = [
           { t: "Subject & context", lead: "A forecasting and analytics platform for the finance and operations leaders of a global logistics network: 42 hubs, four modes, one weekly review.", points: ["Who: CFO office, network and workforce leads", "Where: weekly performance review", "Why now: three reporting tools, no shared numbers"] },
           { t: "Problem or goal", lead: "Goal: answer \"what moved and why\" in one sitting instead of a week of analyst requests.", points: ["Success = a question answered without a ticket", "Five priority metrics on one screen", "Every number traceable to a source"] },
           { t: "Evidence & analysis", lead: "Twelve stakeholder interviews and a request-log audit showed where the days went.", points: ["64% of analyst requests were the same 9 questions", "Leaders opened 3 tools per review", "Forecast confidence was never shown, so it was never trusted"] },
-          { t: "Logical structure", lead: "From the network down to one shipment, in three steps.", points: ["Overview: KPIs and a dot forecast", "Drill: lane, hub or workforce view", "Explain: Meridian shows drivers and sources"] },
+          { t: "Logical structure", lead: "From the network down to one shipment, in three steps.", points: ["Overview: KPIs and a dot forecast", "Drill: lane, hub or workforce view", "Explain: Atlas shows drivers and sources"] },
           { t: "Audience & tone", lead: "Busy executives, so the tone is calm and declarative: white space, one orange for attention.", points: ["Plain-language answers, no jargon", "Green and red only mean better or worse", "Numbers first, decoration never"] },
         ],
       },
@@ -136,27 +137,27 @@ window.PROJECTS = [
       {
         type: 'd-ai',
         tone: 'light',
-        label: 'Meet Meridian',
+        label: 'Meet Ask Atlas',
         kicker: 'Introducing the AI',
-        heading: 'Meet **Meridian**',
-        text: 'The assistant inside Atlas, named for the lines that find a way across the globe.',
+        heading: 'Meet **Ask Atlas**',
+        text: 'The assistant inside Atlas: ask in plain words, get the drivers back.',
         traits: [
           { t: 'Plain words in', d: 'Ask the way you would ask an analyst.' },
           { t: 'Drivers out', d: 'Every answer arrives with its bridge chart.' },
           { t: 'Sources always', d: 'TMS, fuel index and port invoices, cited.' },
         ],
         src: 'assets/projects/ai-meridian-intro.svg',
-        alt: 'Meridian intro screen inside Atlas: what it does and how to start (demo data)',
+        alt: 'The Ask Atlas intro screen: what it does and how to start (demo data)',
         bg: '#f4f4f5',
       },
       {
         type: 'd-showcase',
         tone: 'light',
-        label: 'Ask Meridian',
-        heading: 'Ask **Meridian**',
+        label: 'Ask Atlas',
+        heading: '**Ask** Atlas',
         text: 'Plain-language answers that show their drivers and sources.',
         src: 'assets/projects/atlas-ask.svg',
-        alt: 'Meridian answering why operating cost rose, with a bridge chart of drivers and sources (demo data)',
+        alt: 'Atlas answering why operating cost rose, with a bridge chart of drivers and sources (demo data)',
         bg: '#ececec',
       },
       {
@@ -164,7 +165,7 @@ window.PROJECTS = [
         label: 'In context',
         heading: 'On the desk and **on the move**',
         items: [
-          { src: 'assets/projects/atlas-prototype.svg', alt: 'Meridian open beside the dashboard on a laptop (demo data)', cap: 'The assistant opens beside the data, not instead of it.', bg: '#141414' },
+          { src: 'assets/projects/atlas-prototype.svg', alt: 'Ask Atlas open beside the dashboard on a laptop (demo data)', cap: 'The assistant opens beside the data, not instead of it.', bg: '#141414' },
           { src: 'assets/projects/atlas-mobile.svg', alt: 'Atlas on a phone: three things that moved overnight (demo data)', cap: 'A morning brief of what moved overnight.', bg: '#141414', phone: true },
         ],
       },
@@ -206,7 +207,7 @@ window.PROJECTS = [
         by: 'Explained answers in seconds, not days',
         points: ['72 h → 2 h to answer a leadership question', '78% of questions answered without an analyst', 'Every number traceable to its source'],
         src: 'assets/projects/atlas-prototype.svg',
-        alt: 'Meridian answering a cost question beside the Atlas dashboard (demo data)',
+        alt: 'Ask Atlas answering a cost question beside the dashboard (demo data)',
         bg: '#0b0b0b',
       },
     ],
