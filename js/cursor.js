@@ -1,4 +1,4 @@
-/* Star-ring cursor: a segmented 3D ring of solid, glossy silver blocks with a
+/* Star-ring cursor: a segmented 3D ring of solid, glossy electric blue blocks with a
  * few glints of starlight on them.
  * It spins on its own, tilts with mouse velocity, and gets a spin kick from scrolling.
  * Hovering links/buttons enlarges it.
@@ -153,13 +153,15 @@
     ctx.lineJoin = 'round';
     ctx.lineWidth = 0.5;
     for (const f of drawn) {
-      // polished metal: a cool grey body, a broad diffuse sheen and a tight white highlight
+      // glossy electric blue (the hero portrait's circle, #2d5bff): deep blue in
+      // shadow, the full blue where the light falls, a tight white highlight
       const diffuse = Math.max(0, f.nx * LIGHT[0] + f.ny * LIGHT[1] + f.nz * LIGHT[2]);
       const spec = Math.pow(Math.max(0, f.nx * HALF[0] + f.ny * HALF[1] + f.nz * HALF[2]), 28);
       // a little of the dark sky reflected along the grazing angles
       const rim = Math.pow(1 - f.nz, 2);
-      const c = Math.min(255, 58 + 150 * diffuse + 255 * spec - 30 * rim);
-      ctx.fillStyle = `rgb(${(c * 0.95) | 0}, ${(c * 0.97) | 0}, ${Math.min(255, c * 1.03) | 0})`;
+      const k = Math.max(0, Math.min(1, 0.15 + 0.95 * diffuse - 0.25 * rim));
+      const mix = (lo, hi) => Math.min(255, lo + (hi - lo) * k + 255 * spec) | 0;
+      ctx.fillStyle = `rgb(${mix(10, 45)}, ${mix(22, 91)}, ${mix(90, 255)})`;
       ctx.strokeStyle = `rgba(255, 255, 255, ${0.12 + 0.4 * spec})`;
       ctx.beginPath();
       ctx.moveTo(f.p[0][0], f.p[0][1]);
