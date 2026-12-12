@@ -1,7 +1,7 @@
 /* ---------- Hero ---------- */
 
-/* One screen: the greeting set large and centred, with electric
-   blue shapes, the portrait in a circle and a project tile sitting in the words. */
+/* One screen: the greeting set large and centred, with the portrait in an
+   electric blue circle and a project tile sitting in the words. */
 .hero {
   --electric: #2d5bff;
   --electric-hi: #7d97ff;
@@ -12,8 +12,6 @@
 }
 
 .hero__stage {
-  --mx: 0;                       /* pointer, -1 → 1 across the stage (hero.js) */
-  --my: 0;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -62,9 +60,8 @@
 
 .is-loaded .hero__line { clip-path: inset(-.3em -1em -.3em -1em); translate: 0 0; }
 
-/* the shapes in the words pop in once their line has risen */
+/* the portrait and the tile pop in once their line has risen */
 .hero__avatar,
-.hero__blob,
 .hero__tile {
   display: inline-block;
   vertical-align: -.1em;
@@ -74,38 +71,7 @@
 }
 
 .is-loaded .hero__avatar,
-.is-loaded .hero__blob,
 .is-loaded .hero__tile { scale: 1; }
-
-/* electric blue, softly lit from the top left */
-.hero__blob {
-  width: .74em;
-  height: .5em;
-  margin: 0 .06em;
-  border-radius: 46% 54% 44% 56% / 58% 46% 54% 42%;
-  background: radial-gradient(circle at 32% 28%, var(--electric-hi), var(--electric) 58%, #1534c4);
-  box-shadow: 0 0 .5em rgba(45, 91, 255, .45);
-  translate: calc(var(--mx) * 6px) calc(var(--my) * 4px);
-  animation: hero-morph 7s ease-in-out infinite alternate;
-}
-
-/* the loose one, floating above the greeting */
-.hero__blob--float {
-  position: absolute;
-  left: 4%;
-  top: -.32em;
-  width: .42em;
-  height: .32em;
-  translate: calc(var(--mx) * 14px) calc(var(--my) * 10px);
-  animation-duration: 9s;
-  animation-delay: -3s;
-}
-
-@keyframes hero-morph {
-  0%   { border-radius: 46% 54% 44% 56% / 58% 46% 54% 42%; transform: rotate(-6deg); }
-  50%  { border-radius: 58% 42% 52% 48% / 44% 58% 42% 56%; transform: rotate(4deg) translateY(-.04em); }
-  100% { border-radius: 42% 58% 60% 40% / 52% 40% 60% 48%; transform: rotate(-2deg); }
-}
 
 /* the portrait in an electric blue circle, tinted blue until hovered */
 .hero__avatar {
@@ -470,6 +436,6 @@ a.node:hover .node__text strong { text-decoration: underline; text-underline-off
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .hero__line, .hero__avatar, .hero__blob, .hero__tile, .node, .constellation__lines path { transition-duration: .01s; transition-delay: 0s; }
-  .scroll-cue__dot, .node__star, .grain, .hero__blob { animation: none; }
+  .reveal, .hero__line, .hero__avatar, .hero__tile, .node, .constellation__lines path { transition-duration: .01s; transition-delay: 0s; }
+  .scroll-cue__dot, .node__star, .grain { animation: none; }
 }
