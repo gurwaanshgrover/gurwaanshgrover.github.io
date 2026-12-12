@@ -519,12 +519,8 @@ main { position: relative; z-index: 10; }
   .ab-scene__left { font-size: clamp(24px, 7vw, 34px); }
   .ab-scene__name span { font-size: clamp(30px, 10vw, 44px); white-space: normal; }
   .ab-scene__name em { font-size: clamp(40px, 13vw, 60px); }
-  .ab-tools { -webkit-mask-image: none; mask-image: none; opacity: .32; }
-  /* their own places on a phone: above the helmet and around the roles, inside the screen */
-  .ab-tools__item { left: var(--px, var(--x)); top: var(--py, var(--y)); letter-spacing: .16em; }
-  .ab-tools__item--xl { font-size: 18px; letter-spacing: .16em; }
-  .ab-tools__item--l, .ab-tools__item--m { font-size: 13px; }
-  .ab-tools__item.is-script { font-size: 26px; }
+  /* no tools in the dark on a phone: just the astronaut and the roles */
+  .ab-tools, .ab-hero__cue { display: none; }
   .crosshairs i:nth-child(2), .crosshairs i:nth-child(4) { display: none; }
 }
 
