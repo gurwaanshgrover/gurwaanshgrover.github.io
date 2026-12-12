@@ -49,7 +49,7 @@ body.vn-reading { background: #04061c; }
 .vn-w--kpis { left: 40px; top: 40px; width: 1000px; height: 150px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0; background: transparent; box-shadow: none; }
 .vn-w--arc { left: 40px; top: 220px; width: 480px; height: 300px; }
 .vn-w--report { left: 40px; top: 550px; width: 480px; height: 310px; }
-.vn-w--regions { left: 550px; top: 220px; width: 490px; height: 640px; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 14px; padding: 14px; }
+.vn-w--regions { left: 550px; top: 220px; width: 490px; height: 640px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 14px; }
 .vn-w--nova { left: 1070px; top: 40px; width: 490px; height: 820px; display: flex; flex-direction: column; }
 .vn-ui__kpi { position: relative; padding: 1.1em 1.2em; border-radius: 1.3em; background: #fff; box-shadow: inset 0 0 0 1px rgba(13, 17, 51, .06); transition: box-shadow .4s; }
 .vn-ui__kpi p { display: flex; align-items: center; gap: .5em; margin: 0 0 .7em; font-size: .9em; }
@@ -70,14 +70,14 @@ body.vn-reading { background: #04061c; }
 .vn-arc text { font: 500 15px var(--font); text-anchor: middle; fill: var(--ax-ink); }
 .vn-arc text.m { fill: var(--ax-mute); font-size: 12px; }
 
-.vn-region { display: flex; flex-direction: column; padding: 18px; border-radius: 20px; background: #f3f4f8; transition: opacity .5s, box-shadow .5s, background .5s; }
+.vn-region { display: flex; flex-direction: column; min-width: 0; padding: 18px; border-radius: 20px; background: #f3f4f8; transition: opacity .5s, box-shadow .5s, background .5s; }
 .vn-region__h { display: flex; justify-content: space-between; align-items: center; }
 .vn-region__h .ax-ico { color: var(--ax-mute); }
 .vn-region small { color: var(--ax-mute); font-size: 12px; }
-.vn-region__b { display: flex; flex: 1; align-items: center; gap: 16px; }
-.vn-region .ax-ring { width: 104px; flex: none; margin: 0; }
+.vn-region__b { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; }
+.vn-region .ax-ring { width: 92px; flex: none; margin: 0; }
 .vn-region .ax-ring small { display: none; }
-.vn-region .ax-ring b { font-size: 24px; }
+.vn-region .ax-ring b { font-size: 22px; }
 .vn-region ul, .vn-app__ticks { margin: 0; padding: 0; list-style: none; font-size: 13px; }
 .vn-region li, .vn-app__ticks li { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
 .vn-region li .ax-ico, .vn-app__ticks .ax-ico { width: 14px; height: 14px; color: var(--ax-blue); }
