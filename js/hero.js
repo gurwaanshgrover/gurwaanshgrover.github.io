@@ -3,9 +3,9 @@
  * - When the loader ends (gg:loaded) the lines rise and the portrait and tile pop in
  *   (css/hero.css does the motion).
  * - Words near the pointer swell to bold and ease back to normal as it moves on.
- * - One scroll down plays it out: the greeting expands towards the viewer, its
- *   words spreading past, and vanishes; then the page glides to the work.
- *   Back at the top it returns.
+ * - One scroll down plays it out: the greeting expands towards the viewer while its
+ *   letters slide apart, and vanishes; the page glides on to the work as it goes.
+ *   Back at the top it returns. All of it moves by transform, so it stays smooth.
  */
 (() => {
   const hero = document.querySelector('.hero');
@@ -16,7 +16,8 @@
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
   const smooth = (a, b, v) => { const t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 
-  // ---------- Words: each one its own span, so each can turn bold ----------
+  // ---------- Words: each one its own span, so each can turn bold, and each letter
+  // its own span inside, so the letters can slide apart ----------
   const words = [];
   for (const line of title.querySelectorAll('.hero__line')) {
     for (const node of [...line.childNodes]) {
@@ -27,7 +28,12 @@
           if (/^\s+$/.test(part)) { frag.append(part); continue; }
           const w = document.createElement('span');
           w.className = 'hero__word';
-          w.textContent = part;
+          for (const ch of part) {
+            const c = document.createElement('span');
+            c.className = 'hero__ch';
+            c.textContent = ch;
+            w.append(c);
+          }
           frag.append(w);
           words.push({ el: w, hot: 0 });
         }
@@ -65,9 +71,19 @@
 
   // ---------- One scroll: the greeting expands through the viewer, then the work ----------
   // p: 0 → 1, played over time rather than tied to the scroll. The scale grows
-  // exponentially (×2 each quarter) about the centre, so the words spread apart
-  // and rush past, their spacing opening wider and wider; crisp while it comes,
-  // it softens and fades as it passes
+  // exponentially (×2 each quarter) about the centre, and every letter (with the
+  // portrait and the tile) slides outward from the centre more and more, so the
+  // spacing opens and the words slide away; it fades as it passes the viewer
+  const sliders = [...title.querySelectorAll('.hero__ch, .hero__avatar, .hero__tile')].map((el) => ({ el, dx: 0 }));
+  // each one's distance from the greeting's centre line, measured at rest
+  function measure() {
+    const t = title.getBoundingClientRect();
+    const cx = t.left + t.width / 2;
+    for (const s of sliders) {
+      const r = s.el.getBoundingClientRect();
+      s.dx = r.left + r.width / 2 - cx;
+    }
+  }
   let p = 0;
   function draw() {
     if (p > 0) title.classList.add('is-settled');
@@ -75,45 +91,62 @@
     title.style.pointerEvents = p > 0 ? 'none' : '';
     title.style.visibility = p >= 0.97 ? 'hidden' : '';
     if (p === 0) {
-      title.style.transform = title.style.opacity = title.style.filter = '';
-      title.style.letterSpacing = title.style.wordSpacing = '';
+      title.style.transform = title.style.opacity = '';
+      for (const s of sliders) s.el.style.transform = '';
     } else {
-      title.style.transform = `scale(${Math.pow(16, p).toFixed(3)})`;
-      // the letters and words open up more and more as it comes (from the resting -.045em)
-      const open = p * p;
-      title.style.letterSpacing = `${(-0.045 + 0.35 * open).toFixed(4)}em`;
-      title.style.wordSpacing = `${(0.6 * open).toFixed(4)}em`;
-      title.style.opacity = (1 - smooth(0.6, 0.95, p)).toFixed(3);
-      // drawn before the scale, so on screen the softening grows with the text
-      title.style.filter = p > 0.65 ? `blur(${(smooth(0.65, 1, p) * 2.5).toFixed(2)}px)` : '';
+      title.style.transform = `scale(${Math.pow(16, p).toFixed(4)})`;
+      const spread = 0.7 * p * p;
+      for (const s of sliders) s.el.style.transform = `translateX(${(s.dx * spread).toFixed(2)}px)`;
+      title.style.opacity = (1 - smooth(0.55, 0.95, p)).toFixed(3);
     }
     if (loaded) Space.set({ bright: 0.3 * (1 - smooth(0.1, 0.9, p)) });
   }
 
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   let playing = false;
-  function play(to, ms, then) {
+  // play p towards `to`; `at` (0…1) calls `then` part way through, so the next move can overlap
+  function play(to, ms, then, at = 1) {
     playing = true;
+    title.style.willChange = 'transform, opacity';
     const from = p;
     const start = performance.now();
-    (function step(now) {
-      const t = Math.min(1, (now - start) / ms);
+    let fired = false;
+    // time is read here, not taken from the frame: a frame's stamp can precede `start`
+    (function step() {
+      const t = clamp01((performance.now() - start) / ms);
       p = from + (to - from) * ease(t);
       draw();
+      if (!fired && t >= at) { fired = true; then?.(); }
       if (t < 1) requestAnimationFrame(step);
-      else { playing = false; then?.(); }
-    })(start);
+      else { title.style.willChange = ''; if (!gliding) playing = false; }
+    })();
   }
 
-  // out: expand, then glide down to the work; back: when the visitor returns to the top
+  // the page's own glide to the work: one eased curve, at the display's frame rate
+  let gliding = false;
+  function glide(toY, ms) {
+    gliding = true;
+    const fromY = scrollY;
+    const start = performance.now();
+    (function step() {
+      const t = clamp01((performance.now() - start) / ms);
+      scrollTo(0, fromY + (toY - fromY) * ease(t));
+      if (t < 1) requestAnimationFrame(step);
+      else { gliding = false; playing = false; }
+    })();
+  }
+
+  // out: expand, the glide setting off as the greeting fades; back: when the visitor returns to the top
   const work = document.getElementById('projects');
   function goOut() {
     if (playing || p > 0) return;
-    play(1, reduceMotion ? 1 : 1300, () => work.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }));
+    measure();
+    if (reduceMotion) { p = 1; draw(); work.scrollIntoView(); return; }
+    play(1, 1500, () => glide(work.getBoundingClientRect().top + scrollY, 1100), 0.7);
   }
   function comeBack() {
     if (playing || p === 0) return;
-    play(0, reduceMotion ? 1 : 900);
+    play(0, reduceMotion ? 1 : 1000);
   }
 
   // the first scroll down from the top plays it; while it plays the page holds still

@@ -53,6 +53,9 @@
   text-align: center;
 }
 
+/* single letters, so they can slide apart as the greeting expands (hero.js) */
+.hero__ch { display: inline-block; }
+
 .hero__line {
   display: block;
   white-space: nowrap;
