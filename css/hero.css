@@ -1,6 +1,6 @@
 /* ---------- Hero ---------- */
 
-/* One screen: a pill, then the greeting set large and centred, with electric
+/* One screen: the greeting set large and centred, with electric
    blue shapes, the portrait in a circle and a project tile sitting in the words. */
 .hero {
   --electric: #2d5bff;
@@ -37,32 +37,6 @@
 .is-warping .reveal,
 .is-warping .hero__title,
 .is-warping .nav { opacity: 0; transition: opacity .4s ease; }
-
-/* ---------- Pill ---------- */
-
-.hero__badge {
-  margin: 0;
-  padding: 9px 18px;
-  border: 1px solid rgba(255, 255, 255, .16);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .03);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
-}
-
-.hero__badge i {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 10px;
-  border-radius: 50%;
-  background: var(--electric);
-  box-shadow: 0 0 10px var(--electric);
-  vertical-align: 1px;
-}
 
 /* ---------- Greeting ---------- */
 
@@ -210,7 +184,6 @@
   /* larger, and each line may wrap round its shapes */
   .hero__title { font-size: clamp(30px, 11.6vw, 60px); line-height: 1.06; }
   .hero__line { white-space: normal; }
-  .hero__badge { font-size: 10px; letter-spacing: .14em; }
 }
 
 /* ---------- Resume CTA (in the nav) ---------- */
