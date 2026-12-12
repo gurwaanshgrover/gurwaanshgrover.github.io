@@ -6,10 +6,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=1600">
+  <!-- resolve every path from the site root, as the case-study scripts expect -->
+  <base href="../../">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&family=Inter:wght@300..700&display=swap">
-  <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/atlas-case.css">
-  <link rel="stylesheet" href="../../css/value-case.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/atlas-case.css">
+  <link rel="stylesheet" href="css/value-case.css">
   <style>
     html, body { margin: 0; width: 1600px; height: 1000px; overflow: hidden; }
     body { background: radial-gradient(55% 60% at 50% 70%, var(--glow), transparent 72%), #07080c; }
@@ -21,6 +23,11 @@
     /* the screen carries the case page's classes, so the dashboard keeps its colours */
     .screen.ax { padding: 0; background: #fff; color: var(--ax-ink); }
     .screen > * { min-height: 100%; pointer-events: none; }
+    /* the overview fills the display: its action cards take the height left over */
+    .screen .vn-ui__main { display: flex; flex-direction: column; }
+    .screen .vn-ui__acts { flex: 1; }
+    .screen .vn-ui__act { display: flex; flex-direction: column; }
+    .screen .vn-ui__actart { flex: 1; height: auto; min-height: 7.5em; }
     .base { position: relative; left: -6%; width: 112%; height: 30px; border-radius: 0 0 26px 26px; background: linear-gradient(#2a2b31, #17181c); clip-path: polygon(0 0, 100% 0, 97% 100%, 3% 100%); }
     .base::before { content: ""; position: absolute; left: 50%; top: 0; width: 160px; height: 10px; border-radius: 0 0 10px 10px; background: #0e0f12; transform: translateX(-50%); }
     main.cs { position: absolute; left: -99999px; top: 0; width: 1400px; }
@@ -30,10 +37,10 @@
   <div class="stars"></div>
   <div class="laptop"><div class="lid"><div class="screen"></div></div><div class="base"></div></div>
   <main class="cs" id="case-study"></main>
-  <script src="../../js/projects.js"></script>
-  <script src="../../js/case-film.js"></script>
-  <script src="../../js/atlas-case.js"></script>
-  <script src="../../js/value-case.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/case-film.js"></script>
+  <script src="js/atlas-case.js"></script>
+  <script src="js/value-case.js"></script>
   <script>
     // build the case study off screen, then lift its dashboard into the laptop
     const q = new URLSearchParams(location.search);

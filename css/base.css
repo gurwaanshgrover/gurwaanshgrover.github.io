@@ -475,12 +475,10 @@ button {
   .nav__pill { padding: 0 12px; }
 }
 
-/* Case-study "Back" pill, centred in the header */
+/* Case-study "Back" pill, on the left beside the logo */
 .nav__back {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
   gap: 10px;
+  margin: 0 auto 0 clamp(14px, 1.6vw, 24px);
   padding: 0 26px 0 22px;
 }
 
@@ -495,14 +493,8 @@ button {
   transition: transform .4s var(--ease-out);
 }
 
-.nav__back:hover { transform: translateX(-50%) translateY(-2px); background: #e6e8fb; }
+.nav__back:hover { transform: translateY(-2px); background: #e6e8fb; }
 .nav__back:hover svg { transform: translateX(-4px); }
-
-/* below ~1200px the centred pill would run into the actions: it joins the row instead */
-@media (max-width: 1200px) {
-  .nav__back { position: static; transform: none; margin-left: auto; margin-right: 14px; }
-  .nav__back:hover { transform: translateY(-2px); }
-}
 
 /* phones get the same header on every page: logo, sound, Wanna Talk?, Menu (Menu → Projects replaces Back) */
 @media (max-width: 640px) {
