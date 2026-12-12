@@ -1,5 +1,5 @@
-/* Star-ring cursor: a segmented 3D ring of prism glass, its edges splitting the
- * light into a rainbow that slides as it turns, full of glints.
+/* Star-ring cursor: a segmented 3D ring of solid, glossy silver blocks with a
+ * few glints of starlight on them.
  * It spins on its own, tilts with mouse velocity, and gets a spin kick from scrolling.
  * Hovering links/buttons enlarges it.
  */
@@ -27,22 +27,23 @@
   const R_IN = 0.66;
   const R_OUT = 1;
   const T = 0.13;
-  const lines = [];  // [x1,y1,z1,x2,y2,z2]
+  const faces = [];  // each a quad of 4 [x,y,z] corners: the blocks' surfaces
   const stars = [];  // [x,y,z,size]
   const at = (r, a, z) => [r * Math.cos(a), r * Math.sin(a), z];
 
   for (let i = 0; i < SEGS; i++) {
     const a0 = (i / SEGS) * Math.PI * 2 + GAP / 2;
     const a1 = ((i + 1) / SEGS) * Math.PI * 2 - GAP / 2;
-    for (const r of [R_IN, R_OUT]) for (const z of [-T, T]) {
-      const n = 4;
-      for (let k = 0; k < n; k++) {
-        lines.push([...at(r, a0 + ((a1 - a0) * k) / n, z), ...at(r, a0 + ((a1 - a0) * (k + 1)) / n, z)]);
-      }
-    }
     for (const a of [a0, a1]) {
-      const c = [at(R_IN, a, -T), at(R_OUT, a, -T), at(R_OUT, a, T), at(R_IN, a, T)];
-      for (let k = 0; k < 4; k++) lines.push([...c[k], ...c[(k + 1) % 4]]);
+      faces.push([at(R_IN, a, -T), at(R_OUT, a, -T), at(R_OUT, a, T), at(R_IN, a, T)]);
+    }
+    // top, bottom, outer and inner surfaces, in 4 strips so the curve shades smoothly
+    const n = 4;
+    for (let k = 0; k < n; k++) {
+      const b0 = a0 + ((a1 - a0) * k) / n;
+      const b1 = a0 + ((a1 - a0) * (k + 1)) / n;
+      for (const z of [-T, T]) faces.push([at(R_IN, b0, z), at(R_OUT, b0, z), at(R_OUT, b1, z), at(R_IN, b1, z)]);
+      for (const r of [R_IN, R_OUT]) faces.push([at(r, b0, -T), at(r, b1, -T), at(r, b1, T), at(r, b0, T)]);
     }
     for (let s = 0; s < 9; s++) {
       stars.push([
@@ -83,7 +84,7 @@
     lastScroll = scrollY;
   }, { passive: true });
 
-  function project(x, y, z, cs, sn, cx, sx, cy, sy, size) {
+  function turn(x, y, z, cs, sn, cx, sx, cy, sy) {
     // spin around ring axis, then tilt around X, then Y
     const px = x * cs - y * sn;
     const py = x * sn + y * cs;
@@ -92,9 +93,18 @@
     const z2 = py * sx + pz * cx;
     const x3 = px * cy + z2 * sy;
     const z3 = -px * sy + z2 * cy;
+    return [x3, y2, z3];
+  }
+
+  function project(x, y, z, cs, sn, cx, sx, cy, sy, size) {
+    const [x3, y2, z3] = turn(x, y, z, cs, sn, cx, sx, cy, sy);
     const f = 4 / (4 - z3);
     return [BOX / 2 + x3 * size * f, BOX / 2 + y2 * size * f, z3];
   }
+
+  // a soft key light from the upper left, in front (screen y points down)
+  const LIGHT = (() => { const v = [-0.45, -0.7, 0.55]; const l = Math.hypot(...v); return v.map((c) => c / l); })();
+  const HALF = (() => { const v = [LIGHT[0], LIGHT[1], LIGHT[2] + 1]; const l = Math.hypot(...v); return v.map((c) => c / l); })();
 
   let last = performance.now();
   function frame(now) {
@@ -125,61 +135,49 @@
     const cx = Math.cos(tiltX), sx = Math.sin(tiltX);
     const cy = Math.cos(tiltY), sy = Math.sin(tiltY);
 
-    // Prism glass: light adds up, as it does through glass
-    ctx.globalCompositeOperation = 'lighter';
-    // the colour a point splits into depends on where it sits round the ring and
-    // on how the ring is turned, so the rainbow slides over it as it spins and tilts
-    const hueAt = (x, y, z) => (Math.atan2(y, x) * 114 + z * 300 + spin * 70 + tiltY * 160 + 3600) % 360;
-    // mostly icy glass; two bands of rainbow sweep round as it turns
-    const glass = (x, y, z, front) => {
-      const band = 0.5 + 0.5 * Math.sin(Math.atan2(y, x) * 2 - spin * 1.3 + tiltY * 2);
-      const k = Math.min(1, Math.max(0, (band - 0.55) / 0.3));
-      const sat = (25 + 75 * k) | 0;
-      const hue = k > 0 ? hueAt(x, y, z) | 0 : 218;
-      const light = (82 - 14 * k) | 0;
-      return `hsla(${hue}, ${sat}%, ${light}%, ${front ? 0.85 : 0.3})`;
-    };
+    // Solid silver blocks, painted back to front
+    const drawn = faces.map((q) => {
+      const v = q.map((c) => turn(c[0], c[1], c[2], cs, sn, cx, sx, cy, sy));
+      const p = q.map((c) => project(c[0], c[1], c[2], cs, sn, cx, sx, cy, sy, size));
+      // the face's normal, turned towards the viewer
+      const ux = v[1][0] - v[0][0], uy = v[1][1] - v[0][1], uz = v[1][2] - v[0][2];
+      const wx = v[3][0] - v[0][0], wy = v[3][1] - v[0][1], wz = v[3][2] - v[0][2];
+      let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
+      const nl = Math.hypot(nx, ny, nz) || 1;
+      nx /= nl; ny /= nl; nz /= nl;
+      if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; }
+      const depth = (v[0][2] + v[1][2] + v[2][2] + v[3][2]) / 4;
+      return { p, depth, nx, ny, nz };
+    }).sort((a, b) => a.depth - b.depth);
 
-    // the blocks' faces: icy blue glass, the near ones brighter
-    for (let i = 0; i < SEGS; i++) {
-      const a0 = (i / SEGS) * Math.PI * 2 + GAP / 2;
-      const a1 = ((i + 1) / SEGS) * Math.PI * 2 - GAP / 2;
-      for (const z of [-T, T]) {
-        const q = [at(R_IN, a0, z), at(R_OUT, a0, z), at(R_OUT, a1, z), at(R_IN, a1, z)]
-          .map((c) => project(c[0], c[1], c[2], cs, sn, cx, sx, cy, sy, size));
-        const near = (q[0][2] + q[2][2]) / 2 > 0;
-        ctx.fillStyle = near ? 'rgba(150, 178, 235, 0.16)' : 'rgba(110, 135, 200, 0.07)';
-        ctx.beginPath();
-        ctx.moveTo(q[0][0], q[0][1]);
-        for (let k = 1; k < 4; k++) ctx.lineTo(q[k][0], q[k][1]);
-        ctx.closePath();
-        ctx.fill();
-      }
-    }
-
-    // edges: icy glass, splitting into a rainbow where the bands pass; the back ones dimmer
-    ctx.lineWidth = 0.8;
-    for (const l of lines) {
-      const a = project(l[0], l[1], l[2], cs, sn, cx, sx, cy, sy, size);
-      const b = project(l[3], l[4], l[5], cs, sn, cx, sx, cy, sy, size);
-      const front = a[2] + b[2] > 0;
-      ctx.strokeStyle = glass((l[0] + l[3]) / 2, (l[1] + l[4]) / 2, (l[2] + l[5]) / 2, front);
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 0.5;
+    for (const f of drawn) {
+      // polished metal: a cool grey body, a broad diffuse sheen and a tight white highlight
+      const diffuse = Math.max(0, f.nx * LIGHT[0] + f.ny * LIGHT[1] + f.nz * LIGHT[2]);
+      const spec = Math.pow(Math.max(0, f.nx * HALF[0] + f.ny * HALF[1] + f.nz * HALF[2]), 28);
+      // a little of the dark sky reflected along the grazing angles
+      const rim = Math.pow(1 - f.nz, 2);
+      const c = Math.min(255, 58 + 150 * diffuse + 255 * spec - 30 * rim);
+      ctx.fillStyle = `rgb(${(c * 0.95) | 0}, ${(c * 0.97) | 0}, ${Math.min(255, c * 1.03) | 0})`;
+      ctx.strokeStyle = `rgba(255, 255, 255, ${0.12 + 0.4 * spec})`;
       ctx.beginPath();
-      ctx.moveTo(a[0], a[1]);
-      ctx.lineTo(b[0], b[1]);
+      ctx.moveTo(f.p[0][0], f.p[0][1]);
+      for (let k = 1; k < 4; k++) ctx.lineTo(f.p[k][0], f.p[k][1]);
+      ctx.closePath();
+      ctx.fill();
       ctx.stroke();
     }
 
-    // glints: mostly white, some caught in a colour of the spectrum
-    stars.forEach((s, i) => {
+    // glints of starlight on the near side
+    for (const s of stars) {
       const p = project(s[0], s[1], s[2], cs, sn, cx, sx, cy, sy, size);
-      const a = 0.45 + 0.55 * (p[2] + 1) / 2;
-      ctx.fillStyle = i % 3 ? `rgba(235, 242, 255, ${a})` : `hsla(${hueAt(s[0], s[1], s[2]) | 0}, 100%, 70%, ${a})`;
+      if (p[2] < 0.05) continue;
+      ctx.fillStyle = `rgba(255, 255, 255, ${0.35 + 0.65 * Math.min(1, p[2] * 1.5)})`;
       ctx.beginPath();
-      ctx.arc(p[0], p[1], s[3] * Math.min(scale, 1.4), 0, Math.PI * 2);
+      ctx.arc(p[0], p[1], s[3] * 0.6 * Math.min(scale, 1.4), 0, Math.PI * 2);
       ctx.fill();
-    });
-    ctx.globalCompositeOperation = 'source-over';
+    }
 
     // Precise pointer dot at the real mouse position
     ctx.fillStyle = '#fff';
