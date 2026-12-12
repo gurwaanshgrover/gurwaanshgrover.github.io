@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- A home-page tile: a project's own dashboard (built by its case-study script) in a laptop
+     on dark. Rendered to an image with headless Chrome by tools/tiles/render.sh:
+       tile.html?id=<project id>&ui=<selector of the screen to copy>&glow=<colour>&cls=<page classes> -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&family=Inter:wght@300..700&display=swap">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/atlas-case.css">
+  <link rel="stylesheet" href="../../css/value-case.css">
+  <style>
+    html, body { margin: 0; width: 1600px; height: 1000px; overflow: hidden; }
+    body { background: radial-gradient(55% 60% at 50% 70%, var(--glow), transparent 72%), #07080c; }
+    .stars { position: absolute; inset: 0; background-image: radial-gradient(1px 1px at 20% 30%, #fff8, transparent), radial-gradient(1px 1px at 70% 15%, #fff6, transparent), radial-gradient(1px 1px at 85% 70%, #fff5, transparent), radial-gradient(1px 1px at 10% 80%, #fff6, transparent), radial-gradient(1.4px 1.4px at 45% 8%, #fff8, transparent), radial-gradient(1px 1px at 92% 40%, #fff6, transparent); }
+    .laptop { position: absolute; left: 50%; top: 125px; width: 1130px; transform: translateX(-50%); }
+    .lid { padding: 24px 24px 22px; border-radius: 34px 34px 0 0; background: #1b1c21; box-shadow: inset 0 0 0 2px #2c2e35, 0 40px 120px rgba(0, 0, 0, .6); }
+    .lid::before { content: ""; display: block; width: 8px; height: 8px; margin: -14px auto 6px; border-radius: 50%; background: #3a3c44; }
+    .screen { position: relative; height: 676px; overflow: hidden; border-radius: 6px; container-type: inline-size; background: #fff; }
+    /* the screen carries the case page's classes, so the dashboard keeps its colours */
+    .screen.ax { padding: 0; background: #fff; color: var(--ax-ink); }
+    .screen > * { min-height: 100%; pointer-events: none; }
+    .base { position: relative; left: -6%; width: 112%; height: 30px; border-radius: 0 0 26px 26px; background: linear-gradient(#2a2b31, #17181c); clip-path: polygon(0 0, 100% 0, 97% 100%, 3% 100%); }
+    .base::before { content: ""; position: absolute; left: 50%; top: 0; width: 160px; height: 10px; border-radius: 0 0 10px 10px; background: #0e0f12; transform: translateX(-50%); }
+    main.cs { position: absolute; left: -99999px; top: 0; width: 1400px; }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="laptop"><div class="lid"><div class="screen"></div></div><div class="base"></div></div>
+  <main class="cs" id="case-study"></main>
+  <script src="../../js/projects.js"></script>
+  <script src="../../js/case-film.js"></script>
+  <script src="../../js/atlas-case.js"></script>
+  <script src="../../js/value-case.js"></script>
+  <script>
+    // build the case study off screen, then lift its dashboard into the laptop
+    const q = new URLSearchParams(location.search);
+    document.body.style.setProperty('--glow', q.get('glow') || 'rgba(255, 106, 26, .35)');
+    const list = window.PROJECTS;
+    const index = list.findIndex((p) => p.id === q.get('id'));
+    const p = list[index];
+    const main = document.getElementById('case-study');
+    window[p.render].render({ p, index, list, main, h: () => null });
+    const ui = main.querySelector(q.get('ui')).cloneNode(true);
+    const screen = document.querySelector('.screen');
+    screen.className += ' ' + (q.get('cls') || 'ax');
+    screen.append(ui);
+    main.remove();
+  </script>
+</body>
+</html>

@@ -183,17 +183,10 @@ window.AtlasCase = {
       ${head('brand', 'Brand Expression', 'A calm, data-first identity for a global network.', 'A peaked A standing on two arches, like a route over the horizon, and a wordmark whose As carry its triangle.')}
       <div class="ax-bento ax-bento--brand">
         <div class="ax-card ax-card--construct rv"><img src="${A}construction-white.svg" alt="The AI Atlas mark on its construction grid"></div>
-        <div class="ax-card ax-card--phone rv"><div class="ax-edge"><b class="ax-edge__time">9:41</b>
-          <div class="ax-edge__apps"><span class="ax-edge__app"><img src="${A}icon.svg" alt=""><i>3</i><small>Atlas</small></span><span class="ax-edge__app ax-edge__app--cal"><b>MON</b><em>6</em><small>Calendar</small></span><span class="ax-edge__app ax-edge__app--mail">${ico('send')}<small>Mail</small></span><span class="ax-edge__app ax-edge__app--note"><small>Notes</small></span></div></div></div>
+        <div class="ax-card ax-card--icon rv"><img src="${A}icon.svg" alt=""><small>Atlas</small></div>
         <div class="ax-card ax-card--type rv"><b class="ax-aa">Aa</b><div><h4>Inter Tight</h4><p>abcdefghijklmn<br>opqrstuvwxyz</p><p>0123456789</p></div></div>
         <div class="ax-card ax-card--word rv"><img src="${A}wordmark-white.svg" alt="The AI Atlas wordmark"><p>Each A loses its bar and keeps the mark's triangle in its place.</p></div>
-        <div class="ax-card ax-card--palette rv">
-          <span class="ax-sw ax-sw--blue" style="--c:#ff6a1a">Freight orange<small>#FF6A1A</small></span>
-          <span class="ax-sw ax-sw--globe"><img src="${A}mark-white.svg" alt=""></span>
-          <span class="ax-sw ax-sw--lime" style="--c:#9b3cf0">Dot violet<small>#9B3CF0</small></span>
-          <span class="ax-sw ax-sw--paper" style="--c:#f4f4f5">Paper<small>#F4F4F5</small></span>
-          <span class="ax-sw ax-sw--route"></span>
-          <span class="ax-sw ax-sw--ink" style="--c:#1fa855">Signal green<small>#1FA855</small></span></div>
+        <div class="ax-card ax-card--palette rv"><ul class="ax-pal"><li style="--c:#ff6a1a"><i></i><b>Freight orange</b><small>#FF6A1A</small></li><li style="--c:#0b0b0b"><i></i><b>Ink</b><small>#0B0B0B</small></li><li style="--c:#f4f4f5"><i></i><b>Paper</b><small>#F4F4F5</small></li><li style="--c:#1fa855"><i></i><b>Signal green</b><small>#1FA855</small></li><li style="--c:#9b3cf0"><i></i><b>Dot violet</b><small>#9B3CF0</small></li></ul></div>
         <div class="ax-card ax-card--tab rv"><div class="ax-browser"><div class="ax-browser__tabs"><i></i><i></i><i></i><span class="ax-browser__tab"><img src="${A}icon.svg" alt="">AI Atlas · Every route, explained<b>×</b></span><em>+</em></div>
           <div class="ax-browser__bar"><span>←</span><span>→</span><span>↻</span><span class="ax-browser__url">🔒 atlas.ai/network</span></div></div></div>
       </div>`);
@@ -321,52 +314,8 @@ window.AtlasCase = {
       main.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     });
 
-    // ---------- The prototype film ----------
-    const stage = film.querySelector('.ax-film__stage');
-    const world = film.querySelector('.ax-film__world');
-    const cursor = world.querySelector('.ax-cursor');
-    const playBtn = film.querySelector('.ax-film__play');
-    const chapList = film.querySelector('.ax-film__chapters');
-    const box = (name) => world.querySelector(`[data-box="${name}"]`);
-    const WW = 1600, WH = 900;
-    let cam = null;
-    function aim(name, pad = 40) {
-      cam = name;
-      const S = stage.clientWidth / WW;
-      let x = 0, y = 0, w = WW, hh = WH;
-      if (name !== 'all') { const b = box(name); x = b.offsetLeft - pad; y = b.offsetTop - pad; w = b.offsetWidth + pad * 2; hh = b.offsetHeight + pad * 2; }
-      const s = Math.min(WW / w, WH / hh) * S;
-      const tx = stage.clientWidth / 2 - (x + w / 2) * s, ty = stage.clientHeight / 2 - (y + hh / 2) * s;
-      world.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
-      world.style.setProperty('--cs', (S / s).toFixed(3));
-    }
-    const point = (name, fx = 0.5, fy = 0.5) => {
-      const b = typeof name === 'string' ? box(name) : name;
-      let x = b.offsetLeft + b.offsetWidth * fx, y = b.offsetTop + b.offsetHeight * fy;
-      for (let o = b.offsetParent; o && o !== world; o = o.offsetParent) { x += o.offsetLeft; y += o.offsetTop; }
-      cursor.style.left = `${x}px`;
-      cursor.style.top = `${y}px`;
-    };
-    const click = async () => { cursor.classList.remove('is-click'); void cursor.offsetWidth; cursor.classList.add('is-click'); await sleep(350); };
-
-    // a timer that stops while the film is paused or off screen, and gives up when the film restarts
-    let paused = reduce, visible = false, token = 0, stepTime = 0;
-    const cancelled = Symbol('cancelled');
-    function sleep(ms, my = token) {
-      return new Promise((resolve, reject) => {
-        let left = ms, last = performance.now();
-        (function tick(now) {
-          if (my !== token) return reject(cancelled);
-          const dt = now - last;
-          last = now;
-          if (!paused && visible) { left -= dt; stepTime += dt; }
-          if (left <= 0) resolve(); else requestAnimationFrame(tick);
-        })(last);
-      });
-    }
-    async function type(target, text, cps = 22) {
-      for (const ch of text) { target.textContent += ch; await sleep(1000 / cps); }
-    }
+    // ---------- The prototype film (js/case-film.js) ----------
+    const { world, cursor, box, aim, point, click, sleep, type, run } = GGFilm.create(film, reduce);
 
     const chat = box('chat');
     const q = chat.querySelector('.ax-type');
@@ -409,43 +358,13 @@ window.AtlasCase = {
         aim('phone', 40); point('phone', 0.5, 0.2); await sleep(1200); world.classList.add('is-pushed'); await sleep(1600); await click(); await sleep(2000);
       } },
     ];
-    chapList.innerHTML = CHAPTERS.map((c, i) => `<li><button type="button" data-i="${i}"><span>${String(i + 1).padStart(2, '0')}</span>${c.t}<i><b></b></i></button></li>`).join('');
-    const chapBtns = [...chapList.querySelectorAll('button')];
-
-    async function play(from = 0) {
-      const my = ++token;
-      reset();
+    run(CHAPTERS, {
+      reset,
       // a chapter started directly gets the state the ones before it leave behind
-      if (from >= 3) world.classList.add('is-asked', 'is-answered');
-      if (from >= 4) world.classList.add('is-forecast');
-      try {
-        for (let i = from; ; i = (i + 1) % CHAPTERS.length) {
-          if (i === 0 && my === token) reset();
-          chapBtns.forEach((b, k) => { b.classList.toggle('is-on', k === i); b.querySelector('b').style.width = k < i ? '100%' : '0%'; });
-          stepTime = 0;
-          const bar = chapBtns[i].querySelector('b');
-          const fill = setInterval(() => { bar.style.width = `${Math.min(100, (stepTime / CHAPTERS[i].ms) * 100).toFixed(1)}%`; }, 100);
-          try { await CHAPTERS[i].run(); } finally { clearInterval(fill); }
-          bar.style.width = '100%';
-        }
-      } catch (e) { if (e !== cancelled) throw e; }
-    }
-    chapList.addEventListener('click', (e) => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      paused = false; playBtn.textContent = '❚❚'; playBtn.setAttribute('aria-label', 'Pause the film');
-      play(+b.dataset.i);
+      prime(from) {
+        if (from >= 3) world.classList.add('is-asked', 'is-answered');
+        if (from >= 4) world.classList.add('is-forecast');
+      },
     });
-    const toggle = () => {
-      paused = !paused;
-      playBtn.textContent = paused ? '▶' : '❚❚';
-      playBtn.setAttribute('aria-label', paused ? 'Play the film' : 'Pause the film');
-    };
-    playBtn.addEventListener('click', toggle);
-    stage.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); toggle(); } });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.3 }).observe(stage);
-    addEventListener('resize', () => cam && aim(cam));
-    if (reduce) { playBtn.textContent = '▶'; playBtn.setAttribute('aria-label', 'Play the film'); }
-    requestAnimationFrame(() => { aim('all'); play(0); });
   },
 };
