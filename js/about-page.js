@@ -17,7 +17,7 @@
   const hero = document.querySelector('.ab-hero');
   const left = hero?.querySelector('[data-role-left]');
   const right = hero?.querySelector('[data-role-right]');
-  const ROLES = [['Interaction', 'Designer'], ['UX/UI', 'Designer'], ['Product', 'Designer']];
+  const ROLES = [['Interaction', 'Designer'], ['UX', 'Designer']];
   const HOLD = 2600;                 // ms each role stays on screen
 
   // Write a word as letters that fade in one after another

@@ -512,7 +512,7 @@ main { position: relative; z-index: 10; }
   .xcards { grid-template-columns: 1fr; }
   .xcard { min-height: 0; }
   .ab-hero { --w: 170vw; --eye: 36svh; }
-  .ab-hero__title { inset: auto 0 clamp(70px, 12svh, 110px); height: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; font-size: 17px; }
+  .ab-hero__title { inset: auto 0 clamp(70px, 12svh, 110px); height: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: clamp(32px, 10vw, 44px); }
   .ab-hero__word { position: static; transform: none; }
   .ab-hero__word--right { margin-right: -.55em; }
   .ab-hero__word--left { margin-right: -.55em; }
