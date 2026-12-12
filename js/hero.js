@@ -66,16 +66,23 @@
   // ---------- One scroll: the greeting expands through the viewer, then the work ----------
   // p: 0 → 1, played over time rather than tied to the scroll. The scale grows
   // exponentially (×2 each quarter) about the centre, so the words spread apart
-  // and rush past; crisp while it comes, it softens and fades as it passes
+  // and rush past, their spacing opening wider and wider; crisp while it comes,
+  // it softens and fades as it passes
   let p = 0;
   function draw() {
     if (p > 0) title.classList.add('is-settled');
     // only the resting greeting takes the pointer; once it grows it must not cover the work below
     title.style.pointerEvents = p > 0 ? 'none' : '';
     title.style.visibility = p >= 0.97 ? 'hidden' : '';
-    if (p === 0) { title.style.transform = title.style.opacity = title.style.filter = ''; }
-    else {
+    if (p === 0) {
+      title.style.transform = title.style.opacity = title.style.filter = '';
+      title.style.letterSpacing = title.style.wordSpacing = '';
+    } else {
       title.style.transform = `scale(${Math.pow(16, p).toFixed(3)})`;
+      // the letters and words open up more and more as it comes (from the resting -.045em)
+      const open = p * p;
+      title.style.letterSpacing = `${(-0.045 + 0.35 * open).toFixed(4)}em`;
+      title.style.wordSpacing = `${(0.6 * open).toFixed(4)}em`;
       title.style.opacity = (1 - smooth(0.6, 0.95, p)).toFixed(3);
       // drawn before the scale, so on screen the softening grows with the text
       title.style.filter = p > 0.65 ? `blur(${(smooth(0.65, 1, p) * 2.5).toFixed(2)}px)` : '';
