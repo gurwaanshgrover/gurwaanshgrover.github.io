@@ -1,46 +1,29 @@
 /* ---------- Hero ---------- */
 
-/* A little taller than the screen: the stage sticks just long enough for the
-   statement to swing away (driven by hero.js), then the work scrolls straight in. */
+/* One screen: a pill, then the greeting set large and centred, with electric
+   blue shapes, the portrait in a circle and a project tile sitting in the words. */
 .hero {
-  --fig-h: 80vh;
+  --electric: #2d5bff;
+  --electric-hi: #7d97ff;
   position: relative;
   z-index: 10;
-  height: 150vh;
-  height: 150svh;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .hero__stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  min-height: 520px;
-  overflow: hidden;
+  --mx: 0;                       /* pointer, -1 → 1 across the stage (hero.js) */
+  --my: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3.4vh, 36px);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 120px var(--gutter) 90px;
 }
-
-.hero__figure {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* Darkens the vortex behind the figure so the star body reads */
-.hero__stage::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 37%;
-  width: calc(var(--fig-h) * 1.7);
-  height: calc(var(--fig-h) * 1.4);
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(0, 0, 0, .8), rgba(0, 0, 0, 0));
-  pointer-events: none;
-}
-
-/* Fallback when WebGL is unavailable */
-.no-webgl .hero__figure { display: none; }
 
 /* Hero UI fades up after the loader */
 .reveal {
@@ -52,40 +35,183 @@
 
 .is-loaded .reveal { opacity: 1; transform: none; }
 .is-warping .reveal,
-.is-warping .hero__statement,
+.is-warping .hero__title,
 .is-warping .nav { opacity: 0; transition: opacity .4s ease; }
 
-/* ---------- Statement ---------- */
+/* ---------- Pill ---------- */
 
-.hero__statement {
-  position: absolute;
-  top: 76%;
-  left: 50%;
-  width: calc(100% - 2 * var(--gutter));
+.hero__badge {
   margin: 0;
-  transform: translate(-50%, -50%);
-  transform-origin: 50% 50%;
-  font-size: clamp(16px, 3.6vw, 62px);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -.01em;
-  text-align: center;
+  padding: 9px 18px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .03);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .2em;
   text-transform: uppercase;
-  text-shadow: 0 0 40px rgba(0, 0, 0, .8);
-  pointer-events: none;
-  will-change: transform, filter;
+  color: var(--fg-dim);
 }
 
-/* set line by line, never re-wrapped */
-.hero__line { display: block; white-space: nowrap; }
+.hero__badge i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--electric);
+  box-shadow: 0 0 10px var(--electric);
+  vertical-align: 1px;
+}
 
-/* Words are split by hero.js: each one is moved and faded by the scroll. The whole
-   statement's entrance (in large and blurred, settling to size) is driven by hero.js too. */
-.word { display: inline-block; will-change: transform, opacity; }
-.word__inner { --hot: 0; display: inline-block; }
+/* ---------- Greeting ---------- */
 
-/* near the pointer (--hot 0 → 1): the word grows ultra bold, nothing else */
-.word__inner.is-hot { font-weight: calc(300 + var(--hot) * 600); }
+.hero__title {
+  position: relative;
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(34px, 7.6vw, 128px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  text-align: center;
+}
+
+.hero__line {
+  display: block;
+  white-space: nowrap;
+  clip-path: inset(0 -1em 100% -1em);
+  translate: 0 .4em;
+  transition: clip-path 1.1s var(--ease-out), translate 1.1s var(--ease-out);
+  transition-delay: calc(.9s + var(--i, 0) * .15s);
+}
+
+.is-loaded .hero__line { clip-path: inset(-.3em -1em -.3em -1em); translate: 0 0; }
+
+/* the shapes in the words pop in once their line has risen */
+.hero__avatar,
+.hero__blob,
+.hero__tile {
+  display: inline-block;
+  vertical-align: -.1em;
+  scale: 0;
+  transition: scale .9s cubic-bezier(.3, 1.6, .5, 1);
+  transition-delay: calc(1.5s + var(--i, 0) * .15s);
+}
+
+.is-loaded .hero__avatar,
+.is-loaded .hero__blob,
+.is-loaded .hero__tile { scale: 1; }
+
+/* electric blue, softly lit from the top left */
+.hero__blob {
+  width: .74em;
+  height: .5em;
+  margin: 0 .06em;
+  border-radius: 46% 54% 44% 56% / 58% 46% 54% 42%;
+  background: radial-gradient(circle at 32% 28%, var(--electric-hi), var(--electric) 58%, #1534c4);
+  box-shadow: 0 0 .5em rgba(45, 91, 255, .45);
+  translate: calc(var(--mx) * 6px) calc(var(--my) * 4px);
+  animation: hero-morph 7s ease-in-out infinite alternate;
+}
+
+/* the loose one, floating above the greeting */
+.hero__blob--float {
+  position: absolute;
+  left: 4%;
+  top: -.32em;
+  width: .42em;
+  height: .32em;
+  translate: calc(var(--mx) * 14px) calc(var(--my) * 10px);
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+@keyframes hero-morph {
+  0%   { border-radius: 46% 54% 44% 56% / 58% 46% 54% 42%; transform: rotate(-6deg); }
+  50%  { border-radius: 58% 42% 52% 48% / 44% 58% 42% 56%; transform: rotate(4deg) translateY(-.04em); }
+  100% { border-radius: 42% 58% 60% 40% / 52% 40% 60% 48%; transform: rotate(-2deg); }
+}
+
+/* the portrait in an electric blue circle, tinted blue until hovered */
+.hero__avatar {
+  position: relative;
+  width: .9em;
+  height: .9em;
+  margin: 0 .04em;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, var(--electric-hi), var(--electric) 60%, #1534c4);
+  box-shadow: 0 0 .6em rgba(45, 91, 255, .4);
+}
+
+.hero__avatar img {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  width: 104%;
+  height: auto;
+  translate: -50% 0;
+  mix-blend-mode: luminosity;
+  transition: mix-blend-mode .3s, scale .6s var(--ease-out);
+}
+
+.hero__avatar:hover img { mix-blend-mode: normal; scale: 1.06; }
+
+/* "products", underlined in dots */
+.hero__underline {
+  background: radial-gradient(circle, var(--electric) 0 1.2px, transparent 1.6px) 0 100% / 6px 4px repeat-x;
+  padding-bottom: .08em;
+}
+
+/* a project tile tucked between the words: 360° Value Navigator */
+.hero__tile {
+  position: relative;
+  width: 1.04em;
+  height: .8em;
+  margin: 0 .08em;
+  overflow: hidden;
+  border-radius: .14em;
+  background: #0d0f16;
+  box-shadow: 0 .2em .5em rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .12);
+  rotate: 5deg;
+  transition: rotate .5s var(--ease-out), scale .9s cubic-bezier(.3, 1.6, .5, 1);
+  transition-delay: 0s, calc(1.5s + var(--i, 0) * .15s);
+}
+
+.hero__tile:hover { rotate: -2deg; }
+
+.hero__tile img { width: 100%; height: 100%; object-fit: cover; }
+
+.hero__tile-tag {
+  position: absolute;
+  left: .07em;
+  top: .07em;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(10, 12, 20, .72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: var(--font);
+  font-size: clamp(8px, .75vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--fg);
+}
+
+.hero__tile-tag svg { width: 1em; height: 1em; fill: none; stroke: var(--electric-hi); stroke-width: 1.6; }
+
+@media (max-width: 720px) {
+  /* larger, and each line may wrap round its shapes */
+  .hero__title { font-size: clamp(30px, 11.6vw, 60px); line-height: 1.06; }
+  .hero__line { white-space: normal; }
+  .hero__badge { font-size: 10px; letter-spacing: .14em; }
+}
 
 /* ---------- Resume CTA (in the nav) ---------- */
 
@@ -190,7 +316,6 @@
 
 @media (max-width: 720px) {
   /* below the face, over the shoulders, so the portrait reads first */
-  .hero__statement { top: 78%; font-size: clamp(14px, 4.4vw, 26px); }
   .cta { padding: 9px; }
   .cta__label { display: none; }
 }
@@ -372,6 +497,6 @@ a.node:hover .node__text strong { text-decoration: underline; text-underline-off
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .word__inner, .node, .constellation__lines path { transition-duration: .01s; transition-delay: 0s; }
-  .scroll-cue__dot, .node__star, .grain { animation: none; }
+  .reveal, .hero__line, .hero__avatar, .hero__blob, .hero__tile, .node, .constellation__lines path { transition-duration: .01s; transition-delay: 0s; }
+  .scroll-cue__dot, .node__star, .grain, .hero__blob { animation: none; }
 }

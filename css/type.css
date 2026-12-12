@@ -47,7 +47,6 @@ body { font-weight: 400; }
   font-family: var(--display);
 }
 
-.hero__statement,
 .manifesto__title,
 .work__title,
 .ab-expertise__title,
@@ -67,7 +66,6 @@ body { font-weight: 400; }
   letter-spacing: -.035em;
 }
 
-.hero__statement { font-weight: 400; letter-spacing: -.02em; }
 .manifesto__title,
 .work__title,
 .ab-expertise__title { font-size: clamp(44px, 8.2vw, 148px); letter-spacing: -.03em; }
