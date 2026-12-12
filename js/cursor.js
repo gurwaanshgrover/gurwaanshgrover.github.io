@@ -1,4 +1,5 @@
-/* Star-ring cursor: a segmented 3D ring full of stars.
+/* Star-ring cursor: a segmented 3D ring of prism glass, its edges splitting the
+ * light into a rainbow that slides as it turns, full of glints.
  * It spins on its own, tilts with mouse velocity, and gets a spin kick from scrolling.
  * Hovering links/buttons enlarges it.
  */
@@ -124,28 +125,61 @@
     const cx = Math.cos(tiltX), sx = Math.sin(tiltX);
     const cy = Math.cos(tiltY), sy = Math.sin(tiltY);
 
-    // Segment outlines, back half dimmer than front
-    ctx.lineWidth = 0.6;
-    for (const front of [false, true]) {
-      ctx.strokeStyle = front ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.28)';
-      ctx.beginPath();
-      for (const l of lines) {
-        const a = project(l[0], l[1], l[2], cs, sn, cx, sx, cy, sy, size);
-        const b = project(l[3], l[4], l[5], cs, sn, cx, sx, cy, sy, size);
-        if ((a[2] + b[2] > 0) !== front) continue;
-        ctx.moveTo(a[0], a[1]);
-        ctx.lineTo(b[0], b[1]);
+    // Prism glass: light adds up, as it does through glass
+    ctx.globalCompositeOperation = 'lighter';
+    // the colour a point splits into depends on where it sits round the ring and
+    // on how the ring is turned, so the rainbow slides over it as it spins and tilts
+    const hueAt = (x, y, z) => (Math.atan2(y, x) * 114 + z * 300 + spin * 70 + tiltY * 160 + 3600) % 360;
+    // mostly icy glass; two bands of rainbow sweep round as it turns
+    const glass = (x, y, z, front) => {
+      const band = 0.5 + 0.5 * Math.sin(Math.atan2(y, x) * 2 - spin * 1.3 + tiltY * 2);
+      const k = Math.min(1, Math.max(0, (band - 0.55) / 0.3));
+      const sat = (25 + 75 * k) | 0;
+      const hue = k > 0 ? hueAt(x, y, z) | 0 : 218;
+      const light = (82 - 14 * k) | 0;
+      return `hsla(${hue}, ${sat}%, ${light}%, ${front ? 0.85 : 0.3})`;
+    };
+
+    // the blocks' faces: icy blue glass, the near ones brighter
+    for (let i = 0; i < SEGS; i++) {
+      const a0 = (i / SEGS) * Math.PI * 2 + GAP / 2;
+      const a1 = ((i + 1) / SEGS) * Math.PI * 2 - GAP / 2;
+      for (const z of [-T, T]) {
+        const q = [at(R_IN, a0, z), at(R_OUT, a0, z), at(R_OUT, a1, z), at(R_IN, a1, z)]
+          .map((c) => project(c[0], c[1], c[2], cs, sn, cx, sx, cy, sy, size));
+        const near = (q[0][2] + q[2][2]) / 2 > 0;
+        ctx.fillStyle = near ? 'rgba(150, 178, 235, 0.16)' : 'rgba(110, 135, 200, 0.07)';
+        ctx.beginPath();
+        ctx.moveTo(q[0][0], q[0][1]);
+        for (let k = 1; k < 4; k++) ctx.lineTo(q[k][0], q[k][1]);
+        ctx.closePath();
+        ctx.fill();
       }
+    }
+
+    // edges: icy glass, splitting into a rainbow where the bands pass; the back ones dimmer
+    ctx.lineWidth = 0.8;
+    for (const l of lines) {
+      const a = project(l[0], l[1], l[2], cs, sn, cx, sx, cy, sy, size);
+      const b = project(l[3], l[4], l[5], cs, sn, cx, sx, cy, sy, size);
+      const front = a[2] + b[2] > 0;
+      ctx.strokeStyle = glass((l[0] + l[3]) / 2, (l[1] + l[4]) / 2, (l[2] + l[5]) / 2, front);
+      ctx.beginPath();
+      ctx.moveTo(a[0], a[1]);
+      ctx.lineTo(b[0], b[1]);
       ctx.stroke();
     }
 
-    for (const s of stars) {
+    // glints: mostly white, some caught in a colour of the spectrum
+    stars.forEach((s, i) => {
       const p = project(s[0], s[1], s[2], cs, sn, cx, sx, cy, sy, size);
-      ctx.fillStyle = `rgba(255,255,255,${0.45 + 0.55 * (p[2] + 1) / 2})`;
+      const a = 0.45 + 0.55 * (p[2] + 1) / 2;
+      ctx.fillStyle = i % 3 ? `rgba(235, 242, 255, ${a})` : `hsla(${hueAt(s[0], s[1], s[2]) | 0}, 100%, 70%, ${a})`;
       ctx.beginPath();
       ctx.arc(p[0], p[1], s[3] * Math.min(scale, 1.4), 0, Math.PI * 2);
       ctx.fill();
-    }
+    });
+    ctx.globalCompositeOperation = 'source-over';
 
     // Precise pointer dot at the real mouse position
     ctx.fillStyle = '#fff';

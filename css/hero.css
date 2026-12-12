@@ -1,25 +1,28 @@
 /* ---------- Hero ---------- */
 
-/* One screen: the greeting set large and centred, with the portrait in an
-   electric blue circle and a project tile sitting in the words. */
+/* The greeting set large and centred, with the portrait in an electric blue
+   circle and a project tile sitting in the words. The section is a little
+   taller than the screen: the stage sticks while the words swirl away (hero.js). */
 .hero {
   --electric: #2d5bff;
   --electric-hi: #7d97ff;
   position: relative;
   z-index: 10;
-  min-height: 100vh;
-  min-height: 100svh;
+  height: 170vh;
+  height: 170svh;
 }
 
 .hero__stage {
-  position: relative;
+  position: sticky;
+  top: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: clamp(18px, 3.4vh, 36px);
-  min-height: 100vh;
-  min-height: 100svh;
+  height: 100vh;
+  height: 100svh;
+  min-height: 480px;
   padding: 120px var(--gutter) 90px;
 }
 
@@ -60,6 +63,12 @@
 
 .is-loaded .hero__line { clip-path: inset(-.3em -1em -.3em -1em); translate: 0 0; }
 
+/* once risen, nothing clips the words, so they can swirl out of their lines */
+.hero__title.is-settled .hero__line { clip-path: none; }
+
+/* split by hero.js: each word turns bold near the pointer and swirls on its own */
+.hero__word { display: inline-block; }
+
 /* the portrait and the tile pop in once their line has risen */
 .hero__avatar,
 .hero__tile {
@@ -97,12 +106,6 @@
 }
 
 .hero__avatar:hover img { mix-blend-mode: normal; scale: 1.06; }
-
-/* "products", underlined in dots */
-.hero__underline {
-  background: radial-gradient(circle, var(--electric) 0 1.2px, transparent 1.6px) 0 100% / 6px 4px repeat-x;
-  padding-bottom: .08em;
-}
 
 /* a project tile tucked between the words: 360° Value Navigator */
 .hero__tile {
