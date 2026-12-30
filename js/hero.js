@@ -12,6 +12,7 @@
   if (!hero) return;
 
   const title = hero.querySelector('.hero__title');
+  const cta = hero.querySelector('.hero__cta');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
   const smooth = (a, b, v) => { const t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -87,6 +88,8 @@
   let p = 0;
   function draw() {
     if (p > 0) title.classList.add('is-settled');
+    // the View projects button leaves as soon as the greeting starts to play out
+    if (cta?.classList.toggle('is-gone', p > 0 || scrollY > 4)) cta.classList.add('has-left');
     // only the resting greeting takes the pointer; once it grows it must not cover the work below
     title.style.pointerEvents = p > 0 ? 'none' : '';
     title.style.visibility = p >= 0.97 ? 'hidden' : '';
@@ -173,6 +176,7 @@
   function onScroll() {
     const up = scrollY < lastY;
     lastY = scrollY;
+    if (cta?.classList.toggle('is-gone', p > 0 || scrollY > 4)) cta.classList.add('has-left');
     // reached the page some other way (a link, the scrollbar): the greeting is already gone
     if (!playing && p === 0 && scrollY > innerHeight * 0.25) { p = 1; draw(); }
     // heading back up near the top: the greeting returns (never on the glide down)

@@ -472,3 +472,14 @@ a.node:hover .node__text strong { text-decoration: underline; text-underline-off
   .reveal, .hero__line, .hero__avatar, .hero__tile, .node, .constellation__lines path { transition-duration: .01s; transition-delay: 0s; }
   .scroll-cue__dot, .node__star, .grain { animation: none; }
 }
+
+/* gone once the visitor scrolls (hero.js) */
+.is-loaded .hero__cta.is-gone {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease;
+  transition-delay: 0s;
+}
+/* after it has left once, it returns without the intro's delay */
+.is-loaded .hero__cta.has-left { transition-delay: 0s; }
