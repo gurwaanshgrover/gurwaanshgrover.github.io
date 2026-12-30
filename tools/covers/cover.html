@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- A project's cover: its screens on a tilted laptop and phone, lit in the project's colour
+     over a giant faint word. Used as the home tile and as the first screen of each case study.
+     Rendered to an image with headless Chrome by tools/covers/render.sh:  cover.html?id=<project id> -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <base href="../../">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&family=Inter:wght@300..700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/atlas-case.css">
+  <link rel="stylesheet" href="css/value-case.css">
+  <style>
+    html, body { margin: 0; width: 1600px; height: 1000px; overflow: hidden; }
+    body { position: relative; }
+    .bgfx {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(34% 40% at 52% 60%, var(--glow), transparent 75%),
+        radial-gradient(60% 70% at 55% 60%, var(--glow), transparent 70%),
+        radial-gradient(90% 50% at 50% 115%, var(--floor), transparent 70%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+    }
+    body { font-family: "Inter Tight", sans-serif; }
+    /* fine grain and a soft vignette */
+    body::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.55)); }
+    .word {
+      position: absolute; left: 0; right: 0; top: 95px; margin: 0; text-align: center;
+      font-size: var(--wsize, 300px); font-weight: 800; line-height: .8; letter-spacing: -.06em; white-space: nowrap;
+      background: linear-gradient(180deg, var(--word1), var(--word2) 85%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .mark { position: absolute; left: 64px; top: 56px; display: flex; align-items: center; gap: 14px; color: #fff; font-size: 22px; font-weight: 500; letter-spacing: -.01em; z-index: 5; }
+    .mark img { height: 34px; }
+    .tag { position: absolute; right: 64px; top: 58px; z-index: 5; padding: 9px 16px; border-radius: 999px; font: 500 15px Inter, sans-serif; color: #fff;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(8px); }
+    .tag i { display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); vertical-align: 1px; }
+
+    .scene { position: absolute; inset: 0; perspective: 2400px; }
+    .shadow { position: absolute; left: 50%; top: 905px; width: 1100px; height: 70px; transform: translateX(-52%); border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(0,0,0,.75), transparent); filter: blur(8px); }
+
+    /* laptop */
+    .laptop { position: absolute; left: 245px; top: 255px; width: 1010px; transform-style: preserve-3d; transform: rotateX(8deg) rotateY(-16deg) rotateZ(1deg); }
+    .lid { position: relative; padding: 16px 16px 18px; border-radius: 26px 26px 6px 6px; background: linear-gradient(180deg, #2a2c33, #15161a);
+      box-shadow: inset 0 0 0 1.5px #3b3e47, inset 0 0 0 5px #0c0d10, 0 50px 120px rgba(0,0,0,.6); }
+    .lid::before { content: ""; display: block; width: 7px; height: 7px; margin: -9px auto 4px; border-radius: 50%; background: #3a3c44; }
+    .screen { position: relative; height: 610px; overflow: hidden; border-radius: 6px; background: #fff; background-repeat: no-repeat; container-type: inline-size; }
+    .screen.ax { padding: 0; color: var(--ax-ink); }
+    .screen > * { min-height: 100%; pointer-events: none; }
+    .screen .vn-ui__main { display: flex; flex-direction: column; }
+    .screen .vn-ui__acts { flex: 1; }
+    .screen .vn-ui__act { display: flex; flex-direction: column; }
+    .screen .vn-ui__actart { flex: 1; height: auto; min-height: 7em; }
+    .glare { position: absolute; inset: 0; pointer-events: none; z-index: 3; border-radius: inherit;
+      background: linear-gradient(115deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 32%, transparent 33%, transparent 100%); }
+    .base { position: relative; left: -7%; width: 114%; height: 26px; border-radius: 2px 2px 26px 26px;
+      background: linear-gradient(180deg, #4a4d56, #23252b 40%, #111215); }
+    .base::before { content: ""; position: absolute; left: 50%; top: 0; width: 170px; height: 9px; border-radius: 0 0 10px 10px; background: #0b0c0e; transform: translateX(-50%); }
+    .base::after { content: ""; position: absolute; left: 2%; right: 2%; top: 0; height: 1px; background: rgba(255,255,255,.35); }
+
+    /* phone */
+    .phone { position: absolute; left: 1150px; top: 370px; width: 270px; height: 560px; padding: 11px; border-radius: 46px; z-index: 4;
+      background: linear-gradient(145deg, #3a3d45, #101114 40%, #26282e);
+      box-shadow: inset 0 0 0 1.5px #555963, 0 40px 90px rgba(0,0,0,.65), -20px 30px 60px rgba(0,0,0,.4);
+      transform: perspective(1800px) rotateY(-20deg) rotateX(6deg) rotateZ(-3deg); }
+    .phone__screen { color: var(--ax-ink, #111); font-size: 12px; text-align: left; position: relative; height: 100%; overflow: hidden; border-radius: 36px; background: #fff center / cover no-repeat; container-type: inline-size; }
+    .phone__screen::before { content: ""; position: absolute; left: 50%; top: 10px; z-index: 4; width: 82px; height: 24px; border-radius: 20px; background: #000; transform: translateX(-50%); }
+    .phone__screen > .ax-phone__screen, .phone__screen > div:not(.glare) { position: absolute; inset: 0; width: auto; height: auto; border-radius: 0; }
+
+    /* phones-only scene (an app case) */
+    .solo .laptop { display: none; }
+    .solo .phone { width: 330px; height: 690px; border-radius: 54px; padding: 13px; }
+    .solo .phone .phone__screen { border-radius: 42px; }
+    .solo .p1 { left: 470px; top: 250px; transform: perspective(1800px) rotateY(18deg) rotateZ(-6deg); }
+    .solo .p2 { left: 820px; top: 205px; transform: perspective(1800px) rotateY(-14deg) rotateZ(4deg); }
+    .solo .shadow { width: 900px; transform: translateX(-50%); }
+    .sun { position: absolute; left: 50%; top: 520px; width: 620px; height: 620px; margin-left: -310px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffb07a, var(--accent) 60%); opacity: .9; }
+  </style>
+</head>
+<body>
+  <i class="bgfx"></i>
+  <p class="word"></p>
+  <div class="scene">
+    <i class="shadow"></i>
+    <div class="laptop"><div class="lid"><div class="screen"><i class="glare"></i></div></div><div class="base"></div></div>
+    <div class="phone p1"><div class="phone__screen"><i class="glare"></i></div></div>
+  </div>
+  <main class="cs" id="case-study" style="position:absolute;left:-99999px;top:0;width:1400px"></main>
+  <script src="js/projects.js"></script>
+  <script src="js/case-film.js"></script>
+  <script src="js/atlas-case.js"></script>
+  <script src="js/value-case.js"></script>
+  <script>
+    const P = 'assets/projects/';
+    // per project: colours, the word behind, and what goes on each screen
+    const COVERS = {
+      'value-navigator': { bg1: '#040722', bg2: '#0a1150', glow: 'rgba(47,91,255,.75)', floor: 'rgba(47,91,255,.45)', accent: '#2f5bff', word: '360°VN', wsize: '330px', word1: 'rgba(160,180,255,.32)', word2: 'rgba(160,180,255,0)',
+        mark: P + 'value/mark-white.svg', name: 'Value Navigator', tag: 'iF Design Award 2026', cls: 'ax vn', ui: '.vn-monitor .vn-ui', phoneUi: '.ax-app .ax-phones figure:nth-child(2) .ax-phone__screen' },
+      'atlas-freight-intelligence': { bg1: '#0a0a0a', bg2: '#1a0d05', glow: 'rgba(255,106,26,.7)', floor: 'rgba(255,106,26,.4)', accent: '#ff6a1a', word: 'ATLAS', wsize: '360px', word1: 'rgba(255,150,90,.3)', word2: 'rgba(255,150,90,0)',
+        mark: P + 'atlas/mark-white.svg', name: 'AI Atlas', tag: 'Enterprise AI · 2025', cls: 'ax', ui: '.ax-compare__pane .ax-ui', phoneUi: '.ax-app .ax-phones figure:nth-child(2) .ax-phone__screen' },
+      'vigil-safety-portal': { bg1: '#0d0d0f', bg2: '#22110a', glow: 'rgba(255,90,31,.6)', floor: 'rgba(255,90,31,.35)', accent: '#ff5a1f', word: 'VIGIL', wsize: '380px', word1: 'rgba(255,140,90,.28)', word2: 'rgba(255,140,90,0)',
+        name: 'Vigil Safety Portal', tag: 'Service design', screen: P + 'vigil-home.png', phone: P + 'vigil-mobile.png' },
+      'tree-education': { bg1: '#04140a', bg2: '#0c2a16', glow: 'rgba(76,175,80,.65)', floor: 'rgba(76,175,80,.35)', accent: '#5cc463', word: 'TREE', wsize: '400px', word1: 'rgba(140,230,150,.26)', word2: 'rgba(140,230,150,0)',
+        name: 'Tree Education', tag: 'Web platform', screen: P + 'tree-website.jpg', screenSize: '129% auto', screenPos: '51.8% 0%' },
+      'headspace-gamification': { bg1: '#1a0e02', bg2: '#3a1c02', glow: 'rgba(255,170,0,.7)', floor: 'rgba(255,120,20,.4)', accent: '#ff8a1f', word: 'PLAY', wsize: '420px', word1: 'rgba(255,200,90,.3)', word2: 'rgba(255,200,90,0)',
+        name: 'Headspace Gamification', tag: 'Mobile app', solo: true,
+        phone: P + 'hs-welcome.jpg', phoneSize: '292.6% auto', phonePos: '49.8% 51.9%',
+        phone2: P + 'hs-screens-1.jpg', phone2Size: '619% auto', phone2Pos: '30.4% 89%' },
+    };
+    const q = new URLSearchParams(location.search);
+    const id = q.get('id');
+    const c = COVERS[id];
+    const root = document.body.style;
+    for (const k of ['bg1', 'bg2', 'glow', 'floor', 'accent', 'word1', 'word2', 'wsize']) root.setProperty('--' + k, c[k]);
+    document.querySelector('.word').textContent = c.word;
+    const screen = document.querySelector('.screen');
+    const phoneScreen = document.querySelector('.p1 .phone__screen');
+
+    if (c.ui) {
+      const list = window.PROJECTS;
+      const index = list.findIndex((p) => p.id === id);
+      const main = document.getElementById('case-study');
+      window[list[index].render].render({ p: list[index], index, list, main, h: () => null });
+      screen.className += ' ' + c.cls;
+      screen.prepend(main.querySelector(c.ui).cloneNode(true));
+      const ph = main.querySelector(c.phoneUi);
+      if (ph) { phoneScreen.className += ' ' + c.cls; phoneScreen.prepend(ph.cloneNode(true)); }
+      main.remove();
+    } else {
+      document.getElementById('case-study').remove();
+      screen.style.backgroundImage = c.screen ? `url(${c.screen})` : '';
+      screen.style.backgroundSize = c.screenSize || 'cover';
+      screen.style.backgroundPosition = c.screenPos || 'top center';
+    }
+    if (c.phone) {
+      phoneScreen.style.backgroundImage = `url(${c.phone})`;
+      if (c.phoneSize) phoneScreen.style.backgroundSize = c.phoneSize;
+      if (c.phonePos) phoneScreen.style.backgroundPosition = c.phonePos;
+    }
+    if (!c.phone && !c.ui) document.querySelector('.p1').remove();
+    if (c.solo) {
+      document.body.classList.add('solo');
+      const sun = document.createElement('i'); sun.className = 'sun';
+      document.querySelector('.scene').prepend(sun);
+      const p2 = document.querySelector('.p1').cloneNode(true);
+      p2.className = 'phone p2';
+      const s2 = p2.querySelector('.phone__screen');
+      s2.style.backgroundImage = `url(${c.phone2})`; s2.style.backgroundSize = c.phone2Size; s2.style.backgroundPosition = c.phone2Pos;
+      document.querySelector('.scene').append(p2);
+    }
+  </script>
+</body>
+</html>

@@ -188,7 +188,7 @@
 }
 
 /* the cover is a laptop on a flat colour: show all of it on that colour */
-.hz-intro__media img { object-fit: contain !important; transform: translateX(calc(var(--rel) * -1%)); }
+.hz-intro__media img { object-fit: cover !important; transform: translateX(calc(var(--rel) * -1%)); }
 
 /* ---------- 2 · Overview ---------- */
 

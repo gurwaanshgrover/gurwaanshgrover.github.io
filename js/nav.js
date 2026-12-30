@@ -90,15 +90,4 @@
     addEventListener('scroll', mark, { passive: true });
     mark();
   }
-
-  // ---------- Motion toggle ----------
-  const motion = document.querySelector('[data-motion-toggle]');
-  if (motion && window.Space) {
-    motion.addEventListener('click', () => {
-      const paused = motion.getAttribute('aria-pressed') !== 'true';
-      motion.setAttribute('aria-pressed', String(paused));
-      motion.setAttribute('aria-label', paused ? 'Resume background motion' : 'Pause background motion');
-      Space.pause(paused);
-    });
-  }
 })();

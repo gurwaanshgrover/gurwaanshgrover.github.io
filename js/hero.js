@@ -19,7 +19,7 @@
   // ---------- Words: each one its own span, so each can turn bold, and each letter
   // its own span inside, so the letters can slide apart ----------
   const words = [];
-  for (const line of title.querySelectorAll('.hero__line')) {
+  for (const line of title.querySelectorAll('.hero__line, .hero__accent')) {
     for (const node of [...line.childNodes]) {
       if (node.nodeType === Node.TEXT_NODE) {
         const frag = document.createDocumentFragment();

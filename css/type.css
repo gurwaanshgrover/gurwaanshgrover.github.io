@@ -133,3 +133,18 @@ blockquote,
   letter-spacing: -.03em;
   text-transform: none;
 }
+
+/* ---------- Smaller headings (Dec 2026 refresh) ----------
+   Section and page headings were reading too large: one calmer scale, loaded last. */
+:root :is(.work__title, .kn__title, .awards__title, .ab-expertise__title, .fb__title) {
+  font-size: clamp(32px, 5vw, 84px);
+  line-height: .95;
+}
+:root .manifesto__title { font-size: clamp(32px, 5vw, 84px); }
+:root .cs-hero__title { font-size: clamp(32px, 5vw, 80px); }
+:root .hz-intro .cs-hero__title { font-size: clamp(36px, 4.4vw, 76px); }
+:root .hz-rules__big { font-size: clamp(40px, 5vw, 84px); }
+:root .ax-display { font-size: clamp(40px, 6vw, 96px); }
+:root .ax-h2 { font-size: clamp(28px, 3.4vw, 50px); }
+:root .ab-expertise .ab-expertise__title { font-size: clamp(32px, min(5vw, 8vh), 84px); }
+:root .kn-mod__title { font-size: clamp(30px, 3.8vw, 64px); }

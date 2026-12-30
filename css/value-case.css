@@ -248,3 +248,10 @@ body.vn-reading { background: #04061c; }
 /* the award, on the horizon above the numbers */
 .vn-if { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 clamp(30px, 5vh, 56px); font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
 .vn-if span { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; background: #e3061b; font-family: var(--display); font-size: 22px; font-weight: 700; letter-spacing: 0; text-transform: none; color: #fff; }
+
+/* the core screen on the same laptop as the other product screens */
+.vn-monitor--laptop { perspective: none; padding: 10px 0 clamp(30px, 4vw, 56px); }
+.vn-monitor--laptop .sc-screen { background: #fff; }
+.vn-monitor--laptop .sc-screen > .vn-ui { flex: 1; min-height: 0; }
+.vn-monitor--laptop .sc-screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(118deg, rgba(255, 255, 255, .1), transparent 26%); pointer-events: none; }
+.vn-monitor--laptop .sc-screen { position: relative; }

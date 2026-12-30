@@ -24,7 +24,7 @@ window.PROJECTS = [
   // ===================================================================================
   {
     id: 'value-navigator',
-    cover: 'assets/projects/value-tile.jpg',   // home tile only: the case study's dashboard in a laptop (tools/tiles/render.sh)
+    cover: 'assets/projects/cover-value-navigator.jpg',   // home tile and first screen: the cover mockup (tools/covers/render.sh)
     title: '360° Value Navigator',
     layout: 'horizontal',
     render: 'ValueCase',   // its own page: js/value-case.js
@@ -217,7 +217,7 @@ window.PROJECTS = [
   // ===================================================================================
   {
     id: 'atlas-freight-intelligence',
-    cover: 'assets/projects/atlas-tile.jpg',   // home tile only: the case study's dashboard in a laptop (tools/tiles/render.sh)
+    cover: 'assets/projects/cover-atlas-freight-intelligence.jpg',   // home tile and first screen (tools/covers/render.sh)
     title: 'AI Atlas',
     layout: 'horizontal',
     render: 'AtlasCase',   // its own page: js/atlas-case.js
@@ -409,7 +409,7 @@ window.PROJECTS = [
   // ===================================================================================
   {
     id: 'vigil-safety-portal',
-    cover: 'assets/projects/vigil-tile.jpg',
+    cover: 'assets/projects/cover-vigil-safety-portal.jpg',
     title: 'Vigil Safety Portal',
     layout: 'horizontal',
     concept: true,
@@ -440,9 +440,9 @@ window.PROJECTS = [
     focus: ['Service mapping', 'Guest vs. registered flows', 'Sign-in & verification', 'Request tracking'],
     note: 'Vigil and the National Office for Health & Safety are concept names used to present this work. Branding, names and case data are illustrative.',
     images: {
-      hero: 'assets/projects/vigil-home.png',
-      heroBg: '#0d0c0b',
-      heroAlt: 'Vigil portal home page: "Safer shifts. Stronger crews." with consultation services',
+      hero: 'assets/projects/cover-vigil-safety-portal.jpg',
+      heroBg: '#140d0a',
+      heroAlt: 'Vigil portal on a laptop and phone: "Safer shifts. Stronger crews."',
     },
     sections: [
 
@@ -612,7 +612,7 @@ window.PROJECTS = [
   // ===================================================================================
   {
     id: 'tree-education',
-    cover: 'assets/projects/tree-tile.svg',
+    cover: 'assets/projects/cover-tree-education.jpg',
     title: 'Tree Education',
     layout: 'horizontal',
     concept: true,
@@ -645,8 +645,8 @@ window.PROJECTS = [
     links: [{ label: 'Behance', href: 'https://www.behance.net/gallery/228078265/Tree-Education' }],
     card: { fit: 'contain', bg: 'linear-gradient(#145c34 50%, #4dba47 50%)' },
     images: {
-      hero: 'assets/projects/tree-cover.jpg',
-      heroBg: 'linear-gradient(#145c34 50%, #4dba47 50%)',
+      hero: 'assets/projects/cover-tree-education.jpg',
+      heroBg: '#06180c',
       heroAlt: 'Illustration of three people planting and watering a tree: "Let’s do something for nature!"',
     },
     sections: [
@@ -862,7 +862,7 @@ window.PROJECTS = [
   // ===================================================================================
   {
     id: 'headspace-gamification',
-    cover: 'assets/projects/hs-tile.svg',
+    cover: 'assets/projects/cover-headspace-gamification.jpg',
     title: 'Headspace Gamification',
     layout: 'horizontal',
     concept: true,
@@ -895,9 +895,9 @@ window.PROJECTS = [
     links: [{ label: 'Behance', href: 'https://www.behance.net/gallery/182234193/Headspace-gamification' }],
     card: { fit: 'contain', bg: '#ffb800' },
     images: {
-      hero: 'assets/projects/hs-cover.jpg',
-      heroAlt: 'Headspace Gamification cover: the orange Headspace smile character on a phone',
-      heroBg: '#ffb800',
+      hero: 'assets/projects/cover-headspace-gamification.jpg',
+      heroAlt: 'Headspace Gamification on two phones: the welcome screen and the reward cards',
+      heroBg: '#1f1103',
     },
     sections: [
       {

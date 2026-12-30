@@ -46,9 +46,9 @@
   position: relative;
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(34px, 7.6vw, 128px);
+  font-size: clamp(30px, 5vw, 80px);
   font-weight: 500;
-  line-height: 1.02;
+  line-height: 1.06;
   letter-spacing: -.045em;
   text-align: center;
 }
@@ -153,9 +153,35 @@
 
 .hero__tile-tag svg { width: 1em; height: 1em; fill: none; stroke: var(--electric-hi); stroke-width: 1.6; }
 
+/* the closing words in the portrait's electric blue */
+.hero__accent { color: #8ea5ff; }
+
+/* a small "View projects" call to action under the greeting */
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+  color: #0b0c12;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f3f9 48%, #dfe3ee 52%, #f4f6fb 100%);
+  border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 6px rgba(120, 130, 170, .25), 0 8px 24px rgba(0, 0, 0, .4);
+  transition: translate .3s var(--ease-out), box-shadow .3s ease, opacity .9s ease, transform .9s var(--ease-out);
+  transition-delay: 0s, 0s, calc(1.6s + var(--d, 0s)), calc(1.6s + var(--d, 0s));
+}
+.hero__cta svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: translate .3s var(--ease-out); }
+.hero__cta::after { content: ""; position: absolute; inset: 1px 10% 52% 10%; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0)); pointer-events: none; }
+.hero__cta:hover { translate: 0 -2px; box-shadow: inset 0 1px 0 #fff, inset 0 -2px 6px rgba(120, 130, 170, .25), 0 12px 30px rgba(255, 255, 255, .18); }
+.hero__cta:hover svg { translate: 3px 0; }
+
 @media (max-width: 720px) {
   /* larger, and each line may wrap round its shapes */
-  .hero__title { font-size: clamp(30px, 11.6vw, 60px); line-height: 1.06; }
+  .hero__title { font-size: clamp(28px, 9vw, 48px); line-height: 1.08; }
   .hero__line { white-space: normal; }
 }
 

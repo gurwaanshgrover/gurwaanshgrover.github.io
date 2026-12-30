@@ -209,10 +209,9 @@ window.ValueCase = {
     // =================================================================================
     // 1 · Opening: deep navy deepening into electric blue, the N in pale light and "360°VN" beneath
     section('ax-hero', `
-      <div class="ax-stage vn-stage">
-        <p class="ax-stage__bar"><span>iF Design Award · ${p.year}</span><span>360° Value Navigator</span><span>designer — Gurwaansh Grover</span></p>
-        <h1 class="ax-lockup vn-lockup-h"><img src="${V}mark-pale.svg" alt=""><span>360°VN</span><span class="visually-hidden">360° Value Navigator</span></h1>
-        <p class="ax-stage__tag">Every number, explained.</p>
+      <div class="ax-stage ax-stage--cover vn-stage">
+        <img class="ax-cover" src="${p.cover}" alt="360° Value Navigator on a laptop and phone">
+        <h1 class="visually-hidden">360° Value Navigator</h1>
       </div>
       <dl class="ax-meta rv">${[['Category', p.category], ['Role', p.role], ['Year', p.year], ['Team', p.team]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`);
 
@@ -246,22 +245,19 @@ window.ValueCase = {
 
     // 4 · Brand expression
     section('ax-brand', `<div id="vn-brand" class="ax-anchor"></div>
-      ${head('brand', 'Brand Expression', 'A quiet, confident identity for workforce data.', 'An N of three blocks, two stems and the diagonal that joins them, cut on one 45°: a navigator\'s line across the data.')}
-      <div class="ax-bento ax-bento--brand">
-        <div class="ax-card ax-card--construct rv"><img src="${V}construction-white.svg" alt="The N mark on its construction grid"></div>
-        <div class="ax-card ax-card--icon rv"><img src="${V}icon.svg" alt=""><small>Navigator</small></div>
-        <div class="ax-card ax-card--type rv"><b class="ax-aa">Aa</b><div><h4>Inter Tight</h4><p>abcdefghijklmn<br>opqrstuvwxyz</p><p>0123456789</p></div></div>
-        <div class="ax-card ax-card--word rv"><p class="vn-word"><img src="${V}mark-white.svg" alt=""><span>360°VN</span></p><p>The mark with the short name, for the tab, the dock and the deck.</p></div>
-        <div class="ax-card ax-card--palette rv"><ul class="ax-pal"><li style="--c:#2f5bff"><i></i><b>Nova blue</b><small>#2F5BFF</small></li><li style="--c:#060a2b"><i></i><b>Deep navy</b><small>#060A2B</small></li><li style="--c:#e8e9ee"><i></i><b>Cool grey</b><small>#E8E9EE</small></li><li style="--c:#9fb2ff"><i></i><b>Periwinkle</b><small>#9FB2FF</small></li><li style="--c:#ff5a4e"><i></i><b>Signal coral</b><small>#FF5A4E</small></li></ul></div>
-        <div class="ax-card ax-card--tab rv"><div class="ax-browser"><div class="ax-browser__tabs"><i></i><i></i><i></i><span class="ax-browser__tab"><img src="${V}icon.svg" alt="">Value Navigator<b>×</b></span><em>+</em></div>
-          <div class="ax-browser__bar"><span>←</span><span>→</span><span>↻</span><span class="ax-browser__url">🔒 navigator.app/overview</span></div></div></div>
+      ${head('brand', 'Brand Expression', 'Electric blue, quiet type.', '')}
+      <div class="bx2" style="--b:#2f5bff;--b2:#1638d8;--bd:#060a2b;--bl:#e6ebff">
+        <div class="bx2__card bx2__logo rv"><img src="${V}mark-white.svg" alt="The 360° Value Navigator N mark"><span>360°VN</span></div>
+        <div class="bx2__card bx2__grid rv"><img src="${V}construction-white.svg" alt="The N mark on its construction grid"></div>
+        <div class="bx2__card bx2__type rv"><p><span style="font-weight:600">Semibold</span><span style="font-weight:500">Medium</span><span style="font-weight:400">Regular</span><span style="font-weight:300">Light</span></p><b>Inter</b></div>
+        <ul class="bx2__card bx2__pal rv">${[['#2f5bff', 'Nova blue'], ['#060a2b', 'Deep navy'], ['#9fb2ff', 'Periwinkle'], ['#e8e9ee', 'Cool grey'], ['#ff5a4e', 'Coral']].map(([c, n]) => `<li style="--c:${c}"><small>${n}</small><small>${c.toUpperCase()}</small></li>`).join('')}</ul>
       </div>`);
 
     // 5 · Web platform: the core screen on a monitor, then analytics on a laptop
     const MONTHS = ['Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
     section('ax-platform', `<div id="vn-platform" class="ax-anchor"></div>
       ${head('platform', 'Web Platform Design', 'One calm view of the whole workforce.', 'The five numbers, the work that starts from them and the reviews coming up, one click from everything.')}
-      <div class="vn-monitor rv"><div class="vn-monitor__body"><div class="vn-monitor__screen">${dashboard()}</div><i class="vn-monitor__neck"></i></div><i class="vn-monitor__foot"></i></div>
+      <div class="vn-monitor vn-monitor--laptop rv"><div class="sc-device"><div class="sc-screen">${dashboard()}</div></div></div>
       <div class="ax-split rv"><p class="ax-lead"><b>Attrition, explained.</b> <span>Twelve months of leavers, the region and team behind them, and the top reason, before anyone has to ask.</span></p>
         <div class="vn-laptop"><div class="vn-laptop__lid"><div class="vn-laptop__screen"><div class="vn-an">
           <div class="vn-an__top"><h4>Attrition</h4><span class="vn-ui__seg"><b>Overview</b><i>Teams</i></span><i></i><span class="vn-ui__chip">Last 12 months ⌄</span><span class="vn-ui__btn is-dark">Sync</span></div>

@@ -217,11 +217,9 @@ window.AtlasCase = {
     // =================================================================================
     // 1 · Opening: glowing shards of orange light crossing the dark, the mark and "atlas" between them
     section('ax-hero', `
-      <div class="ax-stage">
-        <p class="ax-stage__bar"><span>Visual identity · ${p.year}</span><span>atlas</span><span>designer — Gurwaansh Grover</span></p>
-        ${[1, 2, 3, 4, 5].map((k) => `<i class="ax-shard ax-shard--${k}" aria-hidden="true"></i>`).join('')}
-        <h1 class="ax-lockup"><img src="${A}mark-white.svg" alt=""><span>atlas</span><span class="visually-hidden">AI Atlas</span></h1>
-        <p class="ax-stage__tag">Every route, explained.</p>
+      <div class="ax-stage ax-stage--cover">
+        <img class="ax-cover" src="${p.cover}" alt="AI Atlas on a laptop and phone">
+        <h1 class="visually-hidden">AI Atlas</h1>
       </div>
       <dl class="ax-meta rv">${[['Category', p.category], ['Role', p.role], ['Year', p.year], ['Team', p.team]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`);
 
@@ -253,15 +251,12 @@ window.AtlasCase = {
 
     // 3 · Brand expression
     section('ax-brand', `<div id="ax-brand" class="ax-anchor"></div>
-      ${head('brand', 'Brand Expression', 'A calm, data-first identity for a global network.', 'A peaked A standing on two arches, like a route over the horizon, and a wordmark whose As carry its triangle.')}
-      <div class="ax-bento ax-bento--brand">
-        <div class="ax-card ax-card--construct rv"><img src="${A}construction-white.svg" alt="The AI Atlas mark on its construction grid"></div>
-        <div class="ax-card ax-card--icon rv"><img src="${A}icon.svg" alt=""><small>Atlas</small></div>
-        <div class="ax-card ax-card--type rv"><b class="ax-aa">Aa</b><div><h4>Inter Tight</h4><p>abcdefghijklmn<br>opqrstuvwxyz</p><p>0123456789</p></div></div>
-        <div class="ax-card ax-card--word rv"><img src="${A}wordmark-white.svg" alt="The AI Atlas wordmark"><p>Each A loses its bar and keeps the mark's triangle in its place.</p></div>
-        <div class="ax-card ax-card--palette rv"><ul class="ax-pal"><li style="--c:#ff6a1a"><i></i><b>Freight orange</b><small>#FF6A1A</small></li><li style="--c:#0b0b0b"><i></i><b>Ink</b><small>#0B0B0B</small></li><li style="--c:#f4f4f5"><i></i><b>Paper</b><small>#F4F4F5</small></li><li style="--c:#1fa855"><i></i><b>Signal green</b><small>#1FA855</small></li><li style="--c:#9b3cf0"><i></i><b>Dot violet</b><small>#9B3CF0</small></li></ul></div>
-        <div class="ax-card ax-card--tab rv"><div class="ax-browser"><div class="ax-browser__tabs"><i></i><i></i><i></i><span class="ax-browser__tab"><img src="${A}icon.svg" alt="">AI Atlas · Every route, explained<b>×</b></span><em>+</em></div>
-          <div class="ax-browser__bar"><span>←</span><span>→</span><span>↻</span><span class="ax-browser__url">🔒 atlas.ai/network</span></div></div></div>
+      ${head('brand', 'Brand Expression', 'Freight orange, calm type.', '')}
+      <div class="bx2" style="--b:#ff6a1a;--b2:#e0500a;--bd:#0b0b0b;--bl:#fff1e8">
+        <div class="bx2__card bx2__logo rv"><img src="${A}mark-white.svg" alt="The AI Atlas mark"><span>atlas</span></div>
+        <div class="bx2__card bx2__grid rv"><img src="${A}construction-white.svg" alt="The AI Atlas mark on its construction grid"></div>
+        <div class="bx2__card bx2__type rv"><p><span style="font-weight:600">Semibold</span><span style="font-weight:500">Medium</span><span style="font-weight:400">Regular</span><span style="font-weight:300">Light</span></p><b>Inter</b></div>
+        <ul class="bx2__card bx2__pal rv">${[['#ff6a1a', 'Freight orange'], ['#0b0b0b', 'Ink'], ['#f4f4f5', 'Paper'], ['#1fa855', 'Signal green'], ['#9b3cf0', 'Dot violet']].map(([c, n]) => `<li style="--c:${c}"><small>${n}</small><small>${c.toUpperCase()}</small></li>`).join('')}</ul>
       </div>`);
 
     // 4 · Web platform
